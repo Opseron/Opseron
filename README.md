@@ -9,9 +9,9 @@
 *One platform. Every operation. Zero re-entry.*
 
 [![License](https://img.shields.io/badge/License-AGPL--3.0-red?logo=gnu)](./LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/Init-Abdellm/Opseron/ci.yml?label=CI&logo=githubactions&logoColor=white)](https://github.com/Init-Abdellm/Opseron/actions/workflows/ci.yml)
-[![Enterprise Checks](https://img.shields.io/github/actions/workflow/status/Init-Abdellm/Opseron/enterprise-checks.yml?label=Enterprise%20Checks&logo=githubactions&logoColor=white)](https://github.com/Init-Abdellm/Opseron/actions/workflows/enterprise-checks.yml)
-[![Security Scans](https://img.shields.io/github/actions/workflow/status/Init-Abdellm/Opseron/security-scans.yml?label=Security%20Scans&logo=githubactions&logoColor=white)](https://github.com/Init-Abdellm/Opseron/actions/workflows/security-scans.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/Opseron/Opseron/ci.yml?label=CI&logo=githubactions&logoColor=white)](https://github.com/Opseron/Opseron/actions/workflows/ci.yml)
+[![Enterprise Checks](https://img.shields.io/github/actions/workflow/status/Opseron/Opseron/enterprise-checks.yml?label=Enterprise%20Checks&logo=githubactions&logoColor=white)](https://github.com/Opseron/Opseron/actions/workflows/enterprise-checks.yml)
+[![Security Scans](https://img.shields.io/github/actions/workflow/status/Opseron/Opseron/security-scans.yml?label=Security%20Scans&logo=githubactions&logoColor=white)](https://github.com/Opseron/Opseron/actions/workflows/security-scans.yml)
 [![Node](https://img.shields.io/badge/Node-22-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Go](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white)](https://go.dev)
@@ -354,7 +354,7 @@ Six domains, one codebase, one experience — swap your siloed tool stack for a 
 ## Quick Start
 
 ```bash
-git clone https://github.com/Init-Abdellm/Opseron.git
+git clone https://github.com/Opseron/Opseron.git
 cd opseron
 cp .env.example .env          # fill in the CHANGE_ME values
 pnpm install
@@ -375,7 +375,7 @@ Please read **[CONTRIBUTING.md](./CONTRIBUTING.md)** first — it covers the con
 
 - **Code of Conduct:** [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - **Good first issues:** look for the `good first issue` label in the issue tracker.
-- **Discussions:** open a [GitHub Discussion](https://github.com/Init-Abdellm/Opseron/discussions) for questions and ideas.
+- **Discussions:** open a [GitHub Discussion](https://github.com/Opseronm/Opseron/discussions) for questions and ideas.
 
 ---
 
