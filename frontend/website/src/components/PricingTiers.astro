@@ -1,0 +1,170 @@
+---
+import type { Tier } from "../i18n/types";
+import { localizedPath } from "../utils/url";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  locale: Locale;
+  tiers: Tier[];
+}
+
+const { locale, tiers } = Astro.props;
+---
+
+<div class="tiers">
+  {
+    tiers.map((t, i) => (
+      <article class:list={["tier", { "tier--featured": t.featured }]} data-reveal style={`--op-delay: ${i * 80}ms`}>
+        {t.featured && <span class="tier__ribbon"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></span>}
+        <h3 class="tier__name">{t.name}</h3>
+        <p class="tier__tagline">{t.tagline}</p>
+        <div class="tier__price">
+          <span class="tier__amount">{t.price}</span>
+          <span class="tier__unit">{t.unit}</span>
+        </div>
+        <ul class="tier__features">
+          {t.features.map((f) => <li>{f}</li>)}
+        </ul>
+        <a
+          class:list={["op-btn", t.cta.variant === "ghost" ? "op-btn--ghost" : "op-btn--primary"]}
+          href={localizedPath(locale, t.cta.href)}
+        >
+          {t.cta.label}
+        </a>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .tier {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline-strong);
+    border-radius: var(--op-radius);
+    transition: transform var(--op-dur-quick) var(--op-ease-snap), border-color var(--op-dur-quick);
+  }
+
+  .tier:hover {
+    border-color: var(--op-accent-deep);
+  }
+
+  .tier--featured {
+    background:
+      radial-gradient(120% 90% at 50% 0%, var(--op-glow-teal), transparent 70%),
+      var(--op-surface-2);
+    border-color: var(--op-accent-deep);
+    box-shadow: 0 24px 60px -24px var(--op-glow-teal);
+    transform: translateY(-0.5rem);
+  }
+
+  .tier__ribbon {
+    position: absolute;
+    top: 1rem;
+    inset-inline-end: 1rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: grid;
+    place-items: center;
+    background: var(--op-gold);
+    color: var(--op-gold-ink);
+    border-radius: 50%;
+    font-size: 0.875rem;
+  }
+
+  .tier__name {
+    font-size: 1.375rem;
+    font-weight: 560;
+  }
+
+  .tier__tagline {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--op-ink-2);
+  }
+
+  .tier--featured .tier__tagline {
+    color: var(--op-ink-2);
+  }
+
+  .tier__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    padding-block: 0.75rem;
+    border-block: 1px solid var(--op-hairline);
+  }
+
+  .tier--featured .tier__price {
+    border-color: var(--op-hairline-strong);
+  }
+
+  .tier__amount {
+    font-family: var(--op-font-display);
+    font-size: 2.5rem;
+    font-weight: 560;
+    letter-spacing: -0.03em;
+  }
+
+  .tier__unit {
+    font-size: 0.8125rem;
+    color: var(--op-ink-3);
+  }
+
+  .tier__features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.625rem;
+    flex: 1;
+  }
+
+  .tier__features li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .tier__features li::before {
+    content: "+";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--op-accent);
+    font-family: var(--op-font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .tier__features li {
+    color: var(--op-ink-2);
+  }
+
+  .tier--featured .tier__features li {
+    color: var(--op-ink-2);
+  }
+
+  .tier > .op-btn {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .tiers {
+      grid-template-columns: 1fr;
+    }
+
+    .tier--featured {
+      transform: none;
+    }
+  }
+</style>

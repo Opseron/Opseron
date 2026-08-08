@@ -1,0 +1,105 @@
+{
+  "packId": "morocco-sme",
+  "version": "1.0.0",
+  "name": "Morocco SME Pack",
+  "industry": "morocco-sme",
+  "definition": {
+    "chartOfAccounts": [
+      { "code": "1111", "name": "Capital social", "type": "equity", "class": 1 },
+      { "code": "1121", "name": "Réserve légale", "type": "equity", "class": 1 },
+      { "code": "1411", "name": "Emprunts auprès des établissements de crédit", "type": "liability", "class": 1 },
+      { "code": "2111", "name": "Terrains", "type": "asset", "class": 2 },
+      { "code": "2331", "name": "Installations techniques", "type": "asset", "class": 2 },
+      { "code": "2411", "name": "Mobilier de bureau", "type": "asset", "class": 2 },
+      { "code": "2813", "name": "Amortissement des installations techniques", "type": "asset", "class": 2 },
+      { "code": "3111", "name": "Marchandises", "type": "asset", "class": 3 },
+      { "code": "3421", "name": "Clients", "type": "asset", "class": 3 },
+      { "code": "3441", "name": "Personnel — débiteur", "type": "asset", "class": 3 },
+      { "code": "3511", "name": "Chèques et valeurs à encaisser", "type": "asset", "class": 3 },
+      { "code": "5141", "name": "Banques", "type": "asset", "class": 5 },
+      { "code": "5161", "name": "Caisse", "type": "asset", "class": 5 },
+      { "code": "4411", "name": "Fournisseurs", "type": "liability", "class": 4 },
+      { "code": "4441", "name": "TVA facturée", "type": "liability", "class": 4 },
+      { "code": "4455", "name": "TVA récupérable", "type": "asset", "class": 4 },
+      { "code": "4456", "name": "État — TVA à décaisser", "type": "liability", "class": 4 },
+      { "code": "6111", "name": "Achats de marchandises", "type": "expense", "class": 6 },
+      { "code": "6141", "name": "Locations et charges locatives", "type": "expense", "class": 6 },
+      { "code": "6161", "name": "Primes d'assurances", "type": "expense", "class": 6 },
+      { "code": "6171", "name": "Études, recherches et documentation", "type": "expense", "class": 6 },
+      { "code": "6191", "name": "Autres charges externes", "type": "expense", "class": 6 },
+      { "code": "6331", "name": "Impôts et taxes", "type": "expense", "class": 6 },
+      { "code": "6411", "name": "Rémunérations du personnel", "type": "expense", "class": 6 },
+      { "code": "6441", "name": "Charges sociales", "type": "expense", "class": 6 },
+      { "code": "6611", "name": "Charges d'intérêts", "type": "expense", "class": 6 },
+      { "code": "7111", "name": "Ventes de marchandises", "type": "revenue", "class": 7 },
+      { "code": "7121", "name": "Ventes de biens produits", "type": "revenue", "class": 7 },
+      { "code": "7131", "name": "Ventes de services", "type": "revenue", "class": 7 },
+      { "code": "7381", "name": "Produits financiers", "type": "revenue", "class": 7 }
+    ],
+    "taxRules": [
+      { "name": "TVA 20%", "rate": 0.20, "locale": "MA", "category": "standard" },
+      { "name": "TVA 14%", "rate": 0.14, "locale": "MA", "category": "reduced" },
+      { "name": "TVA 10%", "rate": 0.10, "locale": "MA", "category": "reduced" },
+      { "name": "TVA 7%", "rate": 0.07, "locale": "MA", "category": "super-reduced" },
+      { "name": "Exonéré", "rate": 0.00, "locale": "MA", "category": "exempt" }
+    ],
+    "workflowRules": [
+      {
+        "name": "Auto-approve invoices under 5000 MAD",
+        "trigger": "invoice.created",
+        "conditions": [{ "field": "totalAmount", "operator": "lt", "value": 5000 }],
+        "actions": [{ "type": "update_field", "field": "status", "value": "approved" }]
+      },
+      {
+        "name": "Alert on overdue invoice",
+        "trigger": "invoice.due_date_passed",
+        "conditions": [{ "field": "status", "operator": "eq", "value": "unpaid" }],
+        "actions": [
+          { "type": "send_notification", "template": "invoice_overdue", "recipient": "account_manager" }
+        ]
+      },
+      {
+        "name": "Escalate high-value ticket",
+        "trigger": "ticket.created",
+        "conditions": [{ "field": "priority", "operator": "eq", "value": "urgent" }],
+        "actions": [
+          { "type": "assign_to_role", "role": "senior_support" },
+          { "type": "send_notification", "template": "urgent_ticket_created", "recipient": "support_manager" }
+        ]
+      }
+    ],
+    "customFields": [
+      {
+        "entityType": "customer",
+        "fields": [
+          { "name": "ice_number", "label": "ICE (Identifiant Commun de l'Entreprise)", "dataType": "text", "required": true },
+          { "name": "rc_number", "label": "Registre de Commerce", "dataType": "text", "required": false },
+          { "name": "if_number", "label": "Identifiant Fiscal", "dataType": "text", "required": false },
+          { "name": "cnss_number", "label": "Numéro CNSS", "dataType": "text", "required": false }
+        ]
+      },
+      {
+        "entityType": "invoice",
+        "fields": [
+          { "name": "dgi_declaration_ref", "label": "Référence déclaration DGI", "dataType": "text", "required": false },
+          { "name": "tva_regime", "label": "Régime TVA", "dataType": "select", "options": ["débit", "encaissement"], "required": true }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "name": "Tableau de bord PME",
+        "widgets": [
+          { "type": "kpi", "metric": "monthly_revenue", "title": "Chiffre d'affaires mensuel" },
+          { "type": "kpi", "metric": "outstanding_receivables", "title": "Créances clients" },
+          { "type": "kpi", "metric": "outstanding_payables", "title": "Dettes fournisseurs" },
+          { "type": "chart", "chartType": "bar", "metric": "revenue_by_month", "title": "CA par mois" },
+          { "type": "list", "metric": "overdue_invoices", "title": "Factures en retard" },
+          { "type": "kpi", "metric": "open_tickets", "title": "Tickets ouverts" }
+        ]
+      }
+    ],
+    "modules": ["finance", "crm", "tickets", "procurement"],
+    "topModulesForIndustry": ["finance", "crm", "tickets"]
+  }
+}

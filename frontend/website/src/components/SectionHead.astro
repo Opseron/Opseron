@@ -1,0 +1,43 @@
+---
+import type { CTA } from "../i18n/types";
+import { localizedPath } from "../utils/url";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  locale: Locale;
+  kicker?: string;
+  title: string;
+  /** Render titleA / em / titleB instead of a plain title */
+  titleA?: string;
+  titleEm?: string;
+  titleB?: string;
+  lede?: string;
+  center?: boolean;
+  dark?: boolean;
+}
+
+const { locale, kicker, title, titleA, titleEm, titleB, lede, center = false, dark = false } = Astro.props;
+const href = (c: CTA) => localizedPath(locale, c.href);
+---
+
+<div class:list={["op-section-head", { "op-section-head--center": center }]}>
+  {kicker && <p class="op-kicker">{kicker}</p>}
+  {titleA
+    ? (
+      <h2 class="op-section-title">
+        <span>{titleA}</span>
+        {titleEm && <span class="op-title-em">{titleEm}</span>}
+        {titleB && <span> {titleB}</span>}
+      </h2>
+    )
+    : <h2 class="op-section-title">{title}</h2>}
+  {lede && <p class="op-section-lede op-lead">{lede}</p>}
+</div>
+
+<style>
+  .op-title-em {
+    color: var(--op-accent);
+    font-style: normal;
+    font-weight: inherit;
+  }
+</style>

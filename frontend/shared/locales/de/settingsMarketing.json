@@ -1,0 +1,21 @@
+{
+  "emailSending": "E-Mail-Versand",
+  "emailSendingSubtitle": "Standard-Absenderidentität für Marketing-E-Mails",
+  "defaultSenderName": "Standard-Absendername",
+  "defaultSenderNamePlaceholder": "Ihr Unternehmen",
+  "defaultSenderEmail": "Standard-Absender-E-Mail",
+  "defaultSenderEmailPlaceholder": "marketing@ihrunternehmen.de",
+  "unsubscribeFooter": "Abmeldelink in alle Marketing-E-Mails einschließen (gesetzlich vorgeschrieben)",
+  "maxEmailsPerDay": "Max. E-Mails pro Kontakt pro Tag",
+  "leadScoringTracking": "Lead-Scoring & Tracking",
+  "leadScoringSubtitle": "Lead-Scoring-Modell und E-Mail-Tracking",
+  "leadScoringModel": "Lead-Scoring-Modell",
+  "scoringSimple": "Einfach (regelbasiert)",
+  "scoringMl": "ML-basiert (prädiktiv)",
+  "trackEmailOpens": "E-Mail-Öffnungen und Klicks verfolgen",
+  "utmAutoTagging": "Kampagnen-Links automatisch mit UTM-Parametern versehen",
+  "campaignWorkflow": "Kampagnen-Workflow",
+  "campaignWorkflowSubtitle": "Genehmigungs- und Veröffentlichungseinstellungen",
+  "requireApproval": "Genehmigung vor dem Start von Kampagnen erforderlich",
+  "saveChanges": "Änderungen speichern"
+}

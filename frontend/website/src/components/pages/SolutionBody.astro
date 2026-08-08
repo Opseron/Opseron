@@ -1,0 +1,295 @@
+---
+import type { SiteContent, SolutionContent } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import PageHero from "../PageHero.astro";
+import SectionHead from "../SectionHead.astro";
+import CTABand from "../CTABand.astro";
+import { localizedPath } from "../../utils/url";
+
+type SolutionId = keyof SiteContent["solutions"];
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+  id: SolutionId;
+}
+
+const { locale, content, id } = Astro.props;
+const s: SolutionContent = content.solutions[id];
+const link = (path: string) => localizedPath(locale, path);
+---
+
+<PageHero
+  locale={locale}
+  kicker={s.hero.kicker}
+  titleA={s.hero.titleA}
+  titleEm={s.hero.titleEm}
+  titleB={s.hero.titleB}
+  sub={s.hero.sub}
+  ctas={s.hero.ctas}
+/>
+
+{/* ── CHALLENGES ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={s.challenges.label} title={s.challenges.title} lede={s.challenges.lede} />
+    <div class="sol-grid">
+      {s.challenges.items.map((it, i) => (
+        <article class="sol-card" data-reveal style={`--op-delay: ${i * 70}ms`}>
+          <span class="sol-card__num op-mono">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="sol-card__title">{it.title}</h3>
+          <p class="sol-card__desc">{it.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* ── HOW IT WORKS ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={s.how.label} title={s.how.title} lede={s.how.lede} />
+    <div class="how-list">
+      {s.how.items.map((m, i) => (
+        <article class="how-item" data-reveal style={`--op-delay: ${i * 80}ms`}>
+          <span class="how-item__module op-mono">{m.module}</span>
+          <ul class="how-item__points">
+            {m.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* ── OUTCOMES + STATS ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={s.outcomes.label} title={s.outcomes.title} />
+    <ul class="outcomes">
+      {s.outcomes.items.map((o) => (
+        <li class="outcomes__item" data-reveal>
+          <span class="outcomes__mark op-mono">→</span>
+          {o}
+        </li>
+      ))}
+    </ul>
+    <ul class="sol-stats">
+      {s.stats.map((st, i) => (
+        <li class="sol-stats__item" data-reveal style={`--op-delay: ${i * 70}ms`}>
+          <span class="sol-stats__value">{st.value}</span>
+          <span class="sol-stats__label">{st.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+{/* ── OTHER SOLUTIONS ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={s.other.label} title={s.other.title} />
+    <div class="other-grid">
+      {s.other.items.map((o, i) => (
+        <article class="other-card" data-reveal style={`--op-delay: ${i * 80}ms`}>
+          <h3 class="other-card__title">{o.title}</h3>
+          <p class="other-card__desc">{o.desc}</p>
+          <a class="other-card__cta" href={link(o.cta.href)}>{o.cta.label} →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CTABand
+  locale={locale}
+  kicker={s.cta.kicker}
+  titleA={s.cta.titleA}
+  titleEm={s.cta.titleEm}
+  titleB={s.cta.titleB}
+  sub={s.cta.sub}
+  primary={s.cta.primary}
+  secondary={s.cta.secondary}
+/>
+
+<style>
+  .sol-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .sol-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+  }
+
+  .sol-card__num {
+    color: var(--op-accent);
+  }
+
+  .sol-card__title {
+    font-size: 1.25rem;
+  }
+
+  .sol-card__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  .how-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .how-item {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .how-item:first-child {
+    border-top: 1px solid var(--op-hairline);
+  }
+
+  .how-item__module {
+    color: var(--op-accent);
+    padding-top: 0.25rem;
+  }
+
+  .how-item__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .how-item__points li {
+    position: relative;
+    padding-inline-start: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--op-ink-2);
+  }
+
+  .how-item__points li::before {
+    content: "+";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--op-accent);
+    font-family: var(--op-font-mono);
+  }
+
+  .outcomes {
+    list-style: none;
+    margin: 0 0 3rem;
+    padding: 0;
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .outcomes__item {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    font-size: 1.0625rem;
+    font-weight: 560;
+    line-height: 1.5;
+  }
+
+  .outcomes__mark {
+    color: var(--op-accent);
+    flex-shrink: 0;
+  }
+
+  .sol-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    border-top: 1px solid var(--op-ink);
+  }
+
+  .sol-stats__item {
+    display: grid;
+    gap: 0.375rem;
+    padding-top: 1.25rem;
+  }
+
+  .sol-stats__value {
+    font-family: var(--op-font-display);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+  }
+
+  .sol-stats__label {
+    font-size: 0.875rem;
+    color: var(--op-ink-2);
+  }
+
+  .other-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .other-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.75rem;
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+    background: var(--op-surface);
+  }
+
+  .other-card__title {
+    font-size: 1.25rem;
+  }
+
+  .other-card__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+    flex: 1;
+  }
+
+  .other-card__cta {
+    margin-top: 0.75rem;
+    font-family: var(--op-font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--op-accent);
+    text-decoration: none;
+  }
+
+  .other-card__cta:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 767px) {
+    .sol-grid,
+    .other-grid,
+    .sol-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .how-item {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+</style>

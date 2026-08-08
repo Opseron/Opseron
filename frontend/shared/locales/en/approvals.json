@@ -1,0 +1,19 @@
+{
+  "title": "Approvals Inbox",
+  "subtitle": "Review and act on approval requests assigned to your role",
+  "approvalRequest": "Approval Request",
+  "pending": "Pending",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "escalated": "Escalated",
+  "allCaughtUp": "No pending approvals — you're all caught up.",
+  "noneFound": "No {{status}} approvals found.",
+  "context": "Context",
+  "history": "History",
+  "step": "Step",
+  "stepOf": "Step {{current}} of {{total}}",
+  "waitingOn": "Waiting on",
+  "commentOptional": "Comment (optional)",
+  "approving": "Approving…",
+  "rejecting": "Rejecting…"
+}

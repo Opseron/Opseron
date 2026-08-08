@@ -1,0 +1,97 @@
+{
+  "noData": "No hay datos disponibles",
+  "noDataShort": "Sin datos",
+  "noPipelineData": "Sin datos de pipeline",
+  "noDistributionData": "Sin datos de distribución",
+  "noLocationData": "Sin datos de ubicación",
+  "noServices": "Sin servicios",
+  "noTeamMembers": "Sin miembros del equipo",
+  "failedToLoad": "Error al cargar",
+  "failedToLoadData": "Error al cargar datos",
+  "retry": "Reintentar",
+  "updating": "Actualizando",
+  "inactive": "Inactivo",
+  "noBranchLocations": "Sin ubicaciones de sucursal. Añade un país en Configuración → Sucursales.",
+  "region_one": "región",
+  "region_other": "regiones",
+  "location_one": "ubicación",
+  "location_other": "ubicaciones",
+  "filterPlaceholder": "Filtrar...",
+  "justNow": "ahora mismo",
+  "minutesAgo": "hace {{count}} min",
+  "hoursAgo": "hace {{count}} h",
+  "daysAgo": "hace {{count}} d",
+  "gauge": {
+    "critical": "Crítico",
+    "low": "Bajo",
+    "moderate": "Moderado",
+    "onTrack": "En camino",
+    "excellent": "Excelente"
+  },
+  "insight": {
+    "impactDrivers": "Factores de impacto",
+    "needsAttention": "Necesita atención",
+    "confidence": {
+      "high": "alta confianza",
+      "medium": "confianza media",
+      "low": "baja confianza"
+    },
+    "more": "+{{count}} más"
+  },
+  "calendar": {
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "months": {
+      "january": "Enero",
+      "february": "Febrero",
+      "march": "Marzo",
+      "april": "Abril",
+      "may": "Mayo",
+      "june": "Junio",
+      "july": "Julio",
+      "august": "Agosto",
+      "september": "Septiembre",
+      "october": "Octubre",
+      "november": "Noviembre",
+      "december": "Diciembre"
+    },
+    "days": {
+      "mo": "Lu",
+      "tu": "Ma",
+      "we": "Mi",
+      "th": "Ju",
+      "fr": "Vi",
+      "sa": "Sá",
+      "su": "Do"
+    }
+  },
+  "orgChart": {
+    "departments": {
+      "management": "Dirección",
+      "sales": "Ventas",
+      "presales": "Preventa",
+      "project_management": "Proyectos",
+      "finance": "Finanzas",
+      "operations": "Operaciones",
+      "support": "Soporte",
+      "hr": "RRHH"
+    }
+  },
+  "map": {
+    "low": "Bajo",
+    "high": "Alto"
+  },
+  "list": {
+    "ofTotal": "{{from}}–{{to}} de {{total}}"
+  },
+  "updatedNow": "Actualizado ahora",
+  "updatedAt": "Actualizado {{time}}",
+  "target": "Objetivo: {{value}}",
+  "lastMonth": "Mes pasado: {{value}}",
+  "vsLastMonth": "{{delta}}% vs mes pasado",
+  "growth": "+{{pct}}% crecimiento",
+  "nothingToShow": "Nada que mostrar",
+  "viewAll": "Ver todo",
+  "viewPipeline": "Ver pipeline",
+  "viewAllLeads": "Ver todos los leads"
+}

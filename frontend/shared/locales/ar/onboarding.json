@@ -1,0 +1,137 @@
+{
+  "setupWizard": "معالج الإعداد",
+  "welcome": {
+    "title": "مرحباً",
+    "subtitle": "ابدأ مع منصتك",
+    "heading": "مرحباً بك في Opseron",
+    "description": "دعنا نعدّ منصتك في خطوات بسيطة.",
+    "getStarted": "ابدأ الآن",
+    "steps": {
+      "chooseModules": "اختر الوحدات",
+      "setupProfile": "إعداد الملف الشخصي",
+      "importData": "استيراد البيانات"
+    }
+  },
+  "modules": {
+    "title": "اختيار الوحدات",
+    "subtitle": "اختر الخدمات التي تحتاجها",
+    "heading": "اختر وحداتك",
+    "bundles": {
+      "starter": "مبتدئ",
+      "starterDesc": "أدوات أساسية للفرق الصغيرة",
+      "growth": "نمو",
+      "growthDesc": "مجموعة كاملة للمبيعات والتسويق والعمليات",
+      "enterprise": "مؤسسي",
+      "enterpriseDesc": "منصة كاملة مع جميع الوحدات والامتثال",
+      "custom": "مخصص"
+    },
+    "groups": {
+      "sales": "المبيعات",
+      "finance": "المالية",
+      "operations": "العمليات",
+      "people": "الأشخاص",
+      "support": "الدعم",
+      "system": "النظام"
+    },
+    "items": {
+      "crm": "إدارة العملاء",
+      "crmDesc": "جهات الاتصال والحسابات ومسار المبيعات",
+      "leads": "العملاء المحتملون والفرص",
+      "leadsDesc": "إدارة العملاء المحتملين وتتبع الفرص",
+      "quotations": "عروض الأسعار",
+      "quotationsDesc": "تهيئة وتسعير وعرض المنتجات",
+      "marketing": "التسويق",
+      "marketingDesc": "الحملات وتقييم العملاء واستطلاعات NPS",
+      "finance": "المالية والمحاسبة",
+      "financeDesc": "دفتر الأستاذ والفواتير والتسوية البنكية",
+      "commerce": "التجارة",
+      "commerceDesc": "الطلبات والعقود والاشتراكات",
+      "procurement": "المشتريات",
+      "procurementDesc": "أوامر الشراء وإدارة المخزون",
+      "catalog": "كتالوج المنتجات",
+      "catalogDesc": "المنتجات والوحدات والتسعير",
+      "mrp": "التصنيع",
+      "mrpDesc": "قوائم المواد وأوامر العمل وتخطيط الإنتاج",
+      "hr": "الموارد البشرية",
+      "hrDesc": "الموظفون والرواتب وإدارة الإجازات",
+      "projects": "المشاريع",
+      "projectsDesc": "إدارة المشاريع وتتبع الوقت",
+      "tickets": "تذاكر الدعم",
+      "ticketsDesc": "دعم العملاء وإدارة اتفاقية مستوى الخدمة",
+      "knowledge": "قاعدة المعرفة",
+      "knowledgeDesc": "التوثيق الداخلي والأسئلة الشائعة",
+      "service": "الخدمة الميدانية",
+      "serviceDesc": "أوامر الخدمة وصيانة المعدات",
+      "compliance": "الامتثال",
+      "complianceDesc": "أدوات GDPR/CCPA وتقييم المخاطر",
+      "developer": "أدوات المطورين",
+      "developerDesc": "مفاتيح API والويب هوك والتكاملات"
+    },
+    "dependencies": {
+      "quotationsRequiresLeads": "عروض الأسعار تتطلب العملاء المحتملين والفرص"
+    }
+  },
+  "planBilling": {
+    "title": "الخطة والفوترة",
+    "subtitle": "اختر خطة اشتراكك"
+  },
+  "domain": {
+    "free_subdomain_assigned": "تم تعيين النطاق الفرعي Opseron الخاص بك تلقائياً.",
+    "option_custom": "استخدام نطاق مخصص",
+    "option_subdomain": "استخدام نطاق فرعي Opseron",
+    "dns_txt_instructions": "أضف سجل TXT عند _opseron-verify.{{domain}} بالقيمة opseron-verify={{token}}.",
+    "file_verification_instructions": "استضف /.well-known/opseron-verify.txt بمحتوى رمز التحقق الخاص بك.",
+    "error_reserved_domain": "هذا النطاق محجوز ولا يمكن استخدامه.",
+    "error_invalid_domain": "هذا النطاق غير صالح. أدخل نطاقًا مثل erp.example.com."
+  },
+  "organization": {
+    "title": "المنظمة",
+    "subtitle": "أخبرنا عن شركتك",
+    "heading": "ملف المنظمة",
+    "orgName": "اسم المنظمة",
+    "defaultCurrency": "العملة الافتراضية",
+    "timezone": "المنطقة الزمنية",
+    "website": "الموقع الإلكتروني",
+    "phone": "الهاتف",
+    "address": "العنوان"
+  },
+  "questionnaire": {
+    "title": "الملف التجاري",
+    "subtitle": "ساعدنا في تخصيص تجربتك",
+    "heading": "الملف التجاري",
+    "description": "ساعدنا في تخصيص تجربتك. جميع الحقول اختيارية.",
+    "employees": "عدد الموظفين",
+    "industry": "الصناعة الرئيسية",
+    "revenue": "الإيرادات السنوية",
+    "locations": "مواقع المكاتب",
+    "departments": "الأقسام",
+    "timeline": "جدول الإطلاق",
+    "goals": "الأهداف الرئيسية (اختر كل ما ينطبق)"
+  },
+  "import": {
+    "title": "استيراد البيانات",
+    "subtitle": "أحضر بياناتك الحالية",
+    "heading": "استيراد بياناتك",
+    "items": {
+      "customers": "العملاء",
+      "customersDesc": "استيراد حسابات العملاء",
+      "contacts": "جهات الاتصال",
+      "contactsDesc": "استيراد الأشخاص",
+      "products": "المنتجات",
+      "productsDesc": "استيراد كتالوج المنتجات",
+      "employees": "الموظفون",
+      "employeesDesc": "استيراد سجلات الموظفين",
+      "chartOfAccounts": "دليل الحسابات",
+      "chartOfAccountsDesc": "استيراد حسابات دفتر الأستاذ"
+    },
+    "downloadTemplate": "تحميل القالب",
+    "uploadCsv": "رفع CSV"
+  },
+  "complete": {
+    "title": "تم الإعداد",
+    "subtitle": "منصتك جاهزة",
+    "heading": "كل شيء جاهز!",
+    "description": "تم تهيئة منصتك. يمكنك البدء في استخدامها الآن.",
+    "goToDashboard": "الذهاب للوحة المعلومات"
+  }
+}

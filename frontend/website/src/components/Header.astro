@@ -1,0 +1,455 @@
+---
+import type { Locale } from "../i18n/locales";
+import type { SiteUi } from "../i18n/types";
+import { localizedPath } from "../utils/url";
+
+interface Props {
+  locale: Locale;
+  ui: SiteUi;
+  /** locale-agnostic page path, e.g. "/", "/platform" */
+  path: string;
+}
+
+const { locale, ui, path } = Astro.props;
+const link = (p: string) => localizedPath(locale, p);
+const isActive = (p: string) => path === p;
+const navItems = [
+  { href: "/platform", label: ui.nav.platform },
+  { href: "/features", label: ui.nav.features },
+  { href: "/pricing", label: ui.nav.pricing },
+];
+const solItems = ui.solutionsMenu;
+---
+
+<header class="site-head">
+  <div class="site-head__inner op-container">
+    <a class="site-head__brand" href={link("/")} aria-label="Opseron — home">
+      <span class="site-head__mark" aria-hidden="true">
+        <img src="/Logo-256.png" alt="" width="28" height="28" />
+      </span>
+      <span class="site-head__word">Opseron</span>
+    </a>
+
+    <nav class="site-head__nav" aria-label="Primary">
+      <ul>
+        <li>
+          <a href={link("/platform")} class:list={[{ "is-active": isActive("/platform") }]}>
+            {ui.nav.platform}
+          </a>
+        </li>
+        <li>
+          <a href={link("/features")} class:list={[{ "is-active": isActive("/features") }]}>
+            {ui.nav.features}
+          </a>
+        </li>
+        <li>
+          <a href={link("/pricing")} class:list={[{ "is-active": isActive("/pricing") }]}>
+            {ui.nav.pricing}
+          </a>
+        </li>
+        <li class="has-menu">
+          <button type="button" aria-haspopup="true" aria-expanded="false" data-solutions-toggle>
+            {ui.nav.solutions}
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <div class="site-head__menu" data-solutions-menu>
+            <ul>
+              {
+                solItems.map((item) => (
+                  <li>
+                    <a href={link(item.href)}>{item.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a href={link("/security")} class:list={[{ "is-active": isActive("/security") }]}>
+            {ui.nav.security}
+          </a>
+        </li>
+        <li>
+          <a href={link("/blog")} class:list={[{ "is-active": isActive("/blog") }]}>
+            {ui.nav.blog}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="site-head__actions">
+      <a class="op-btn op-btn--ghost op-btn--sm site-head__signin" href="https://app.opseron.com" target="_blank" rel="noopener">
+        {ui.nav.signIn}
+      </a>
+      <a class="op-btn op-btn--primary op-btn--sm site-head__demo" href={link("/contact")}>
+        {ui.nav.demo}
+      </a>
+      <button type="button" class="site-head__burger" data-menu-toggle aria-label={ui.common.openMenu}>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="site-head__mobile" data-mobile-menu aria-label="Mobile">
+    <ul class="site-head__mobile-cta">
+      <li><a href="https://app.opseron.com" target="_blank" rel="noopener">{ui.nav.signIn}</a></li>
+      <li><a href={link("/contact")}>{ui.nav.demo}</a></li>
+    </ul>
+    <ul>
+      <li><a href={link("/platform")}>{ui.nav.platform}</a></li>
+      <li><a href={link("/features")}>{ui.nav.features}</a></li>
+      <li><a href={link("/pricing")}>{ui.nav.pricing}</a></li>
+      <li><a href={link("/security")}>{ui.nav.security}</a></li>
+      <li><a href={link("/blog")}>{ui.nav.blog}</a></li>
+      <li><a href={link("/contact")}>{ui.nav.contact}</a></li>
+      {
+        solItems.map((item) => (
+          <li><a href={link(item.href)}>{item.label}</a></li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: transparent;
+    padding-bottom: 0.25rem;
+  }
+
+  .site-head__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 62rem;
+    height: 3.5rem;
+    margin-top: 0.875rem;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--op-hairline-strong);
+    box-shadow: 0 12px 40px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  .site-head__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+    text-decoration: none;
+    margin-inline-end: auto;
+  }
+
+  .site-head__mark {
+    display: inline-flex;
+  }
+
+  .site-head__mark img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .site-head__mark svg {
+    display: block;
+  }
+
+  .site-head__word {
+    font-family: var(--op-font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+  }
+
+  .site-head__nav > ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-head__nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.9375rem;
+    font-weight: 520;
+    text-decoration: none;
+    color: var(--op-ink-2);
+    transition: color var(--op-dur-quick), background var(--op-dur-quick);
+  }
+
+  .site-head__nav a:hover {
+    color: var(--op-ink);
+    background: var(--op-surface-2);
+  }
+
+  .site-head__nav a.is-active {
+    color: var(--op-ink);
+    box-shadow: inset 0 -2px 0 var(--op-accent);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .has-menu {
+    position: relative;
+  }
+
+  .has-menu > button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    background: none;
+    font-size: 0.9375rem;
+    font-weight: 520;
+    color: var(--op-ink-2);
+    border-radius: 6px;
+  }
+
+  .has-menu > button:hover {
+    color: var(--op-ink);
+    background: var(--op-surface-2);
+  }
+
+  .site-head__menu {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    inset-inline-start: 0;
+    min-width: 15rem;
+    padding: 0.5rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+    box-shadow: 0 16px 40px rgba(18, 18, 18, 0.12);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity var(--op-dur-quick), transform var(--op-dur-quick);
+  }
+
+  .has-menu.is-open .site-head__menu {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .site-head__menu a {
+    display: block;
+    width: 100%;
+  }
+
+  .site-head__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+
+  .site-head__actions .op-btn--sm {
+    flex: 0 0 auto;
+    min-width: max-content;
+    white-space: nowrap;
+  }
+
+  .site-head__burger {
+    display: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--op-hairline);
+    border-radius: 6px;
+    background: transparent;
+    padding: 0;
+  }
+
+  .site-head__burger span {
+    width: 1.125rem;
+    height: 2px;
+    background: var(--op-ink);
+    transition: transform var(--op-dur-quick);
+  }
+
+  .site-head.is-menu-open .site-head__burger span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .site-head.is-menu-open .site-head__burger span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .site-head__mobile {
+    display: none;
+    margin: 0.5rem 1rem 1rem;
+    padding: 1rem;
+    border: 1px solid var(--op-hairline);
+    border-radius: 1rem;
+    background: var(--op-surface);
+    box-shadow: 0 16px 40px rgba(15, 15, 15, 0.12);
+  }
+
+  .site-head.is-menu-open .site-head__mobile {
+    display: block;
+  }
+
+  .site-head__mobile ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0.75rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .site-head__mobile a {
+    display: block;
+    padding: 0.625rem 0;
+    font-size: 1.0625rem;
+    font-weight: 520;
+    text-decoration: none;
+  }
+
+  .site-head__mobile-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding-bottom: 0.875rem;
+    margin-bottom: 0.875rem;
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .site-head__mobile-cta a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--op-hairline-strong);
+    border-radius: var(--op-radius-sm);
+    font-size: 0.9375rem;
+    font-weight: 560;
+    text-align: center;
+  }
+
+  .site-head__mobile-cta li:last-child a {
+    background: var(--op-accent);
+    color: var(--op-accent-ink);
+    border-color: transparent;
+  }
+
+  @media (max-width: 1439px) {
+    .site-head__inner {
+      gap: 1rem;
+      padding-inline: 1.25rem;
+    }
+
+    .site-head__nav a,
+    .has-menu > button {
+      padding-inline: 0.625rem;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .site-head__inner {
+      max-width: none;
+      width: calc(100% - 1.25rem);
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .site-head__inner {
+      height: 3.25rem;
+      margin-top: 0.625rem;
+      padding-inline: 0.875rem;
+      gap: 0.5rem;
+    }
+
+    .site-head__nav {
+      display: none;
+    }
+
+    .site-head__actions .op-btn--sm {
+      min-height: 2.125rem;
+      padding-inline: 0.625rem;
+      font-size: 0.8125rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .site-head__burger {
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .site-head__demo {
+      display: none;
+    }
+
+    .site-head__signin {
+      min-height: 2.125rem;
+      padding-inline: 0.625rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  @media (max-width: 379px) {
+    .site-head__inner {
+      padding-inline: 0.75rem;
+    }
+
+    .site-head__brand {
+      gap: 0.5rem;
+    }
+
+    .site-head__mark img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .site-head__word {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<script>
+  const head = document.querySelector(".site-head");
+  const burger = head?.querySelector("[data-menu-toggle]");
+  const solToggle = head?.querySelector("[data-solutions-toggle]");
+  const solMenu = head?.querySelector(".has-menu");
+
+  burger?.addEventListener("click", () => {
+    const open = head?.classList.toggle("is-menu-open");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+
+  solToggle?.addEventListener("click", () => {
+    solMenu?.classList.toggle("is-open");
+    solToggle.setAttribute("aria-expanded", String(solMenu?.classList.contains("is-open")));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!(e.target as Element).closest(".has-menu")) solMenu?.classList.remove("is-open");
+    if (!(e.target as Element).closest(".site-head__mobile") && !(e.target as Element).closest("[data-menu-toggle]")) {
+      head?.classList.remove("is-menu-open");
+    }
+  });
+</script>

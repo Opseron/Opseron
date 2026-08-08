@@ -1,0 +1,13 @@
+{
+  "vendorNotFound": "المورد غير موجود",
+  "vendorDetails": "تفاصيل المورد",
+  "productCatalog": "كتالوج المنتجات",
+  "addProduct": "إضافة منتج",
+  "vendorContacts": "جهات اتصال المورد",
+  "noProductsYet": "لا توجد منتجات بعد.",
+  "products": "منتجات",
+  "evaluate": "تقييم",
+  "msrp": "السعر الموصى به ($)",
+  "overview": "نظرة عامة",
+  "contacts": "جهات الاتصال"
+}

@@ -1,0 +1,97 @@
+{
+  "noData": "Keine Daten verfügbar",
+  "noDataShort": "Keine Daten",
+  "noPipelineData": "Keine Pipeline-Daten",
+  "noDistributionData": "Keine Verteilungsdaten",
+  "noLocationData": "Keine Standortdaten",
+  "noServices": "Keine Dienste",
+  "noTeamMembers": "Noch keine Teammitglieder",
+  "failedToLoad": "Laden fehlgeschlagen",
+  "failedToLoadData": "Datenladen fehlgeschlagen",
+  "retry": "Erneut versuchen",
+  "updating": "Wird aktualisiert",
+  "inactive": "Inaktiv",
+  "noBranchLocations": "Keine Filialstandorte. Fügen Sie ein Land in Einstellungen → Filialen hinzu.",
+  "region_one": "Region",
+  "region_other": "Regionen",
+  "location_one": "Standort",
+  "location_other": "Standorte",
+  "filterPlaceholder": "Filtern...",
+  "justNow": "gerade eben",
+  "minutesAgo": "vor {{count}} Min.",
+  "hoursAgo": "vor {{count}} Std.",
+  "daysAgo": "vor {{count}} T.",
+  "gauge": {
+    "critical": "Kritisch",
+    "low": "Niedrig",
+    "moderate": "Moderat",
+    "onTrack": "Auf Kurs",
+    "excellent": "Ausgezeichnet"
+  },
+  "insight": {
+    "impactDrivers": "Einflussfaktoren",
+    "needsAttention": "Benötigt Aufmerksamkeit",
+    "confidence": {
+      "high": "hohe Konfidenz",
+      "medium": "mittlere Konfidenz",
+      "low": "niedrige Konfidenz"
+    },
+    "more": "+{{count}} weitere"
+  },
+  "calendar": {
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "months": {
+      "january": "Januar",
+      "february": "Februar",
+      "march": "März",
+      "april": "April",
+      "may": "Mai",
+      "june": "Juni",
+      "july": "Juli",
+      "august": "August",
+      "september": "September",
+      "october": "Oktober",
+      "november": "November",
+      "december": "Dezember"
+    },
+    "days": {
+      "mo": "Mo",
+      "tu": "Di",
+      "we": "Mi",
+      "th": "Do",
+      "fr": "Fr",
+      "sa": "Sa",
+      "su": "So"
+    }
+  },
+  "orgChart": {
+    "departments": {
+      "management": "Management",
+      "sales": "Vertrieb",
+      "presales": "Vorverkauf",
+      "project_management": "Projekte",
+      "finance": "Finanzen",
+      "operations": "Betrieb",
+      "support": "Support",
+      "hr": "Personal"
+    }
+  },
+  "map": {
+    "low": "Niedrig",
+    "high": "Hoch"
+  },
+  "list": {
+    "ofTotal": "{{from}}–{{to}} von {{total}}"
+  },
+  "updatedNow": "Jetzt aktualisiert",
+  "updatedAt": "Aktualisiert {{time}}",
+  "target": "Ziel: {{value}}",
+  "lastMonth": "Letzter Monat: {{value}}",
+  "vsLastMonth": "{{delta}}% vs. letzter Monat",
+  "growth": "+{{pct}}% Wachstum",
+  "nothingToShow": "Nichts anzuzeigen",
+  "viewAll": "Alle anzeigen",
+  "viewPipeline": "Pipeline anzeigen",
+  "viewAllLeads": "Alle Leads anzeigen"
+}

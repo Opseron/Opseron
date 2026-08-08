@@ -1,0 +1,41 @@
+# Copy this file to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars to git
+
+# ── Oracle Cloud credentials ──────────────────────────────────────────────────
+# Find these in Oracle Cloud Console → Profile → API Keys
+tenancy_ocid     = "ocid1.tenancy.oc1..aaaa..."
+user_ocid        = "ocid1.user.oc1..aaaa..."
+fingerprint      = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
+private_key_path = "~/.oci/oci_api_key.pem"
+
+# ── Region ────────────────────────────────────────────────────────────────────
+# Current production region: Casablanca, Morocco
+#   af-casablanca-1   Casablanca, Morocco  ← active
+#
+# Other available regions:
+#   eu-frankfurt-1    Frankfurt, Germany
+#   eu-paris-1        Paris, France
+#   me-jeddah-1       Jeddah, Saudi Arabia
+#   us-ashburn-1      Ashburn, USA (East)
+#   ap-singapore-1    Singapore
+region = "af-casablanca-1"
+
+# ── Project ───────────────────────────────────────────────────────────────────
+project_name = "opseron"
+environment  = "production"
+
+# ── Compute (ARM A1 — Always Free: 4 OCPU / 24 GB total) ─────────────────────
+# Set these in your real terraform.tfvars — never commit actual OCIDs/IPs.
+# Availability Domain: set in tfvars  |  Fault Domain: set in tfvars
+# Public IP: configured externally (DEPLOY_HOST)  |  Username: ubuntu
+instance_shape     = "VM.Standard.A1.Flex"
+instance_ocpus     = 4
+instance_memory_gb = 24
+
+# Ubuntu 24.04 ARM image OCID for af-casablanca-1:
+# Image: Canonical-Ubuntu-24.04-aarch64-2025.12.09-0
+ubuntu_image_ocid = "ocid1.image.oc1..aaaaaaa...REPLACE_WITH_YOUR_IMAGE_OCID"
+
+# ── SSH ───────────────────────────────────────────────────────────────────────
+# Key file: set in your real tfvars  (stored securely, never commit)
+ssh_public_key_path = "~/.ssh/id_ed25519.pub"

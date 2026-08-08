@@ -1,0 +1,225 @@
+groups:
+  - name: opseron-critical
+    interval: 15s
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status_code=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total[5m]))
+            * 100
+          ) > 5
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "High HTTP 5xx error rate ({{ $value | humanizePercentage }} over 5m)"
+          description: >
+            The aggregate 5xx error rate across all services has exceeded 5%.
+            Current rate: {{ $value | humanizePercentage }} over the last 5 minutes.
+          runbook_url: "https://wiki.opseron.io/runbooks/high-error-rate"
+
+      - alert: HighLatency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service)
+          ) > 2
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "p95 latency > 2s for {{ $labels.service }}"
+          description: >
+            Service {{ $labels.service }} has a p95 response latency of
+            {{ $value | humanizeDuration }}, exceeding the 2 second threshold.
+          runbook_url: "https://wiki.opseron.io/runbooks/high-latency"
+
+      - alert: ServiceDown
+        expr: absent(up{job=~".+"}) == 1
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+          description: >
+            Prometheus target {{ $labels.job }} (instance {{ $labels.instance }})
+            has been unreachable for more than 1 minute.
+          runbook_url: "https://wiki.opseron.io/runbooks/service-down"
+
+      - alert: RedisMemoryPressure
+        expr: |
+          (
+            redis_memory_used_bytes / redis_memory_max_bytes
+            * 100
+          ) > 80
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Redis memory usage > 80%"
+          description: >
+            Redis instance is at {{ $value | humanizePercentage }} memory usage.
+            Consider scaling up or evicting stale keys.
+          runbook_url: "https://wiki.opseron.io/runbooks/redis-memory"
+
+      - alert: PostgresConnectionsHigh
+        expr: pg_stat_activity_count > 150
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "PostgreSQL connection count high"
+          description: >
+            PostgreSQL has {{ $value }} active connections, exceeding the
+            150 threshold. Consider increasing pool size or investigating
+            connection leaks.
+          runbook_url: "https://wiki.opseron.io/runbooks/postgres-connections"
+
+      - alert: KafkaDisconnected
+        expr: kafka_consumer_group_disconnected == 1
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Kafka consumer group disconnected"
+          description: >
+            One or more Kafka consumer groups have been disconnected for
+            more than 1 minute. Check broker availability and consumer health.
+          runbook_url: "https://wiki.opseron.io/runbooks/kafka-disconnect"
+
+      - alert: HighEventLoopLag
+        expr: nodejs_eventloop_lag_seconds > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High Node.js event loop lag on {{ $labels.service }}"
+          description: >
+            Service {{ $labels.service }} is experiencing event loop lag of
+            {{ $value | humanizeDuration }}, above the 50ms threshold.
+            Check for blocking operations or CPU-bound tasks.
+          runbook_url: "https://wiki.opseron.io/runbooks/event-loop-lag"
+
+  - name: opseron-business
+    interval: 30s
+    rules:
+      - alert: HighFailedJobs
+        expr: |
+          sum(
+            rate(bullmq_jobs_failed_total[5m])
+          ) > 5
+        for: 2m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High number of failed BullMQ jobs"
+          description: >
+            More than 5 BullMQ jobs have failed in the last 5 minutes.
+            Current rate: {{ $value | humanize }} jobs/s.
+            Check queue worker logs for errors.
+          runbook_url: "https://wiki.opseron.io/runbooks/failed-jobs"
+
+      - alert: LowDiskSpace
+        expr: |
+          (
+            node_filesystem_avail_bytes{mountpoint="/"}
+            /
+            node_filesystem_size_bytes{mountpoint="/"}
+            * 100
+          ) < 10
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Disk space below 10% on {{ $labels.instance }}"
+          description: >
+            Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }}
+            has only {{ $value | humanizePercentage }} free space remaining.
+            Clean up logs, old data, or expand the volume.
+          runbook_url: "https://wiki.opseron.io/runbooks/disk-space"
+
+      - alert: CertificateExpiry
+        expr: |
+          (
+            certmanager_certificate_expiration_timestamp_seconds
+            - time()
+          ) / 86400 < 30
+        for: 1h
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "TLS certificate for {{ $labels.name }} expires in < 30 days"
+          description: >
+            Certificate {{ $labels.name }} will expire in
+            {{ $value | humanizeDuration }}. Renew before it expires to
+            avoid service interruption.
+          runbook_url: "https://wiki.opseron.io/runbooks/certificate-renewal"
+
+  - name: opseron-audit
+    interval: 30s
+    rules:
+      # Auth-service audit detection patterns (auth_audit_alerts_total is a
+      # cumulative counter exposed by auth-service-go /metrics; rate keeps the
+      # alert firing only while new alerts are being produced).
+      - alert: AuditImpossibleTravel
+        expr: |
+          sum(
+            rate(auth_audit_alerts_total{pattern="impossible_travel"}[5m])
+          ) > 0
+        for: 1m
+        labels:
+          severity: critical
+          team: security
+        annotations:
+          summary: "Impossible travel detected: two logins from distinct IPs within one hour"
+          description: >
+            A user logged in successfully from two different IP addresses
+            within the configured travel window ({{ $labels.pattern }}).
+            Investigate the account for credential theft or session misuse.
+          runbook_url: "https://wiki.opseron.io/runbooks/impossible-travel"
+
+      - alert: AuditPrivilegeEscalation
+        expr: |
+          sum(
+            rate(auth_audit_alerts_total{pattern="privilege_escalation"}[5m])
+          ) > 0
+        for: 1m
+        labels:
+          severity: critical
+          team: security
+        annotations:
+          summary: "Privilege escalation detected: role/permission grant events"
+          description: >
+            One or more role or permission grant events were detected by the
+            audit alert engine. Review the alert details in the audit console
+            and verify the grant was authorized.
+          runbook_url: "https://wiki.opseron.io/runbooks/privilege-escalation"
+
+      - alert: AuditTokenAbuse
+        expr: |
+          sum(
+            rate(auth_audit_alerts_total{pattern="token_abuse"}[5m])
+          ) > 0
+        for: 1m
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "Token abuse detected: refresh reuse / token validation failures"
+          description: >
+            Refresh-token reuse or repeated token validation failures were
+            detected by the audit alert engine. A stolen session token may be
+            in circulation - revoke affected sessions.
+          runbook_url: "https://wiki.opseron.io/runbooks/token-abuse"

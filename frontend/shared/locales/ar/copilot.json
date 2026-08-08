@@ -1,0 +1,14 @@
+{
+  "title": "مساعد الذكاء الاصطناعي",
+  "placeholder": "اسألني أي شيء…",
+  "send": "إرسال",
+  "thinking": "جارٍ التفكير…",
+  "conversationHistory": "سجل المحادثات",
+  "noConversations": "لا توجد محادثات بعد",
+  "newChat": "محادثة جديدة",
+  "deleteChat": "حذف المحادثة",
+  "clearAll": "مسح الكل",
+  "contextLabel": "السياق",
+  "suggestions": "اقتراحات",
+  "askAbout": "اسأل عن {{topic}}"
+}

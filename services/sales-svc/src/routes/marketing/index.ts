@@ -1,0 +1,34 @@
+import { Router } from 'express';
+import { marketingRouter } from './marketing.js';
+import { campaignsRouter } from './campaigns.js';
+import { searchRouter } from './search.js';
+import { scoringModelsRouter } from './scoringModels.js';
+import { scoringRouter } from './scoring.js';
+import { internalRouter } from './internal.js';
+import { emailTemplatesRouter } from './emailTemplates.js';
+import { emailEventsRouter } from './emailEvents.js';
+import { deliverabilityRouter } from './deliverability.js';
+import { automationRouter } from './automation.js';
+import { attributionRouter } from './attribution.js';
+import { statsRouter } from './stats.js';
+import { vendoredMarketingSettingsRouter } from '../../vendored/marketing-service/settings.js';
+import { vendoredMarketingWidgetsRouter } from '../../vendored/marketing-service/widgetStats.js';
+
+const router = Router();
+router.use('/', vendoredMarketingWidgetsRouter);
+router.use('/', vendoredMarketingSettingsRouter);
+router.use('/', marketingRouter);
+router.use('/campaigns', campaignsRouter);
+router.use('/search', searchRouter);
+router.use('/scoring-models', scoringModelsRouter);
+router.use('/scoring', scoringRouter);
+router.use('/scoring-rules', scoringRouter);
+router.use('/internal', internalRouter);
+router.use('/email-templates', emailTemplatesRouter);
+router.use('/email-events', emailEventsRouter);
+router.use('/deliverability', deliverabilityRouter);
+router.use('/automation', automationRouter);
+router.use('/attribution', attributionRouter);
+router.use('/stats', statsRouter);
+
+export default router;

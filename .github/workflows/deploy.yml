@@ -1,0 +1,126 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      service:
+        description: >-
+          Service name to deploy (e.g. api-gateway, sales-svc, shell).
+          Use "all" to deploy every service.
+        required: true
+        default: all
+        type: string
+      environment:
+        description: Target environment
+        required: true
+        default: staging
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: read
+  packages: write
+  statuses: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+        with:
+          driver-opts: network=host
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Create pending deployment status
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.sha,
+              state: 'pending',
+              context: 'deploy/${{ inputs.environment }}',
+              description: 'Deploying ${{ inputs.service }} to ${{ inputs.environment }}'
+            });
+
+      - name: Build and push images
+        run: |
+          if [ "${{ inputs.service }}" = "all" ]; then
+            docker buildx bake -f docker/bake.hcl --push
+          else
+            docker buildx bake -f docker/bake.hcl --push "${{ inputs.service }}"
+          fi
+        env:
+          REGISTRY: ${{ secrets.DOCKER_REGISTRY }}
+          TAG: ${{ github.sha }}
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          command_timeout: 300s
+          script: |
+            set -e
+            cd /home/ubuntu/opseron
+
+            export REGISTRY=${{ secrets.DOCKER_REGISTRY }}
+            export TAG=${{ github.sha }}
+
+            echo "${{ secrets.DOCKER_PASSWORD }}" | docker login ghcr.io -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+            if [ "${{ inputs.service }}" = "all" ]; then
+              docker compose build --pull
+              docker compose up -d
+            else
+              docker compose build --pull "${{ inputs.service }}"
+              docker compose up -d "${{ inputs.service }}"
+            fi
+
+            docker image prune -f
+
+      - name: Mark deployment successful
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.sha,
+              state: 'success',
+              context: 'deploy/${{ inputs.environment }}',
+              description: '${{ inputs.service }} deployed to ${{ inputs.environment }}'
+            });
+
+      - name: Mark deployment failed
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.sha,
+              state: 'failure',
+              context: 'deploy/${{ inputs.environment }}',
+              description: 'Deploy of ${{ inputs.service }} to ${{ inputs.environment }} failed'
+            });

@@ -1,0 +1,116 @@
+{
+  "packId": "manufacturing",
+  "version": "1.0.0",
+  "name": "Manufacturing Pack",
+  "industry": "manufacturing",
+  "definition": {
+    "chartOfAccounts": [
+      { "code": "1000", "name": "Share Capital", "type": "equity", "class": 1 },
+      { "code": "1010", "name": "Retained Earnings", "type": "equity", "class": 1 },
+      { "code": "1500", "name": "Long-Term Debt", "type": "liability", "class": 1 },
+      { "code": "2000", "name": "Land & Buildings", "type": "asset", "class": 2 },
+      { "code": "2010", "name": "Machinery & Equipment", "type": "asset", "class": 2 },
+      { "code": "2020", "name": "Accumulated Depreciation — Machinery", "type": "asset", "class": 2 },
+      { "code": "2030", "name": "Vehicles", "type": "asset", "class": 2 },
+      { "code": "3000", "name": "Raw Materials Inventory", "type": "asset", "class": 3 },
+      { "code": "3010", "name": "Work-In-Progress (WIP)", "type": "asset", "class": 3 },
+      { "code": "3020", "name": "Finished Goods Inventory", "type": "asset", "class": 3 },
+      { "code": "3030", "name": "Accounts Receivable", "type": "asset", "class": 3 },
+      { "code": "3040", "name": "Prepaid Expenses", "type": "asset", "class": 3 },
+      { "code": "4000", "name": "Accounts Payable", "type": "liability", "class": 4 },
+      { "code": "4010", "name": "Accrued Wages", "type": "liability", "class": 4 },
+      { "code": "4020", "name": "VAT Payable", "type": "liability", "class": 4 },
+      { "code": "5000", "name": "Cash", "type": "asset", "class": 5 },
+      { "code": "5010", "name": "Bank Account", "type": "asset", "class": 5 },
+      { "code": "6000", "name": "Product Sales Revenue", "type": "revenue", "class": 6 },
+      { "code": "6010", "name": "Scrap & By-Product Revenue", "type": "revenue", "class": 6 },
+      { "code": "7000", "name": "Raw Material Costs", "type": "expense", "class": 7 },
+      { "code": "7010", "name": "Direct Labor Costs", "type": "expense", "class": 7 },
+      { "code": "7020", "name": "Manufacturing Overhead", "type": "expense", "class": 7 },
+      { "code": "7030", "name": "Depreciation — Manufacturing", "type": "expense", "class": 7 },
+      { "code": "7100", "name": "Selling & Distribution Expenses", "type": "expense", "class": 7 },
+      { "code": "7200", "name": "General & Administrative Expenses", "type": "expense", "class": 7 },
+      { "code": "7300", "name": "Payroll Expenses", "type": "expense", "class": 7 }
+    ],
+    "taxRules": [
+      { "name": "VAT 20%", "rate": 0.20, "locale": "EU", "category": "standard" },
+      { "name": "VAT 10%", "rate": 0.10, "locale": "EU", "category": "reduced" },
+      { "name": "VAT 0% (Export)", "rate": 0.00, "locale": "GLOBAL", "category": "export" },
+      { "name": "Tax Exempt", "rate": 0.00, "locale": "GLOBAL", "category": "exempt" }
+    ],
+    "workflowRules": [
+      {
+        "name": "Low stock reorder alert",
+        "trigger": "inventory.stock_below_reorder_point",
+        "conditions": [],
+        "actions": [
+          { "type": "create_purchase_request", "quantity": "reorder_qty", "vendor": "preferred_vendor" },
+          { "type": "send_notification", "template": "low_stock_alert", "recipient": "procurement_manager" }
+        ]
+      },
+      {
+        "name": "Work order completion → inventory update",
+        "trigger": "workorder.completed",
+        "conditions": [],
+        "actions": [
+          { "type": "update_inventory", "operation": "add_finished_goods" },
+          { "type": "update_inventory", "operation": "consume_raw_materials" }
+        ]
+      },
+      {
+        "name": "Quality inspection failure escalation",
+        "trigger": "quality_inspection.failed",
+        "conditions": [],
+        "actions": [
+          { "type": "hold_work_order" },
+          { "type": "send_notification", "template": "quality_failure", "recipient": "quality_manager" }
+        ]
+      },
+      {
+        "name": "Capacity overload warning",
+        "trigger": "mrp.capacity_exceeded",
+        "conditions": [{ "field": "utilizationPercent", "operator": "gt", "value": 90 }],
+        "actions": [
+          { "type": "send_notification", "template": "capacity_overload", "recipient": "production_manager" }
+        ]
+      }
+    ],
+    "customFields": [
+      {
+        "entityType": "product",
+        "fields": [
+          { "name": "bom_reference", "label": "Bill of Materials Reference", "dataType": "relation", "relatedEntity": "bom", "required": false },
+          { "name": "lead_time_days", "label": "Manufacturing Lead Time (days)", "dataType": "number", "required": true },
+          { "name": "reorder_point", "label": "Reorder Point (units)", "dataType": "number", "required": true },
+          { "name": "safety_stock", "label": "Safety Stock (units)", "dataType": "number", "required": false }
+        ]
+      },
+      {
+        "entityType": "work_order",
+        "fields": [
+          { "name": "work_center", "label": "Work Center", "dataType": "text", "required": true },
+          { "name": "planned_hours", "label": "Planned Hours", "dataType": "number", "required": true },
+          { "name": "actual_hours", "label": "Actual Hours", "dataType": "number", "required": false },
+          { "name": "scrap_qty", "label": "Scrap Quantity", "dataType": "number", "required": false }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "name": "Manufacturing Operations Dashboard",
+        "widgets": [
+          { "type": "kpi", "metric": "open_work_orders", "title": "Open Work Orders" },
+          { "type": "kpi", "metric": "on_time_delivery_rate", "title": "On-Time Delivery Rate" },
+          { "type": "kpi", "metric": "capacity_utilization", "title": "Capacity Utilization" },
+          { "type": "kpi", "metric": "raw_material_stock_value", "title": "Raw Material Stock Value" },
+          { "type": "chart", "chartType": "bar", "metric": "production_by_product", "title": "Production by Product" },
+          { "type": "chart", "chartType": "line", "metric": "capacity_utilization_trend", "title": "Capacity Utilization Trend" },
+          { "type": "list", "metric": "low_stock_items", "title": "Low Stock Alerts" },
+          { "type": "list", "metric": "quality_failures", "title": "Recent Quality Failures" }
+        ]
+      }
+    ],
+    "modules": ["mrp", "procurement", "finance", "hr", "projects"],
+    "topModulesForIndustry": ["mrp", "procurement", "finance"]
+  }
+}

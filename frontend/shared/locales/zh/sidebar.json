@@ -1,0 +1,17 @@
+{
+  "favorites": "收藏夹",
+  "navigation": "导航",
+  "pin": "固定到收藏夹",
+  "unpin": "从收藏夹移除",
+  "collapse": "收起侧边栏",
+  "expand": "展开侧边栏",
+  "failedToLoad": "导航加载失败",
+  "navOutdated": "导航可能已过期",
+  "noFavorites": "暂无收藏",
+  "primaryNavigation": "主导航",
+  "toggleTheme": "切换主题",
+  "themeLight": "浅色模式",
+  "themeDark": "深色模式",
+  "help": "帮助",
+  "signOut": "退出登录"
+}

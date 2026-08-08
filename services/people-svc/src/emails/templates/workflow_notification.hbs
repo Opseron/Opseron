@@ -1,0 +1,6 @@
+Subject: New Workflow Notification
+<h1 style="margin:0 0 12px 0;font-size:22px;color:#0f172a;">{{title}}</h1>
+{{> section content=body}}
+{{#if actionUrl}}
+  {{> button href=actionUrl color=theme.primaryColor label=actionLabel}}
+{{/if}}

@@ -1,0 +1,21 @@
+{
+  "subtitle": "Multi-branch and region configuration",
+  "newBranch": "+ New Branch",
+  "editBranch": "Edit Branch",
+  "createBranch": "Create Branch",
+  "updateBranch": "Update Branch",
+  "treeView": "Tree View",
+  "mapView": "Map View",
+  "hierarchyInfo": "Create branches, regions, or divisions under your organisation. Users can be assigned to specific branches with scoped access.",
+  "hierarchyExample": "Example: HQ → North America → New York Office",
+  "noBranches": "No branches yet. Create your first branch to build your organisation hierarchy.",
+  "branchesTotal": "{{count}} branch(es) total",
+  "rootLevel": "— Root level —",
+  "parentBranch": "Parent Branch",
+  "branchCode": "Branch Code",
+  "domainHint": "Domain Hint",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "branchType": "Type",
+  "slug": "Slug"
+}

@@ -1,0 +1,42 @@
+---
+interface Props {
+  a: string;
+  em?: string;
+  b?: string;
+  tone?: "light" | "dark";
+  center?: boolean;
+  as?: string;
+}
+
+const { a, em, b, tone = "light", center = false, as = "h2" } = Astro.props;
+const Tag = as as keyof HTMLElementTagNameMap;
+const cls = ["op-section-title", tone === "dark" ? "" : ""].join(" ");
+---
+
+<Tag class:list={[cls]}>
+  <span class="op-title-a">{a}</span>{em && <span class="op-em-title">{em}</span>}{b && <span class="op-title-b">{b}</span>}
+</Tag>
+
+<style>
+  .op-section-title {
+    display: block;
+  }
+
+  .op-em-title {
+    color: var(--op-accent);
+    font-style: normal;
+    font-weight: inherit;
+  }
+
+  .op-title-a,
+  .op-title-b {
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .op-title-a,
+    .op-title-b {
+      display: inline;
+    }
+  }
+</style>

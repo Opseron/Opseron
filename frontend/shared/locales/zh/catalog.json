@@ -1,0 +1,11 @@
+{
+  "title": "Product Catalog",
+  "products": "Products",
+  "skus": "SKUs",
+  "skuCode": "SKU Code",
+  "pricingTiers": "Pricing Tiers",
+  "bulkImport": "Bulk Import",
+  "bulkExport": "Bulk Export",
+  "productDetail": "Product Details",
+  "variants": "Variants"
+}

@@ -1,0 +1,21 @@
+{
+  "title": "قوالب التذاكر",
+  "subtitle": "قوالب مُعبأة مسبقاً لتسريع إنشاء التذاكر",
+  "newTemplate": "+ قالب جديد",
+  "editTemplate": "تعديل القالب",
+  "newTemplateForm": "قالب جديد",
+  "templateName": "اسم القالب *",
+  "templateNamePlaceholder": "مثال: طلب إعادة تعيين كلمة المرور",
+  "categoryPlaceholder": "مثال: تقنية المعلومات، الموارد البشرية",
+  "defaultTitle": "العنوان الافتراضي *",
+  "defaultTitlePlaceholder": "مثال: تعذر الوصول إلى الحساب",
+  "defaultDescription": "الوصف الافتراضي *",
+  "defaultDescriptionPlaceholder": "صف المشكلة بالتفصيل...",
+  "defaultPriority": "الأولوية الافتراضية",
+  "defaultType": "النوع الافتراضي",
+  "updateTemplate": "تحديث القالب",
+  "createTemplate": "إنشاء القالب",
+  "noTemplatesYet": "لا توجد قوالب بعد.",
+  "noTemplatesDesc": "أنشئ قوالب لمساعدة الوكلاء على ملء أنواع التذاكر الشائعة بسرعة.",
+  "deleteConfirm": "حذف هذا القالب؟"
+}

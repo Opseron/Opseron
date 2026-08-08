@@ -1,0 +1,12 @@
+{
+  "activeVendors": "Active Vendors",
+  "openRfqs": "Open RFQs",
+  "avgVendorScore": "Avg Vendor Score",
+  "performanceDistribution": "Vendor Performance Distribution",
+  "noPerformanceData": "No vendor performance data available",
+  "failedToLoadEvaluations": "Failed to load evaluations",
+  "noPendingEvaluations": "No pending evaluations",
+  "overdue": "Overdue",
+  "addVendor": "Add Vendor",
+  "newRfq": "New RFQ"
+}

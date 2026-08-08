@@ -1,0 +1,14 @@
+{
+  "title": "AI Copilot",
+  "placeholder": "Ask me anything…",
+  "send": "Send",
+  "thinking": "Thinking…",
+  "conversationHistory": "Conversation History",
+  "noConversations": "No conversations yet",
+  "newChat": "New Chat",
+  "deleteChat": "Delete Chat",
+  "clearAll": "Clear All",
+  "contextLabel": "Context",
+  "suggestions": "Suggestions",
+  "askAbout": "Ask about {{topic}}"
+}

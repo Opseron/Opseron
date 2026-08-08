@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from "astro:content";
+import { contentFor } from "../../i18n/content";
+import { DEFAULT_LOCALE } from "../../i18n/locales";
+import PageShell from "../../components/pages/PageShell.astro";
+import BlogPostBody from "../../components/pages/BlogPostBody.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => data.lang === DEFAULT_LOCALE);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as { post: import("astro:content").CollectionEntry<"blog"> };
+const locale = DEFAULT_LOCALE;
+const c = contentFor(locale);
+const { Content } = await render(post);
+---
+
+<PageShell locale={locale} path={`/blog/${post.id}`} seo={{ title: post.data.title, description: post.data.description, ogTitle: post.data.title, ogDesc: post.data.description }}>
+  <BlogPostBody
+    locale={locale}
+    post={post}
+    backLabel={c.blogIndex.backToBlog}
+  >
+    <Content />
+  </BlogPostBody>
+</PageShell>

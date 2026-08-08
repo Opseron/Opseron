@@ -1,0 +1,137 @@
+{
+  "setupWizard": "Einrichtungsassistent",
+  "welcome": {
+    "title": "Willkommen",
+    "subtitle": "Starten Sie mit Ihrer Plattform",
+    "heading": "Willkommen bei Opseron",
+    "description": "Richten wir Ihre Plattform in wenigen einfachen Schritten ein.",
+    "getStarted": "Loslegen",
+    "steps": {
+      "chooseModules": "Module wählen",
+      "setupProfile": "Profil einrichten",
+      "importData": "Daten importieren"
+    }
+  },
+  "modules": {
+    "title": "Module auswählen",
+    "subtitle": "Wählen Sie die Dienste, die Sie benötigen",
+    "heading": "Wählen Sie Ihre Module",
+    "bundles": {
+      "starter": "Starter",
+      "starterDesc": "Grundlegende Tools für kleine Teams",
+      "growth": "Wachstum",
+      "growthDesc": "Kompletter Vertriebs-, Marketing- und Operations-Stack",
+      "enterprise": "Enterprise",
+      "enterpriseDesc": "Komplette Plattform mit allen Modulen",
+      "custom": "Benutzerdefiniert"
+    },
+    "groups": {
+      "sales": "Vertrieb",
+      "finance": "Finanzen",
+      "operations": "Betrieb",
+      "people": "Personal",
+      "support": "Support",
+      "system": "System"
+    },
+    "items": {
+      "crm": "CRM",
+      "crmDesc": "Kontakte, Konten und Vertriebspipeline",
+      "leads": "Leads & Chancen",
+      "leadsDesc": "Lead-Management und Chancen-Tracking",
+      "quotations": "Angebote & CPQ",
+      "quotationsDesc": "Produkte konfigurieren, bepreisen und anbieten",
+      "marketing": "Marketing",
+      "marketingDesc": "Kampagnen, Lead-Scoring und NPS-Umfragen",
+      "finance": "Finanzen & Buchhaltung",
+      "financeDesc": "Hauptbuch, Rechnungsstellung, Bankabstimmung",
+      "commerce": "Handel",
+      "commerceDesc": "Bestellungen, Verträge und Abonnements",
+      "procurement": "Einkauf",
+      "procurementDesc": "Bestellungen und Lagerverwaltung",
+      "catalog": "Produktkatalog",
+      "catalogDesc": "Produkte, SKUs und Preisgestaltung",
+      "mrp": "Fertigung (MRP)",
+      "mrpDesc": "Stücklisten, Fertigungsaufträge und Produktionsplanung",
+      "hr": "Personalwesen",
+      "hrDesc": "Mitarbeiter, Gehaltsabrechnung und Urlaubsverwaltung",
+      "projects": "Projekte",
+      "projectsDesc": "Projektmanagement und Zeiterfassung",
+      "tickets": "Support-Tickets",
+      "ticketsDesc": "Kundensupport und SLA-Management",
+      "knowledge": "Wissensdatenbank",
+      "knowledgeDesc": "Interne Dokumentation und FAQ",
+      "service": "Außendienst",
+      "serviceDesc": "Serviceaufträge und Gerätewartung",
+      "compliance": "Compliance",
+      "complianceDesc": "DSGVO/CCPA-Tools und Risikobewertungen",
+      "developer": "Entwicklertools",
+      "developerDesc": "API-Schlüssel, Webhooks und Integrationen"
+    },
+    "dependencies": {
+      "quotationsRequiresLeads": "Angebote erfordert Leads & Chancen"
+    }
+  },
+  "planBilling": {
+    "title": "Plan & Abrechnung",
+    "subtitle": "Wählen Sie Ihren Abonnementplan"
+  },
+  "domain": {
+    "free_subdomain_assigned": "Ihre Opseron-Subdomain wurde automatisch zugewiesen.",
+    "option_custom": "Eine benutzerdefinierte Domain verwenden",
+    "option_subdomain": "Eine Opseron-Subdomain verwenden",
+    "dns_txt_instructions": "Fügen Sie einen TXT-Eintrag bei _opseron-verify.{{domain}} mit dem Wert opseron-verify={{token}} hinzu.",
+    "file_verification_instructions": "Hosten Sie /.well-known/opseron-verify.txt mit Ihrem Verifizierungstoken.",
+    "error_reserved_domain": "Diese Domain ist reserviert und kann nicht verwendet werden.",
+    "error_invalid_domain": "Diese Domain ist ungültig. Geben Sie eine Domain wie erp.example.com ein."
+  },
+  "organization": {
+    "title": "Organisation",
+    "subtitle": "Erzählen Sie uns von Ihrem Unternehmen",
+    "heading": "Organisationsprofil",
+    "orgName": "Organisationsname",
+    "defaultCurrency": "Standardwährung",
+    "timezone": "Zeitzone",
+    "website": "Webseite",
+    "phone": "Telefon",
+    "address": "Adresse"
+  },
+  "questionnaire": {
+    "title": "Geschäftsprofil",
+    "subtitle": "Helfen Sie uns, Ihre Erfahrung anzupassen",
+    "heading": "Geschäftsprofil",
+    "description": "Helfen Sie uns, Ihre Erfahrung anzupassen. Alle Felder sind optional.",
+    "employees": "Anzahl der Mitarbeiter",
+    "industry": "Hauptbranche",
+    "revenue": "Jahresumsatz",
+    "locations": "Bürostandorte",
+    "departments": "Abteilungen",
+    "timeline": "Go-Live-Zeitplan",
+    "goals": "Hauptziele (alle zutreffenden auswählen)"
+  },
+  "import": {
+    "title": "Daten importieren",
+    "subtitle": "Bringen Sie Ihre bestehenden Daten ein",
+    "heading": "Importieren Sie Ihre Daten",
+    "items": {
+      "customers": "Kunden",
+      "customersDesc": "Kundenkonten importieren",
+      "contacts": "Kontakte",
+      "contactsDesc": "Kontaktpersonen importieren",
+      "products": "Produkte",
+      "productsDesc": "Produktkatalog importieren",
+      "employees": "Mitarbeiter",
+      "employeesDesc": "Mitarbeiterdaten importieren",
+      "chartOfAccounts": "Kontenplan",
+      "chartOfAccountsDesc": "Hauptbuchkonten importieren"
+    },
+    "downloadTemplate": "Vorlage herunterladen",
+    "uploadCsv": "CSV hochladen"
+  },
+  "complete": {
+    "title": "Fertig",
+    "subtitle": "Ihre Plattform ist bereit",
+    "heading": "Alles eingerichtet!",
+    "description": "Ihre Plattform wurde konfiguriert. Sie können jetzt loslegen.",
+    "goToDashboard": "Zum Dashboard"
+  }
+}

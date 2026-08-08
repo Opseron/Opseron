@@ -1,0 +1,12 @@
+{
+  "activeVendors": "Fournisseurs actifs",
+  "openRfqs": "AO ouverts",
+  "avgVendorScore": "Score moyen fournisseur",
+  "performanceDistribution": "Distribution des performances fournisseurs",
+  "noPerformanceData": "Aucune donnée de performance disponible",
+  "failedToLoadEvaluations": "Échec du chargement des évaluations",
+  "noPendingEvaluations": "Aucune évaluation en attente",
+  "overdue": "En retard",
+  "addVendor": "Ajouter un fournisseur",
+  "newRfq": "Nouvel AO"
+}

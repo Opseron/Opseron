@@ -1,0 +1,22 @@
+{
+  "title": "Escalation Rules",
+  "subtitle": "Automatically escalate tickets based on conditions",
+  "newRule": "+ New Rule",
+  "newRuleForm": "New Escalation Rule",
+  "ruleName": "Rule Name",
+  "ruleNamePlaceholder": "e.g. Escalate critical tickets after 2 hours",
+  "conditions": "Conditions (ALL must match)",
+  "addCondition": "+ Add Condition",
+  "noConditions": "No conditions added yet.",
+  "actions": "Actions",
+  "addAction": "+ Add Action",
+  "noActions": "No actions added yet.",
+  "saveRule": "Save Rule",
+  "noRulesYet": "No escalation rules yet.",
+  "noRulesDesc": "Create a rule to automatically escalate tickets based on age, priority, or SLA status.",
+  "deleteConfirm": "Delete this rule?",
+  "conditionsLabel": "Conditions: ",
+  "actionsLabel": "Actions: ",
+  "none": "None",
+  "searchUser": "Search user…"
+}

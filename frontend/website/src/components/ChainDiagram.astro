@@ -1,0 +1,144 @@
+---
+interface Step { title: string; desc: string; auto: string }
+
+interface Props {
+  steps: Step[];
+  footer: string;
+}
+
+const { steps, footer } = Astro.props;
+---
+
+<div class="chain">
+  <ol class="chain__list">
+    {
+      steps.map((s, i) => (
+        <li class="chain__step" data-reveal style={`--op-delay: ${i * 90}ms`}>
+          <div class="chain__head">
+            <span class="chain__num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="chain__tag">{s.auto}</span>
+          </div>
+          <h3 class="chain__title">{s.title}</h3>
+          <p class="chain__desc">{s.desc}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="chain__footer op-mono">{footer}</p>
+</div>
+
+<style>
+  .chain {
+    position: relative;
+  }
+
+  .chain__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .chain__step {
+    position: relative;
+    padding: 1.75rem 1.75rem 1.75rem 0;
+    border-top: 1px solid var(--op-hairline);
+  }
+
+  .chain__step:not(:last-child) {
+    border-inline-end: 1px solid var(--op-hairline);
+    padding-inline-end: 1.75rem;
+    margin-inline-end: 1.75rem;
+  }
+
+  .chain__step::before {
+    content: "→";
+    position: absolute;
+    top: -0.75rem;
+    inset-inline-end: -0.625rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    display: grid;
+    place-items: center;
+    background: var(--op-bg);
+    font-size: 0.875rem;
+    color: var(--op-accent);
+    z-index: 1;
+  }
+
+  .chain__step:last-child::before {
+    content: "●";
+    color: var(--op-accent);
+  }
+
+  .chain__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .chain__num {
+    font-family: var(--op-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    color: var(--op-ink-3);
+  }
+
+  .chain__tag {
+    font-family: var(--op-font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--op-accent);
+    border: 1px solid var(--op-hairline);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .chain__title {
+    font-size: 1.375rem;
+    font-weight: 560;
+    margin-bottom: 0.5rem;
+  }
+
+  .chain__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  .chain__footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--op-hairline);
+    color: var(--op-ink-3);
+  }
+
+  @media (max-width: 900px) {
+    .chain__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chain__step:nth-child(2) {
+      border-inline-end: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .chain__list {
+      grid-template-columns: 1fr;
+    }
+
+    .chain__step:nth-child(odd) {
+      border-inline-end: 0;
+    }
+  }
+
+  :root[dir="rtl"] .chain__step::before {
+    content: "←";
+  }
+</style>

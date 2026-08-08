@@ -1,0 +1,17 @@
+{
+  "title": "Evaluación del proveedor",
+  "backToVendor": "Volver al proveedor",
+  "submitEvaluation": "Enviar evaluación",
+  "latestScores": "Últimas puntuaciones",
+  "evaluationHistory": "Historial de evaluaciones",
+  "performanceTrend": "Tendencia de rendimiento de 12 meses",
+  "noEvaluationsYet": "Sin evaluaciones aún.",
+  "saveEvaluation": "Guardar evaluación",
+  "optionalComments": "Comentarios opcionales…",
+  "quality": "Calidad",
+  "delivery": "Entrega",
+  "pricing": "Precios",
+  "communication": "Comunicación",
+  "period": "Período",
+  "overall": "General"
+}

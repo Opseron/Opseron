@@ -1,0 +1,17 @@
+{
+  "favorites": "Favoriten",
+  "navigation": "Navigation",
+  "pin": "Zu Favoriten hinzufügen",
+  "unpin": "Aus Favoriten entfernen",
+  "collapse": "Seitenleiste einklappen",
+  "expand": "Seitenleiste ausklappen",
+  "failedToLoad": "Navigation konnte nicht geladen werden",
+  "navOutdated": "Navigation könnte veraltet sein",
+  "noFavorites": "Noch keine Favoriten",
+  "primaryNavigation": "Hauptnavigation",
+  "toggleTheme": "Design umschalten",
+  "themeLight": "Hellmodus",
+  "themeDark": "Dunkelmodus",
+  "help": "Hilfe",
+  "signOut": "Abmelden"
+}

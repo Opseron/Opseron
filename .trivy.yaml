@@ -1,0 +1,14 @@
+scan:
+  skip-dirs:
+    - node_modules
+    - .git
+    - dist
+  severity:
+    - CRITICAL
+    - HIGH
+  vulnerability:
+    type:
+      - os
+      - library
+  exit-code: 1
+  ignore-unfixed: true

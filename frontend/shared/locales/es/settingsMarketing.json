@@ -1,0 +1,21 @@
+{
+  "emailSending": "Envío de emails",
+  "emailSendingSubtitle": "Identidad del remitente predeterminada para emails de marketing",
+  "defaultSenderName": "Nombre del remitente predeterminado",
+  "defaultSenderNamePlaceholder": "Tu empresa",
+  "defaultSenderEmail": "Email del remitente predeterminado",
+  "defaultSenderEmailPlaceholder": "marketing@tuempresa.com",
+  "unsubscribeFooter": "Incluir enlace de cancelación de suscripción en todos los emails de marketing (requerido por ley)",
+  "maxEmailsPerDay": "Máx. emails por contacto por día",
+  "leadScoringTracking": "Puntuación de prospectos y seguimiento",
+  "leadScoringSubtitle": "Modelo de puntuación de prospectos y seguimiento de emails",
+  "leadScoringModel": "Modelo de puntuación de prospectos",
+  "scoringSimple": "Simple (basado en reglas)",
+  "scoringMl": "Basado en ML (predictivo)",
+  "trackEmailOpens": "Rastrear aperturas y clics de emails",
+  "utmAutoTagging": "Etiquetar automáticamente los enlaces de campaña con parámetros UTM",
+  "campaignWorkflow": "Flujo de trabajo de campaña",
+  "campaignWorkflowSubtitle": "Configuración de aprobación y publicación",
+  "requireApproval": "Requerir aprobación antes de lanzar campañas",
+  "saveChanges": "Guardar cambios"
+}

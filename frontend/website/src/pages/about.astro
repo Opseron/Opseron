@@ -1,0 +1,16 @@
+---
+import { contentFor } from "../i18n/content";
+import { DEFAULT_LOCALE } from "../i18n/locales";
+import PageShell from "../components/pages/PageShell.astro";
+import AboutBody from "../components/pages/AboutBody.astro";
+
+const locale = DEFAULT_LOCALE;
+const c = contentFor(locale);
+---
+
+<PageShell locale={locale} path="/about" seo={c.about}>
+  <AboutBody
+    locale={locale}
+    content={c}
+  />
+</PageShell>

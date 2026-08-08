@@ -1,0 +1,414 @@
+{
+  "aria": {
+    "input": "Global search",
+    "results": "Search results"
+  },
+  "placeholder": {
+    "modes": "@ people  / navigate  ? help"
+  },
+  "hintLines": {
+    "peopleExample": "@name",
+    "peopleRest": "— search people",
+    "navExample": "/page",
+    "navRest": "— navigate to a section",
+    "helpExample": "?question",
+    "helpRest": "— get help",
+    "orType": "or just type to search everything"
+  },
+  "sectionHeaders": {
+    "navigateTo": "Navigate to",
+    "help": "Help"
+  },
+  "empty": {
+    "navNoMatch": "No pages match \"{{term}}\"",
+    "noHelp": "No help found for \"{{term}}\"",
+    "noResults": "No results for \"{{query}}\""
+  },
+  "errors": {
+    "searchUnavailable": "Search unavailable"
+  },
+  "types": {
+    "lead": "Lead",
+    "vendor": "Vendor",
+    "quotation": "Quote",
+    "ticket": "Ticket",
+    "knowledge": "Knowledge Base",
+    "project": "Project",
+    "opportunity": "Opportunity",
+    "contact": "Contact",
+    "account": "Account",
+    "invoice": "Invoice",
+    "user": "People",
+    "crm": "CRM",
+    "finance": "Finance",
+    "hr": "HR",
+    "procurement": "Procurement",
+    "catalog": "Catalog",
+    "marketing": "Marketing",
+    "commerce": "Commerce",
+    "mrp": "MRP",
+    "service-order": "Service Order",
+    "equipment": "Equipment",
+    "order": "Order",
+    "contract": "Contract",
+    "finance-account": "Finance Account",
+    "employee": "Employee",
+    "product": "Product",
+    "sku": "SKU"
+  },
+  "nav": {
+    "home": {
+      "url": "/",
+      "label": "Home Dashboard",
+      "description": "Your personal workspace",
+      "keywords": "home dashboard"
+    },
+    "leads": {
+      "url": "/leads",
+      "label": "Leads",
+      "description": "Lead management",
+      "keywords": "leads sales crm"
+    },
+    "pipelineKanban": {
+      "url": "/leads/pipeline",
+      "label": "Pipeline Kanban",
+      "description": "Drag-and-drop pipeline",
+      "keywords": "pipeline kanban board"
+    },
+    "opportunities": {
+      "url": "/leads/opportunities",
+      "label": "Opportunities",
+      "description": "Deals and opportunities",
+      "keywords": "opportunities deals"
+    },
+    "quotations": {
+      "url": "/quotations",
+      "label": "Quotations",
+      "description": "Quotes and proposals",
+      "keywords": "quotes quotations proposals"
+    },
+    "quoteTemplates": {
+      "url": "/quotations/templates",
+      "label": "Quote Templates",
+      "description": "Template library for quotes",
+      "keywords": "quote templates library"
+    },
+    "expiringQuotes": {
+      "url": "/quotations/expiring",
+      "label": "Expiring Quotes",
+      "description": "Quotes expiring soon",
+      "keywords": "expiring quotes deadline extend"
+    },
+    "projects": {
+      "url": "/projects",
+      "label": "Projects",
+      "description": "Project management",
+      "keywords": "projects tasks milestones"
+    },
+    "supportTickets": {
+      "url": "/tickets",
+      "label": "Support Tickets",
+      "description": "Customer support",
+      "keywords": "tickets support helpdesk"
+    },
+    "ticketList": {
+      "url": "/tickets/list",
+      "label": "Ticket List",
+      "description": "All tickets",
+      "keywords": "tickets list all"
+    },
+    "sla": {
+      "url": "/tickets/sla",
+      "label": "SLA Management",
+      "description": "SLA tracking",
+      "keywords": "sla compliance"
+    },
+    "knowledge": {
+      "url": "/knowledge",
+      "label": "Knowledge Base",
+      "description": "Articles and docs",
+      "keywords": "knowledge articles docs"
+    },
+    "finance": {
+      "url": "/finance",
+      "label": "Finance",
+      "description": "Accounting and finance",
+      "keywords": "finance accounting ledger"
+    },
+    "accountsPayable": {
+      "url": "/finance/payable",
+      "label": "Accounts Payable",
+      "description": "Vendor invoices",
+      "keywords": "payable invoices vendors"
+    },
+    "accountsReceivable": {
+      "url": "/finance/receivable",
+      "label": "Accounts Receivable",
+      "description": "Customer invoices",
+      "keywords": "receivable invoices customers"
+    },
+    "budgets": {
+      "url": "/finance/budgets",
+      "label": "Budgets",
+      "description": "Budget management",
+      "keywords": "budgets finance"
+    },
+    "hr": {
+      "url": "/hr",
+      "label": "HR",
+      "description": "Human resources",
+      "keywords": "hr employees human resources"
+    },
+    "employees": {
+      "url": "/hr/employees",
+      "label": "Employees",
+      "description": "Employee directory",
+      "keywords": "employees staff people"
+    },
+    "recruitment": {
+      "url": "/hr/recruitment-board",
+      "label": "Recruitment",
+      "description": "Job postings and applicants",
+      "keywords": "recruitment hiring jobs"
+    },
+    "leave": {
+      "url": "/hr/leave",
+      "label": "Leave Management",
+      "description": "Leave requests",
+      "keywords": "leave vacation time off"
+    },
+    "payroll": {
+      "url": "/hr/payroll-runs",
+      "label": "Payroll",
+      "description": "Payroll runs",
+      "keywords": "payroll salary compensation"
+    },
+    "performance": {
+      "url": "/hr/performance-reviews",
+      "label": "Performance",
+      "description": "Reviews and KPIs",
+      "keywords": "performance reviews kpi"
+    },
+    "procurement": {
+      "url": "/procurement",
+      "label": "Procurement",
+      "description": "Purchase orders",
+      "keywords": "procurement purchasing orders"
+    },
+    "purchaseOrders": {
+      "url": "/procurement/purchase-orders",
+      "label": "Purchase Orders",
+      "description": "PO management",
+      "keywords": "purchase orders po"
+    },
+    "vendors": {
+      "url": "/vendors",
+      "label": "Vendors",
+      "description": "Vendor management",
+      "keywords": "vendors suppliers"
+    },
+    "rfq": {
+      "url": "/vendors/rfq",
+      "label": "RFQ Management",
+      "description": "Request for quotation",
+      "keywords": "rfq quotation vendors"
+    },
+    "inventory": {
+      "url": "/procurement/inventory-levels",
+      "label": "Inventory",
+      "description": "Stock management",
+      "keywords": "inventory stock"
+    },
+    "crm": {
+      "url": "/crm",
+      "label": "CRM",
+      "description": "Customer relationships",
+      "keywords": "crm accounts contacts"
+    },
+    "crmAccounts": {
+      "url": "/crm/accounts",
+      "label": "Accounts",
+      "description": "CRM accounts",
+      "keywords": "accounts companies crm"
+    },
+    "crmContacts": {
+      "url": "/crm/contacts",
+      "label": "Contacts",
+      "description": "CRM contacts",
+      "keywords": "contacts people crm"
+    },
+    "marketing": {
+      "url": "/marketing",
+      "label": "Marketing",
+      "description": "Campaigns and automation",
+      "keywords": "marketing campaigns email"
+    },
+    "campaigns": {
+      "url": "/marketing/campaigns",
+      "label": "Campaigns",
+      "description": "Marketing campaigns",
+      "keywords": "campaigns marketing"
+    },
+    "commerce": {
+      "url": "/commerce",
+      "label": "Commerce",
+      "description": "Sales orders and billing",
+      "keywords": "commerce orders billing"
+    },
+    "catalog": {
+      "url": "/catalog",
+      "label": "Catalog",
+      "description": "Product catalog",
+      "keywords": "catalog products skus"
+    },
+    "mrp": {
+      "url": "/mrp",
+      "label": "MRP",
+      "description": "Manufacturing",
+      "keywords": "mrp manufacturing production"
+    },
+    "workOrders": {
+      "url": "/mrp/work-orders",
+      "label": "Work Orders",
+      "description": "Production work orders",
+      "keywords": "work orders production"
+    },
+    "service": {
+      "url": "/service",
+      "label": "Service",
+      "description": "Field service",
+      "keywords": "service field maintenance"
+    },
+    "compliance": {
+      "url": "/compliance",
+      "label": "Compliance",
+      "description": "GDPR and risk",
+      "keywords": "compliance gdpr risk"
+    },
+    "reports": {
+      "url": "/reports",
+      "label": "Reports",
+      "description": "Analytics and reports",
+      "keywords": "reports analytics dashboards"
+    },
+    "workflows": {
+      "url": "/workflows",
+      "label": "Workflows",
+      "description": "Automation workflows",
+      "keywords": "workflows automation triggers"
+    },
+    "settings": {
+      "url": "/settings",
+      "label": "Settings",
+      "description": "System settings",
+      "keywords": "settings configuration"
+    },
+    "profileSettings": {
+      "url": "/settings/profile",
+      "label": "Profile Settings",
+      "description": "Your profile",
+      "keywords": "profile settings account"
+    },
+    "teamSettings": {
+      "url": "/settings/team",
+      "label": "Team Settings",
+      "description": "Team and org chart",
+      "keywords": "team settings users"
+    },
+    "notificationSettings": {
+      "url": "/settings/notifications",
+      "label": "Notification Settings",
+      "description": "Notification preferences",
+      "keywords": "notifications settings"
+    },
+    "securitySettings": {
+      "url": "/settings/security",
+      "label": "Security Settings",
+      "description": "Password and 2FA",
+      "keywords": "security password 2fa"
+    },
+    "integrations": {
+      "url": "/settings/integrations",
+      "label": "Integrations",
+      "description": "Third-party integrations",
+      "keywords": "integrations api webhooks"
+    },
+    "billing": {
+      "url": "/settings/billing",
+      "label": "Billing",
+      "description": "Subscription and billing",
+      "keywords": "billing subscription plan"
+    },
+    "modules": {
+      "url": "/settings/modules",
+      "label": "Modules",
+      "description": "Enable/disable modules",
+      "keywords": "modules features enable"
+    },
+    "approvals": {
+      "url": "/approvals",
+      "label": "Approvals",
+      "description": "Pending approvals",
+      "keywords": "approvals pending requests"
+    },
+    "notifications": {
+      "url": "/notifications",
+      "label": "Notifications",
+      "description": "Notification center",
+      "keywords": "notifications alerts"
+    },
+    "developerTools": {
+      "url": "/developer",
+      "label": "Developer Tools",
+      "description": "API and webhooks",
+      "keywords": "developer api webhooks"
+    }
+  },
+  "help": {
+    "createTicket": {
+      "q": "how to create a ticket",
+      "a": "Go to Support → New Ticket or use the + Create button",
+      "url": "/tickets/new"
+    },
+    "inviteUser": {
+      "q": "how to invite a user",
+      "a": "Settings → Team → Invite tab",
+      "url": "/settings/team"
+    },
+    "setupSla": {
+      "q": "how to set up sla",
+      "a": "Settings → SLA or Tickets → SLA Management",
+      "url": "/settings/sla"
+    },
+    "createWorkflow": {
+      "q": "how to create a workflow",
+      "a": "Go to Workflows and click New Workflow",
+      "url": "/workflows"
+    },
+    "runPayroll": {
+      "q": "how to run payroll",
+      "a": "HR → Payroll → New Payroll Run",
+      "url": "/hr/payroll-runs"
+    },
+    "addProduct": {
+      "q": "how to add a product",
+      "a": "Catalog → Products → New Product",
+      "url": "/catalog/products"
+    },
+    "createPo": {
+      "q": "how to create a purchase order",
+      "a": "Procurement → Purchase Orders → New PO",
+      "url": "/procurement/purchase-orders?new=1"
+    },
+    "changePassword": {
+      "q": "how to change my password",
+      "a": "Settings → Security",
+      "url": "/settings/security"
+    },
+    "exportData": {
+      "q": "how to export data",
+      "a": "Settings → Data Import/Export",
+      "url": "/settings/import"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "تقييم المورد",
+  "backToVendor": "العودة إلى المورد",
+  "submitEvaluation": "إرسال التقييم",
+  "latestScores": "أحدث الدرجات",
+  "evaluationHistory": "سجل التقييمات",
+  "performanceTrend": "اتجاه الأداء على 12 شهراً",
+  "noEvaluationsYet": "لا توجد تقييمات بعد.",
+  "saveEvaluation": "حفظ التقييم",
+  "optionalComments": "تعليقات اختيارية…",
+  "quality": "الجودة",
+  "delivery": "التسليم",
+  "pricing": "التسعير",
+  "communication": "التواصل",
+  "period": "الفترة",
+  "overall": "الإجمالي"
+}

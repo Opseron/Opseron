@@ -1,0 +1,36 @@
+# syntax=docker/dockerfile:1.7
+# ─────────────────────────────────────────────────────────────────────────────
+# Opseron Node Base Image
+#
+# Uses corepack (ships with Node ≥ 16.9) to activate pnpm at a pinned version.
+# This avoids npm entirely — no `npm install -g`, no npm cache, no npm in PATH.
+# Corepack verifies the pnpm binary hash against the known-good registry entry,
+# giving supply-chain integrity for free.
+#
+# Rebuild this image only when the Node or pnpm version changes.
+#
+# Build & push:
+#   docker buildx build \
+#     --platform linux/amd64,linux/arm64 \
+#     -f docker/base/Dockerfile.node-base \
+#     -t opseron/node-base:22-pnpm10 \
+#     --push .
+# ─────────────────────────────────────────────────────────────────────────────
+FROM node:22-alpine
+
+ARG PNPM_VERSION=10.30.1
+
+# corepack ships with Node — enable it and pin pnpm in one layer.
+# --activate downloads the binary and writes shims to PATH immediately.
+# apk add dumb-init: proper PID-1 signal forwarding for all child services.
+RUN corepack enable \
+ && corepack prepare pnpm@${PNPM_VERSION} --activate \
+ && apk add --no-cache dumb-init \
+ && addgroup -S app && adduser -S -G app app
+
+# Tell pnpm to use a fixed store path so BuildKit cache mounts are predictable
+ENV PNPM_HOME=/usr/local/share/pnpm
+ENV PATH="$PNPM_HOME:$PATH"
+ENV PNPM_STORE_PATH=/root/.local/share/pnpm/store
+
+ENTRYPOINT ["/usr/bin/dumb-init", "--"]

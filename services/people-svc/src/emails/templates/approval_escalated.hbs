@@ -1,0 +1,10 @@
+Subject: Approval Escalated
+<h1 style="margin:0 0 12px 0;font-size:22px;color:#0f172a;">{{title}}</h1>
+{{> section content=body}}
+<p style="margin:0 0 12px 0;font-size:14px;color:#334155;">
+  An approval step timed out and was auto-escalated. Review the request to keep
+  it moving.
+</p>
+{{#if actionUrl}}
+  {{> button href=actionUrl color=theme.primaryColor label="Review approval"}}
+{{/if}}

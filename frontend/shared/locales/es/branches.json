@@ -1,0 +1,21 @@
+{
+  "subtitle": "Configuración de sucursales y regiones múltiples",
+  "newBranch": "+ Nueva sucursal",
+  "editBranch": "Editar sucursal",
+  "createBranch": "Crear sucursal",
+  "updateBranch": "Actualizar sucursal",
+  "treeView": "Vista de árbol",
+  "mapView": "Vista de mapa",
+  "hierarchyInfo": "Cree sucursales, regiones o divisiones bajo su organización.",
+  "hierarchyExample": "Ejemplo: Sede → América del Norte → Oficina de Nueva York",
+  "noBranches": "Sin sucursales aún. Cree su primera sucursal para construir la jerarquía.",
+  "branchesTotal": "{{count}} sucursal(es) en total",
+  "rootLevel": "— Nivel raíz —",
+  "parentBranch": "Sucursal principal",
+  "branchCode": "Código de sucursal",
+  "domainHint": "Sugerencia de dominio",
+  "latitude": "Latitud",
+  "longitude": "Longitud",
+  "branchType": "Tipo",
+  "slug": "Identificador"
+}

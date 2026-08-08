@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import { contentFor } from "../i18n/content";
+import { DEFAULT_LOCALE } from "../i18n/locales";
+import PageShell from "../components/pages/PageShell.astro";
+import BlogIndexBody from "../components/pages/BlogIndexBody.astro";
+
+const locale = DEFAULT_LOCALE;
+const c = contentFor(locale);
+const posts = (await getCollection("blog", ({ data }) => data.lang === locale)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<PageShell locale={locale} path="/blog" seo={c.blogIndex}>
+  <BlogIndexBody
+    locale={locale}
+    content={c}
+    posts={posts}
+  />
+</PageShell>

@@ -1,0 +1,32 @@
+{
+  "upgrade_prompt_title": "Upgrade to Unlock",
+  "upgrade_prompt_feature": "{{feature}} is available on the paid tier.",
+  "upgrade_features_title": "What you unlock on the paid tier:",
+  "upgrade_features": {
+    "unlimited_users": "Unlimited users",
+    "unlimited_storage": "Unlimited storage",
+    "all_modules": "All modules — MRP, Procurement, Compliance, Commerce, Catalog, Copilot",
+    "custom_domain": "Custom domain & white-label branding",
+    "full_reports": "Full report builder & scheduled reports",
+    "full_api": "Read-write & admin API keys",
+    "priority_support": "Priority support SLA"
+  },
+  "upgrade_cta_contact_us": "Contact Sales",
+  "nav_locked_tooltip": "Available on paid tier",
+  "storage_quota_exceeded": "Storage quota exceeded",
+  "user_limit_reached": "User limit reached",
+  "automation_limit_reached": "Automation limit reached",
+  "storage_alert_80_percent": "You have used 80% of your storage quota",
+  "storage_alert_95_percent": "You have used 95% of your storage quota — upgrade soon to avoid disruption",
+  "multi_branch_not_available": "Multi-branch is not available on the free tier",
+  "custom_domain_not_available": "Custom domains are not available on the free tier",
+  "api_write_keys_not_available": "Read-write API keys are not available on the free tier",
+  "feature": {
+    "automations": "Workflow Automations",
+    "customDomain": "Custom Domain",
+    "storage": "Storage",
+    "users": "User Seats",
+    "modules": "Premium Modules"
+  },
+  "tier_status_section": "Subscription & Usage"
+}

@@ -1,0 +1,12 @@
+{
+  "activeVendors": "Aktive Lieferanten",
+  "openRfqs": "Offene Angebotsanfragen",
+  "avgVendorScore": "Durchschn. Lieferantenbewertung",
+  "performanceDistribution": "Lieferantenleistungsverteilung",
+  "noPerformanceData": "Keine Lieferantenleistungsdaten verfügbar",
+  "failedToLoadEvaluations": "Bewertungen konnten nicht geladen werden",
+  "noPendingEvaluations": "Keine ausstehenden Bewertungen",
+  "overdue": "Überfällig",
+  "addVendor": "Lieferant hinzufügen",
+  "newRfq": "Neue Angebotsanfrage"
+}

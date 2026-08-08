@@ -1,0 +1,22 @@
+{
+  "title": "Règles d'escalade",
+  "subtitle": "Escalader automatiquement les tickets selon des conditions",
+  "newRule": "+ Nouvelle règle",
+  "newRuleForm": "Nouvelle règle d'escalade",
+  "ruleName": "Nom de la règle",
+  "ruleNamePlaceholder": "ex. Escalader les tickets critiques après 2 heures",
+  "conditions": "Conditions (TOUTES doivent correspondre)",
+  "addCondition": "+ Ajouter une condition",
+  "noConditions": "Aucune condition ajoutée.",
+  "actions": "Actions",
+  "addAction": "+ Ajouter une action",
+  "noActions": "Aucune action ajoutée.",
+  "saveRule": "Enregistrer la règle",
+  "noRulesYet": "Aucune règle d'escalade pour l'instant.",
+  "noRulesDesc": "Créez une règle pour escalader automatiquement les tickets selon l'ancienneté, la priorité ou le statut SLA.",
+  "deleteConfirm": "Supprimer cette règle ?",
+  "conditionsLabel": "Conditions : ",
+  "actionsLabel": "Actions : ",
+  "none": "Aucune",
+  "searchUser": "Rechercher un utilisateur…"
+}

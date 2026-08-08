@@ -1,0 +1,22 @@
+{
+  "title": "Rapports",
+  "dashboard": "Reports Dashboard",
+  "builder": "Constructeur de rapports",
+  "detail": "Détails du rapport",
+  "scheduled": "Rapports planifiés",
+  "scheduleForm": "Planifier un rapport",
+  "dashboardSubtitle": "Vue en direct de tous les rapports enregistrés",
+  "autoRefresh": "Auto-refresh",
+  "newReport": "New Report",
+  "openBuilder": "Open Builder",
+  "noReports": "No reports yet",
+  "metric": "metric",
+  "dimension": "dimension",
+  "refreshing": "Refreshing…",
+  "nextIn": "Next in",
+  "manualRefresh": "Manual refresh (bypasses cache)",
+  "failedToLoad": "Failed to load results",
+  "rows": "Rows",
+  "viewReport": "View Report",
+  "noReportsDesc": "Create one in the Report Builder."
+}

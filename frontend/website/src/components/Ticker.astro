@@ -1,0 +1,35 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+const doubled = [...items, ...items];
+---
+
+<div class="op-ticker" aria-hidden="true">
+  <div class="op-ticker__track">
+    {doubled.map((t) => <span class="op-ticker__item">{t}</span>)}
+  </div>
+</div>
+
+<style>
+  .op-ticker__item {
+    font-family: var(--op-font-display);
+    font-weight: 560;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    color: var(--op-ink-3);
+  }
+
+  .op-ticker__item::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--op-accent);
+    margin-inline-start: 3rem;
+    display: inline-block;
+    vertical-align: middle;
+  }
+</style>

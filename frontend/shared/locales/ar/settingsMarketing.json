@@ -1,0 +1,21 @@
+{
+  "emailSending": "إرسال البريد الإلكتروني",
+  "emailSendingSubtitle": "هوية المرسل الافتراضية لرسائل البريد الإلكتروني التسويقية",
+  "defaultSenderName": "اسم المرسل الافتراضي",
+  "defaultSenderNamePlaceholder": "شركتك",
+  "defaultSenderEmail": "بريد المرسل الافتراضي",
+  "defaultSenderEmailPlaceholder": "marketing@yourcompany.com",
+  "unsubscribeFooter": "تضمين رابط إلغاء الاشتراك في جميع رسائل البريد الإلكتروني التسويقية (مطلوب قانوناً)",
+  "maxEmailsPerDay": "الحد الأقصى للرسائل لكل جهة اتصال يومياً",
+  "leadScoringTracking": "تقييم العملاء والتتبع",
+  "leadScoringSubtitle": "نموذج تقييم العملاء وتتبع البريد الإلكتروني",
+  "leadScoringModel": "نموذج تقييم العملاء",
+  "scoringSimple": "بسيط (قائم على القواعد)",
+  "scoringMl": "تعلم الآلة (تنبؤي)",
+  "trackEmailOpens": "تتبع فتح الرسائل والنقرات",
+  "utmAutoTagging": "وضع علامات UTM تلقائياً على روابط الحملات",
+  "campaignWorkflow": "سير عمل الحملة",
+  "campaignWorkflowSubtitle": "إعدادات الموافقة والنشر",
+  "requireApproval": "طلب الموافقة قبل إطلاق الحملات",
+  "saveChanges": "حفظ التغييرات"
+}

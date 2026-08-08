@@ -1,0 +1,20 @@
+{
+  "title": "Bandeja de aprobaciones",
+  "subtitle": "Revisar y actuar sobre solicitudes de aprobación asignadas a tu rol",
+  "pending": "Aprobaciones pendientes",
+  "approved": "Aprobadas",
+  "rejected": "Rechazadas",
+  "myRequests": "Mis solicitudes",
+  "allCaughtUp": "Sin aprobaciones pendientes — estás al día.",
+  "noneFound": "No se encontraron aprobaciones {{status}}.",
+  "approvalRequest": "Solicitud de aprobación",
+  "escalated": "Escalado",
+  "context": "Contexto",
+  "history": "Historial",
+  "step": "Paso",
+  "stepOf": "Paso {{current}} de {{total}}",
+  "waitingOn": "Esperando a",
+  "commentOptional": "Comentario (opcional)",
+  "approving": "Aprobando…",
+  "rejecting": "Rechazando…"
+}

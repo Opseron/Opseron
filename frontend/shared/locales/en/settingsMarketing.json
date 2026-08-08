@@ -1,0 +1,21 @@
+{
+  "emailSending": "Email Sending",
+  "emailSendingSubtitle": "Default sender identity for marketing emails",
+  "defaultSenderName": "Default sender name",
+  "defaultSenderNamePlaceholder": "Your Company",
+  "defaultSenderEmail": "Default sender email",
+  "defaultSenderEmailPlaceholder": "marketing@yourcompany.com",
+  "unsubscribeFooter": "Include unsubscribe link in all marketing emails (required by law)",
+  "maxEmailsPerDay": "Max emails per contact per day",
+  "leadScoringTracking": "Lead Scoring & Tracking",
+  "leadScoringSubtitle": "Lead scoring model and email tracking",
+  "leadScoringModel": "Lead scoring model",
+  "scoringSimple": "Simple (rule-based)",
+  "scoringMl": "ML-based (predictive)",
+  "trackEmailOpens": "Track email opens and clicks",
+  "utmAutoTagging": "Auto-tag campaign links with UTM parameters",
+  "campaignWorkflow": "Campaign Workflow",
+  "campaignWorkflowSubtitle": "Approval and publishing settings",
+  "requireApproval": "Require approval before launching campaigns",
+  "saveChanges": "Save changes"
+}

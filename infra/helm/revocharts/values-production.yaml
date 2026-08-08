@@ -1,0 +1,53 @@
+# Production values — Oracle Cloud ARM VM (af-casablanca-1)
+# Instance: VM.Standard.A1.Flex — 4 OCPU / 24 GB RAM
+# Public IP: configured via DEPLOY_HOST (not committed)
+
+ingress:
+  host: opseron.com               # production domain
+  tls:
+    enabled: true
+    secretName: opseron-tls
+    issuer: letsencrypt-prod    # cert-manager ClusterIssuer
+
+# Oracle ARM A1 — 4 vCPU / 24 GB RAM free tier
+# Keep replicas at 1 for single-VM k3s; scale up when you add nodes
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    cpu: 400m
+    memory: 384Mi
+
+hpa:
+  minReplicas: 1
+  maxReplicas: 3
+  cpuTargetUtilization: 75
+
+# Single replica per service on a single Oracle VM
+# Increase when you add more nodes
+services:
+  api-gateway:
+    replicas: 2    # gateway can handle 2 — it's stateless
+  auth-service:
+    replicas: 1
+  sales-svc:
+    replicas: 1
+  operations-svc:
+    replicas: 1
+  platform-svc:
+    replicas: 1
+  people-svc:
+    replicas: 1
+  finance-svc:
+    replicas: 1
+  launcher-service:
+    replicas: 1
+  service-service:
+    replicas: 1
+  shell:
+    replicas: 2    # frontend can run 2 replicas
+
+# Disable heavy observability stack on single-VM — enable when you have more nodes
+loki-stack:
+  enabled: false

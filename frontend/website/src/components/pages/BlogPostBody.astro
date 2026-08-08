@@ -1,0 +1,125 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Locale } from "../../i18n/locales";
+import { localizedPath } from "../../utils/url";
+
+interface Props {
+  locale: Locale;
+  post: CollectionEntry<"blog">;
+  backLabel: string;
+  readTimeLabel?: string;
+}
+
+const { locale, post, backLabel } = Astro.props;
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(d);
+const backHref = localizedPath(locale, "/blog");
+---
+
+<article class="post">
+  <div class="op-container op-container--narrow">
+    <a class="post__back op-mono" href={backHref}>← {backLabel}</a>
+    <header class="post__head">
+      <p class="op-kicker">{post.data.category}</p>
+      <h1 class="post__title">{post.data.title}</h1>
+      <p class="post__desc">{post.data.description}</p>
+      <div class="post__meta op-mono">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{post.data.readTime}</span>
+      </div>
+    </header>
+    <div class="post__body">
+      <slot />
+    </div>
+  </div>
+</article>
+
+<style>
+  .post__back {
+    display: inline-block;
+    margin-bottom: 2.5rem;
+    color: var(--op-ink-3);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  .post__back:hover {
+    color: var(--op-accent);
+  }
+
+  .post__head {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .post__title {
+    font-size: clamp(2rem, 5.5vw, 3.25rem);
+    letter-spacing: -0.02em;
+  }
+
+  .post__desc {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--op-ink-2);
+    max-width: 44rem;
+  }
+
+  .post__meta {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--op-ink-3);
+  }
+
+  .post__body {
+    padding-top: 2.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--op-ink-2);
+  }
+
+  .post__body :global(h2) {
+    color: var(--op-ink);
+    font-size: 1.5rem;
+    margin: 2rem 0 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .post__body :global(h3) {
+    color: var(--op-ink);
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  .post__body :global(p) {
+    margin: 0 0 1.25rem;
+  }
+
+  .post__body :global(ul) {
+    margin: 0 0 1.25rem;
+    padding-inline-start: 1.25rem;
+  }
+
+  .post__body :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .post__body :global(strong) {
+    color: var(--op-ink);
+  }
+
+  .post__body :global(em) {
+    color: var(--op-accent);
+  }
+</style>

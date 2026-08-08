@@ -1,0 +1,21 @@
+{
+  "subtitle": "Konfiguration für mehrere Niederlassungen und Regionen",
+  "newBranch": "+ Neue Niederlassung",
+  "editBranch": "Niederlassung bearbeiten",
+  "createBranch": "Niederlassung erstellen",
+  "updateBranch": "Niederlassung aktualisieren",
+  "treeView": "Baumansicht",
+  "mapView": "Kartenansicht",
+  "hierarchyInfo": "Erstellen Sie Niederlassungen, Regionen oder Abteilungen unter Ihrer Organisation.",
+  "hierarchyExample": "Beispiel: Zentrale → Nordamerika → New York Büro",
+  "noBranches": "Noch keine Niederlassungen. Erstellen Sie Ihre erste Niederlassung.",
+  "branchesTotal": "{{count}} Niederlassung(en) gesamt",
+  "rootLevel": "— Stammebene —",
+  "parentBranch": "Übergeordnete Niederlassung",
+  "branchCode": "Niederlassungscode",
+  "domainHint": "Domain-Hinweis",
+  "latitude": "Breitengrad",
+  "longitude": "Längengrad",
+  "branchType": "Typ",
+  "slug": "Kennung"
+}

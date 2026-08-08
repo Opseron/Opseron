@@ -1,0 +1,18 @@
+{
+  "title": "Configuration",
+  "customFields": "Champs personnalisés",
+  "customObjects": "Objets personnalisés",
+  "customObjectDetail": "Détails de l'objet personnalisé",
+  "forms": "Formulaires",
+  "formDetail": "Détails du formulaire",
+  "approvalWorkflows": "Workflows d'approbation",
+  "fieldName": "Field Name",
+  "entity": "Entity",
+  "required": "Required",
+  "customFieldsSubtitle": "Define tenant-specific metadata fields for any platform entity",
+  "newField": "New Field",
+  "fieldNameApi": "Field Name (API key)",
+  "fieldNamePlaceholder": "my_custom_field",
+  "entityType": "Entity Type",
+  "dataType": "Data Type"
+}

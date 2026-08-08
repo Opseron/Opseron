@@ -1,0 +1,21 @@
+{
+  "noResults": "Aucun résultat trouvé",
+  "showing": "Affichage",
+  "of": "sur",
+  "rows": "lignes",
+  "page": "Page",
+  "perPage": "Par page",
+  "sortAsc": "Tri croissant",
+  "sortDesc": "Tri décroissant",
+  "columns": "Colonnes",
+  "actions": "Actions",
+  "selected": "sélectionné(s)",
+  "deleteSelected": "Supprimer la sélection",
+  "exportSelected": "Exporter la sélection",
+  "firstPage": "Première page",
+  "lastPage": "Dernière page",
+  "nextPage": "Page suivante",
+  "previousPage": "Page précédente",
+  "adjustFilters": "Essayez d'ajuster vos filtres",
+  "noColumns": "Aucune colonne sélectionnée"
+}

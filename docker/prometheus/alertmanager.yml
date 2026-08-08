@@ -1,0 +1,75 @@
+# Opseron Alertmanager configuration (compose deployment)
+#
+# NOTE: Alertmanager does NOT interpolate environment variables in its config
+# file. The SMTP password is referenced via smtp_auth_password_file (the only
+# supported *_file option for SMTP credentials); the compose entrypoint
+# materialises it from the SMTP_PASSWORD env into /tmp/am-secrets/
+# (empty file when unset — the config always loads). smtp_auth_username has no
+# *_file variant, so it is literal — change it to your SMTP user in production.
+#
+# smtp_smarthost / smtp_from are literal here — change them for production or
+# edit this file directly. Webhook receiver is a PLACEHOLDER: replace the URL
+# with your incident endpoint (PagerDuty, Opsgenie, Slack bot, etc.).
+
+global:
+  resolve_timeout: 5m
+  smtp_smarthost: smtp-relay.brevo.com:587
+  smtp_from: alerts@opseron.io
+  smtp_auth_username: alerts@opseron.io
+  smtp_auth_password_file: /tmp/am-secrets/smtp_password
+  smtp_require_tls: true
+
+route:
+  receiver: default
+  group_by: ["alertname", "service", "severity"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 24h
+  routes:
+    - match:
+        severity: critical
+      receiver: critical
+      repeat_interval: 4h
+      continue: true
+    - match:
+        severity: warning
+      receiver: warnings
+      repeat_interval: 24h
+      continue: false
+    - match:
+        team: platform
+      receiver: ops-webhook
+      repeat_interval: 8h
+
+receivers:
+  - name: default
+    email_configs:
+      - to: ops-team@opseron.io
+        send_resolved: true
+
+  - name: critical
+    email_configs:
+      - to: ops-team@opseron.io
+        send_resolved: true
+        headers:
+          subject: '[CRITICAL] {{ .GroupLabels.alertname }} - {{ .GroupLabels.service }}'
+
+  - name: warnings
+    email_configs:
+      - to: ops-team@opseron.io
+        send_resolved: true
+        headers:
+          subject: '[WARNING] {{ .GroupLabels.alertname }} - {{ .GroupLabels.service }}'
+
+  # PLACEHOLDER — replace url with your incident webhook endpoint.
+  - name: ops-webhook
+    webhook_configs:
+      - url: http://webhook.invalid/opseron-alerts
+        send_resolved: true
+
+inhibit_rules:
+  - source_match:
+      severity: critical
+    target_match:
+      severity: warning
+    equal: ["service"]

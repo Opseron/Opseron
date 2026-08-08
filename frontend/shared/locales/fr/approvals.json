@@ -1,0 +1,10 @@
+{
+  "title": "Boîte d'approbations",
+  "pending": "Approbations en attente",
+  "approved": "Approuvées",
+  "rejected": "Rejetées",
+  "myRequests": "Mes demandes",
+  "subtitle": "Éléments en attente de votre approbation",
+  "allCaughtUp": "Tout est à jour",
+  "noneFound": "Aucune approbation {{status}} trouvée."
+}

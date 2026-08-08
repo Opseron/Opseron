@@ -1,0 +1,12 @@
+{
+  "activeVendors": "الموردون النشطون",
+  "openRfqs": "طلبات العروض المفتوحة",
+  "avgVendorScore": "متوسط درجة المورد",
+  "performanceDistribution": "توزيع أداء الموردين",
+  "noPerformanceData": "لا توجد بيانات أداء للموردين",
+  "failedToLoadEvaluations": "فشل تحميل التقييمات",
+  "noPendingEvaluations": "لا توجد تقييمات معلقة",
+  "overdue": "متأخر",
+  "addVendor": "إضافة مورد",
+  "newRfq": "طلب عرض جديد"
+}

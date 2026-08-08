@@ -1,0 +1,30 @@
+{
+  "name": "@Opseron/frontend-procurement",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5182",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 5182"
+  },
+  "dependencies": {
+    "lucide-react": "catalog:",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.27.0",
+    "react-i18next": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@workspace/api-client-react": "workspace:*",
+    "axios": "catalog:",
+    "sonner": "catalog:",
+    "date-fns": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "^5.6.3",
+    "vite": "catalog:"
+  }
+}

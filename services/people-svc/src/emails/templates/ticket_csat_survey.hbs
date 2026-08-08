@@ -1,0 +1,7 @@
+Subject: {{subject}}
+<h1 style="margin:0 0 12px 0;font-size:22px;color:#0f172a;">{{t "email.ticket_csat_survey.title"}}</h1>
+{{> alert background="#f0fdfa" color="#0f766e" borderColor="#5eead4" message=(t "email.ticket_csat_survey.intro")}}
+<p style="margin:0 0 8px 0;font-size:14px;color:#334155;"><strong>{{t "email.sla_breach_alert.ticket"}}:</strong> {{ticketNumber}}</p>
+<p style="margin:0 0 8px 0;font-size:14px;color:#334155;"><strong>{{t "email.ticket_csat_survey.ticket_title"}}:</strong> {{ticketTitle}}</p>
+<p style="margin:0 0 16px 0;font-size:14px;color:#334155;">{{t "email.ticket_csat_survey.request"}}</p>
+{{> button href=surveyUrl color="#0f766e" label=(t "email.ticket_csat_survey.cta")}}

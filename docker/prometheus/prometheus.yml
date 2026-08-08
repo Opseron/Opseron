@@ -1,0 +1,112 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+rule_files:
+  - rules.yml
+
+# ── Compose deployment ────────────────────────────────────────────────────────
+# docker-compose.yml mounts this file into the prometheus service and passes
+# --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=15d via
+# command flags (retention/path are NOT valid prometheus YAML keys).
+# Targets below that only exist in the Helm deployment (cadvisor, node-exporter,
+# loki) simply stay "down" in compose — they are covered by the k8s chart.
+
+scrape_configs:
+  - job_name: api-gateway
+    static_configs:
+      - targets: ["api-gateway:3000"]
+        labels:
+          service: api-gateway
+          tier: gateway
+
+  - job_name: auth-service
+    static_configs:
+      - targets: ["auth-service:3001"]
+        labels:
+          service: auth-service
+          tier: core
+
+  - job_name: sales-svc
+    static_configs:
+      - targets: ["sales-svc:3003"]
+        labels:
+          service: sales-svc
+          tier: business
+
+  - job_name: operations-svc
+    static_configs:
+      - targets: ["operations-svc:3007"]
+        labels:
+          service: operations-svc
+          tier: business
+
+  - job_name: platform-svc
+    static_configs:
+      - targets: ["platform-svc:3009"]
+        labels:
+          service: platform-svc
+          tier: business
+
+  - job_name: people-svc
+    static_configs:
+      - targets: ["people-svc:3010"]
+        labels:
+          service: people-svc
+          tier: business
+
+  - job_name: finance-svc
+    static_configs:
+      - targets: ["finance-svc:3015"]
+        labels:
+          service: finance-svc
+          tier: business
+
+  - job_name: launcher-service
+    static_configs:
+      - targets: ["launcher-service:3027"]
+        labels:
+          service: launcher-service
+          tier: infrastructure
+
+  - job_name: service-service
+    static_configs:
+      - targets: ["service-service:3028"]
+        labels:
+          service: service-service
+          tier: infrastructure
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+        labels:
+          service: prometheus
+          tier: monitoring
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
+        labels:
+          service: cadvisor
+          tier: monitoring
+
+  - job_name: node-exporter
+    static_configs:
+      - targets: ["node-exporter:9100"]
+        labels:
+          service: node-exporter
+          tier: monitoring
+
+  - job_name: loki
+    static_configs:
+      - targets: ["loki:3100"]
+        labels:
+          service: loki
+          tier: monitoring

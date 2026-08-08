@@ -1,0 +1,21 @@
+{
+  "title": "Plantillas de tickets",
+  "subtitle": "Plantillas pre-rellenadas para acelerar la creación de tickets",
+  "newTemplate": "+ Nueva plantilla",
+  "editTemplate": "Editar plantilla",
+  "newTemplateForm": "Nueva plantilla",
+  "templateName": "Nombre de la plantilla *",
+  "templateNamePlaceholder": "ej. Solicitud de restablecimiento de contraseña",
+  "categoryPlaceholder": "ej. TI, RRHH, Instalaciones",
+  "defaultTitle": "Título predeterminado *",
+  "defaultTitlePlaceholder": "ej. No se puede acceder a la cuenta",
+  "defaultDescription": "Descripción predeterminada *",
+  "defaultDescriptionPlaceholder": "Describe el problema en detalle...",
+  "defaultPriority": "Prioridad predeterminada",
+  "defaultType": "Tipo predeterminado",
+  "updateTemplate": "Actualizar plantilla",
+  "createTemplate": "Crear plantilla",
+  "noTemplatesYet": "Sin plantillas aún.",
+  "noTemplatesDesc": "Crea plantillas para ayudar a los agentes a completar rápidamente los tipos de tickets comunes.",
+  "deleteConfirm": "¿Eliminar esta plantilla?"
+}

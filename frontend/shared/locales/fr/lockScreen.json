@@ -1,0 +1,33 @@
+{
+  "failedAttempt": "{{attemptsRemaining}} tentatives restantes",
+  "fullLoginFailed": "Échec de la connexion complète",
+  "currentTime": "Heure actuelle",
+  "currentDate": "Date actuelle",
+  "pinPlaceholder": "Entrez le PIN",
+  "unlockButton": "Déverrouiller",
+  "noPinConfigured": "Aucun PIN d'écran de verrouillage configuré.",
+  "fullLoginPrompt": "PIN échoué trop de fois. Connectez-vous avec votre mot de passe.",
+  "signOutLink": "Se déconnecter à la place",
+  "forgotPin": "PIN oublié ?",
+  "forgotPinTitle": "Demande de réinitialisation envoyée",
+  "forgotPinMessage": "Une demande de réinitialisation a été envoyée à votre responsable/admin. Vous recevrez un e-mail lorsque le PIN sera réinitialisé.",
+  "forgotPinSent": "Demande envoyée",
+  "forgotPinFailed": "Échec de l'envoi de la demande",
+  "forgotPinSubmit": "Soumettre la demande",
+  "backToPin": "Retour à la saisie du PIN",
+  "settings": {
+    "pinSaved": "PIN d'écran de verrouillage enregistré",
+    "cardTitle": "Écran de verrouillage",
+    "setPin": "Définir le PIN",
+    "pinMismatch": "Les PIN ne correspondent pas",
+    "pinStatus": "Statut du PIN",
+    "pinSetValue": "défini",
+    "pinNotSetValue": "non défini",
+    "autoLockEnabled": "Activer le verrouillage auto",
+    "autoLockTimeout": "Délai de verrouillage auto",
+    "autoLockDisabled": "Désactivé",
+    "minutes": "{{count}} minutes",
+    "lockNow": "Verrouiller maintenant",
+    "alreadyLocked": "L'écran est verrouillé"
+  }
+}

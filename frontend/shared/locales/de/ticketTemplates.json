@@ -1,0 +1,21 @@
+{
+  "title": "Ticket-Vorlagen",
+  "subtitle": "Vorausgefüllte Vorlagen zur Beschleunigung der Ticket-Erstellung",
+  "newTemplate": "+ Neue Vorlage",
+  "editTemplate": "Vorlage bearbeiten",
+  "newTemplateForm": "Neue Vorlage",
+  "templateName": "Vorlagenname *",
+  "templateNamePlaceholder": "z.B. Passwort-Reset-Anfrage",
+  "categoryPlaceholder": "z.B. IT, HR, Einrichtungen",
+  "defaultTitle": "Standardtitel *",
+  "defaultTitlePlaceholder": "z.B. Kein Zugriff auf Konto",
+  "defaultDescription": "Standardbeschreibung *",
+  "defaultDescriptionPlaceholder": "Beschreiben Sie das Problem im Detail...",
+  "defaultPriority": "Standardpriorität",
+  "defaultType": "Standardtyp",
+  "updateTemplate": "Vorlage aktualisieren",
+  "createTemplate": "Vorlage erstellen",
+  "noTemplatesYet": "Noch keine Vorlagen.",
+  "noTemplatesDesc": "Erstellen Sie Vorlagen, damit Agenten häufige Ticket-Typen schnell ausfüllen können.",
+  "deleteConfirm": "Diese Vorlage löschen?"
+}

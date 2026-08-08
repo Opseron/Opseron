@@ -1,0 +1,10 @@
+export { connectorsRouter } from "./connectors.js";
+export { microsoft365Router } from "./microsoft365.js";
+export { salesforceRouter } from "./salesforce.js";
+export { aiRouter } from "./ai.js";
+export { pipelinesRouter } from "./pipelines.js";
+export { stripeRouter } from "./stripe.js";
+export { discordRouter } from "./discord.js";
+export { telegramRouter } from "./telegram.js";
+export { whatsappRouter } from "./whatsapp.js";
+export { gmailRouter } from "./gmail.js";

@@ -1,0 +1,20 @@
+{
+  "title": "صندوق الموافقات",
+  "subtitle": "مراجعة طلبات الموافقة المعينة لدورك والتصرف بشأنها",
+  "pending": "الموافقات المعلقة",
+  "approved": "الموافق عليها",
+  "rejected": "المرفوضة",
+  "myRequests": "طلباتي",
+  "approvalRequest": "طلب الموافقة",
+  "escalated": "تم التصعيد",
+  "context": "السياق",
+  "history": "السجل",
+  "step": "خطوة",
+  "stepOf": "الخطوة {{current}} من {{total}}",
+  "waitingOn": "بانتظار",
+  "commentOptional": "تعليق (اختياري)",
+  "approving": "جارٍ الموافقة…",
+  "rejecting": "جارٍ الرفض…",
+  "allCaughtUp": "لا توجد موافقات معلقة — لقد أنجزت كل شيء.",
+  "noneFound": "لا توجد موافقات {{status}}."
+}

@@ -1,0 +1,249 @@
+---
+interface FeedItem { time: string; text: string }
+
+interface Props {
+  caption: string;
+  label: string;
+  statusLabel: string;
+  statusValue: string;
+  healthLabel: string;
+  healthValue: string;
+  colLead: string;
+  colPipeline: string;
+  colDelivered: string;
+  kpiOrders: string;
+  kpiRevenue: string;
+  kpiWip: string;
+  kpiSlots: string;
+  feed: FeedItem[];
+}
+
+const p = Astro.props;
+---
+
+<figure class="console-wrap" data-reveal>
+  <div class="console">
+    <div class="console__bar">
+      <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="console__label">{p.label}</span>
+      <span class="console__status">
+        <span class="console__pulse" aria-hidden="true"></span>{p.statusLabel} · {p.statusValue}
+      </span>
+    </div>
+    <div class="console__body">
+      <div class="console__row console__health">
+        <div class="console__metric">
+          <span class="console__metric-var">{p.healthLabel}</span>
+          <span class="console__metric-val">{p.healthValue}</span>
+        </div>
+        <div class="console__kpis">
+          <div><span class="console__kpi-var">{p.kpiOrders}</span><span class="console__kpi-val">c-1042</span></div>
+          <div><span class="console__kpi-var">{p.kpiRevenue}</span><span class="console__kpi-val">8.4M</span></div>
+          <div><span class="console__kpi-var">{p.kpiWip}</span><span class="console__kpi-val">37</span></div>
+          <div><span class="console__kpi-var">{p.kpiSlots}</span><span class="console__kpi-val">92%</span></div>
+        </div>
+      </div>
+      <div class="console__row console__cols">
+        <div><span class="console__col-var">{p.colLead}</span><span class="console__col-val">1,409</span></div>
+        <div><span class="console__col-var">{p.colPipeline}</span><span class="console__col-val">$12.6M</span></div>
+        <div><span class="console__col-var">{p.colDelivered}</span><span class="console__col-val">98.4%</span></div>
+      </div>
+      <div class="console__row console__feed">
+        <div class="console__feed-title">{p.feedTitle}</div>
+        <ol>
+          {
+            p.feed.map((f) => (
+              <li>
+                <span class="console__time">{f.time}</span>
+                <span class="console__text">{f.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+  <figcaption class="op-figcaption">{p.caption}</figcaption>
+</figure>
+
+<style>
+  .console-wrap {
+    margin: 0;
+  }
+
+  .console {
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+    background: var(--op-surface);
+    overflow: hidden;
+    box-shadow: 0 24px 60px -24px rgba(18, 18, 18, 0.28);
+  }
+
+  .console__bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--op-hairline);
+    font-family: var(--op-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--op-ink-3);
+  }
+
+  .console__dots {
+    display: inline-flex;
+    gap: 0.375rem;
+  }
+
+  .console__dots i {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--op-hairline-strong);
+  }
+
+  .console__dots i:first-child { background: var(--op-accent); }
+
+  .console__label {
+    color: var(--op-ink-2);
+  }
+
+  .console__status {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--op-ok);
+    font-weight: 500;
+  }
+
+  .console__pulse {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--op-ok);
+    animation: op-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes op-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--op-ok); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(31, 122, 77, 0); }
+  }
+
+  .console__body {
+    padding: 1.25rem;
+    font-family: var(--op-font-mono);
+  }
+
+  .console__row {
+    border-bottom: 1px solid var(--op-hairline);
+    padding-block: 1rem;
+  }
+
+  .console__row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .console__health {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .console__metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .console__metric-var,
+  .console__kpi-var,
+  .console__col-var {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.625rem;
+    color: var(--op-ink-3);
+  }
+
+  .console__metric-val {
+    font-size: 2.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--op-ink);
+  }
+
+  .console__kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .console__kpis > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .console__kpi-val {
+    font-size: 1.125rem;
+    color: var(--op-accent);
+  }
+
+  .console__cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .console__cols > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .console__col-val {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--op-ink);
+  }
+
+  .console__feed-title {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.625rem;
+    color: var(--op-ink-3);
+    margin-bottom: 0.75rem;
+  }
+
+  .console__feed ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .console__feed li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    font-size: 0.75rem;
+    color: var(--op-ink-2);
+  }
+
+  .console__time {
+    color: var(--op-accent);
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 560px) {
+    .console__health {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

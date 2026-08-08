@@ -1,0 +1,137 @@
+{
+  "setupWizard": "Asistente de configuración",
+  "welcome": {
+    "title": "Bienvenido",
+    "subtitle": "Comienza con tu plataforma",
+    "heading": "Bienvenido a Opseron",
+    "description": "Configuremos tu plataforma en unos sencillos pasos.",
+    "getStarted": "Comenzar",
+    "steps": {
+      "chooseModules": "Elegir módulos",
+      "setupProfile": "Configurar perfil",
+      "importData": "Importar datos"
+    }
+  },
+  "modules": {
+    "title": "Seleccionar módulos",
+    "subtitle": "Elige los servicios que necesitas",
+    "heading": "Selecciona tus módulos",
+    "bundles": {
+      "starter": "Inicial",
+      "starterDesc": "Herramientas esenciales para equipos pequeños",
+      "growth": "Crecimiento",
+      "growthDesc": "Stack completo de ventas, marketing y operaciones",
+      "enterprise": "Empresa",
+      "enterpriseDesc": "Plataforma completa con todos los módulos",
+      "custom": "Personalizado"
+    },
+    "groups": {
+      "sales": "Ventas",
+      "finance": "Finanzas",
+      "operations": "Operaciones",
+      "people": "Personas",
+      "support": "Soporte",
+      "system": "Sistema"
+    },
+    "items": {
+      "crm": "CRM",
+      "crmDesc": "Contactos, cuentas y pipeline de ventas",
+      "leads": "Prospectos y Oportunidades",
+      "leadsDesc": "Gestión de prospectos y seguimiento de oportunidades",
+      "quotations": "Cotizaciones y CPQ",
+      "quotationsDesc": "Configurar, cotizar y proponer productos",
+      "marketing": "Marketing",
+      "marketingDesc": "Campañas, scoring de leads y encuestas NPS",
+      "finance": "Finanzas y Contabilidad",
+      "financeDesc": "Libro mayor, facturación, conciliación bancaria",
+      "commerce": "Comercio",
+      "commerceDesc": "Pedidos, contratos y suscripciones",
+      "procurement": "Compras",
+      "procurementDesc": "Órdenes de compra y gestión de inventario",
+      "catalog": "Catálogo de productos",
+      "catalogDesc": "Productos, SKUs y precios",
+      "mrp": "Manufactura (MRP)",
+      "mrpDesc": "Listas de materiales, órdenes de trabajo y planificación",
+      "hr": "Recursos humanos",
+      "hrDesc": "Empleados, nómina y gestión de ausencias",
+      "projects": "Proyectos",
+      "projectsDesc": "Gestión de proyectos y seguimiento de tiempo",
+      "tickets": "Tickets de soporte",
+      "ticketsDesc": "Soporte al cliente y gestión de SLA",
+      "knowledge": "Base de conocimiento",
+      "knowledgeDesc": "Documentación interna y preguntas frecuentes",
+      "service": "Servicio de campo",
+      "serviceDesc": "Órdenes de servicio y mantenimiento de equipos",
+      "compliance": "Cumplimiento",
+      "complianceDesc": "Herramientas GDPR/CCPA y evaluaciones de riesgos",
+      "developer": "Herramientas de desarrollo",
+      "developerDesc": "Claves API, webhooks e integraciones"
+    },
+    "dependencies": {
+      "quotationsRequiresLeads": "Cotizaciones requiere Prospectos y Oportunidades"
+    }
+  },
+  "planBilling": {
+    "title": "Plan y Facturación",
+    "subtitle": "Elige tu plan de suscripción"
+  },
+  "domain": {
+    "free_subdomain_assigned": "Tu subdominio de Opseron ha sido asignado automáticamente.",
+    "option_custom": "Usar un dominio personalizado",
+    "option_subdomain": "Usar un subdominio de Opseron",
+    "dns_txt_instructions": "Añade un registro TXT en _opseron-verify.{{domain}} con el valor opseron-verify={{token}}.",
+    "file_verification_instructions": "Aloja /.well-known/opseron-verify.txt con tu token de verificación.",
+    "error_reserved_domain": "Este dominio está reservado y no puede utilizarse.",
+    "error_invalid_domain": "Este dominio no es válido. Introduzca un dominio como erp.example.com."
+  },
+  "organization": {
+    "title": "Organización",
+    "subtitle": "Cuéntanos sobre tu empresa",
+    "heading": "Perfil de la organización",
+    "orgName": "Nombre de la organización",
+    "defaultCurrency": "Moneda predeterminada",
+    "timezone": "Zona horaria",
+    "website": "Sitio web",
+    "phone": "Teléfono",
+    "address": "Dirección"
+  },
+  "questionnaire": {
+    "title": "Perfil comercial",
+    "subtitle": "Ayúdanos a personalizar tu experiencia",
+    "heading": "Perfil comercial",
+    "description": "Ayúdanos a personalizar tu experiencia. Todos los campos son opcionales.",
+    "employees": "Número de empleados",
+    "industry": "Industria principal",
+    "revenue": "Ingresos anuales",
+    "locations": "Ubicaciones de oficinas",
+    "departments": "Departamentos",
+    "timeline": "Cronograma de implementación",
+    "goals": "Objetivos principales (selecciona todos los que apliquen)"
+  },
+  "import": {
+    "title": "Importar datos",
+    "subtitle": "Trae tus datos existentes",
+    "heading": "Importa tus datos",
+    "items": {
+      "customers": "Clientes",
+      "customersDesc": "Importar cuentas de clientes",
+      "contacts": "Contactos",
+      "contactsDesc": "Importar personas de contacto",
+      "products": "Productos",
+      "productsDesc": "Importar catálogo de productos",
+      "employees": "Empleados",
+      "employeesDesc": "Importar registros de empleados",
+      "chartOfAccounts": "Plan de cuentas",
+      "chartOfAccountsDesc": "Importar cuentas del libro mayor"
+    },
+    "downloadTemplate": "Descargar plantilla",
+    "uploadCsv": "Subir CSV"
+  },
+  "complete": {
+    "title": "Todo listo",
+    "subtitle": "Tu plataforma está lista",
+    "heading": "¡Todo listo!",
+    "description": "Tu plataforma ha sido configurada. Puedes empezar a usarla ahora.",
+    "goToDashboard": "Ir al panel de control"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@Opseron/people-svc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../shared/build.mjs",
+    "dev": "tsx watch src/server.ts",
+    "start": "node --enable-source-maps dist/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@Opseron/kafka-client": "workspace:*",
+    "@Opseron/shared": "workspace:*",
+    "@workspace/db": "workspace:*",
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.200.0",
+    "@opentelemetry/instrumentation-express": "^0.50.0",
+    "@opentelemetry/instrumentation-http": "^0.200.0",
+    "@opentelemetry/instrumentation-ioredis": "^0.51.0",
+    "@opentelemetry/instrumentation-kafkajs": "^0.10.0",
+    "@opentelemetry/instrumentation-pg": "^0.54.0",
+    "@opentelemetry/resources": "^2.0.0",
+    "@opentelemetry/sdk-node": "^0.200.0",
+    "@opentelemetry/sdk-trace-base": "^2.0.0",
+    "@opentelemetry/semantic-conventions": "^1.32.0",
+    "drizzle-orm": "^0.45.2",
+    "drizzle-zod": "^0.8.3",
+    "express": "^5",
+    "handlebars": "^4.7.8",
+    "ioredis": "^5.10.1",
+    "kafkajs": "^2.2.4",
+    "nodemailer": "^9.0.1",
+    "pdfkit": "^0.18.0",
+    "pg": "^8.20.0",
+    "pino": "^9",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "@types/node": "catalog:",
+    "@types/nodemailer": "^6",
+    "@types/pdfkit": "^0.17.5",
+    "@types/pg": "^8",
+    "esbuild": "^0.27.3",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.2",
+    "vitest": "^2"
+  }
+}

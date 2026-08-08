@@ -1,0 +1,17 @@
+{
+  "favorites": "Favorites",
+  "navigation": "Navigation",
+  "pin": "Pin to favorites",
+  "unpin": "Remove from favorites",
+  "collapse": "Collapse sidebar",
+  "expand": "Expand sidebar",
+  "failedToLoad": "Failed to load navigation",
+  "navOutdated": "Navigation may be outdated",
+  "noFavorites": "No favorites yet",
+  "primaryNavigation": "Primary navigation",
+  "toggleTheme": "Toggle theme",
+  "themeLight": "Switch to light",
+  "themeDark": "Switch to dark",
+  "help": "Help",
+  "signOut": "Sign out"
+}

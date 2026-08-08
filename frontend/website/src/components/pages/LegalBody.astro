@@ -1,0 +1,144 @@
+---
+import type { SiteContent, LegalDoc } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import { localizedPath } from "../../utils/url";
+import { SITE } from "../../i18n/locales";
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+  doc: "privacy" | "terms";
+}
+
+const { locale, content, doc } = Astro.props;
+const ui = content.ui;
+const d: LegalDoc = content.legal[doc];
+const other: "privacy" | "terms" = doc === "privacy" ? "terms" : "privacy";
+const otherLabel = other === "privacy" ? ui.footer.privacy : ui.footer.terms;
+const otherHref = localizedPath(locale, `/${other}`);
+const sections = d.sections.map((s, i) => ({ ...s, num: String(i + 1).padStart(2, "0") }));
+---
+
+<header class="legal-hero op-container op-container--narrow">
+  <p class="op-kicker">{ui.footer.legal}</p>
+  <h1 class="legal-title">{d.heading}</h1>
+  <p class="legal-updated op-mono">{d.updated}</p>
+  <p class="legal-intro">{d.intro}</p>
+</header>
+
+<article class="legal-body op-container op-container--narrow">
+  {sections.map((s) => (
+    <section class="legal-section" data-reveal>
+      <h2><span class="legal-section__num op-mono">{s.num}</span>{s.heading}</h2>
+      <p class="legal-section__body">{s.body}</p>
+      {
+        s.list && (
+          <ul class="legal-section__list">
+            {s.list.map((item) => <li>{item}</li>)}
+          </ul>
+        )
+      }
+    </section>
+  ))}
+</article>
+
+<section class="legal-contact op-container op-container--narrow">
+  <p>{d.contact} <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  <p class="legal-other">
+    <a href={otherHref}>{otherLabel}</a>
+  </p>
+</section>
+
+<style>
+  .legal-hero {
+    padding-block: clamp(3rem, 8vw, 6rem) 2rem;
+  }
+
+  .legal-title {
+    margin: 1rem 0 0.5rem;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    letter-spacing: -0.02em;
+  }
+
+  .legal-updated {
+    color: var(--op-accent);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .legal-intro {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--op-ink-2);
+  }
+
+  .legal-body {
+    padding-block: 2rem;
+    border-top: 1px solid var(--op-hairline);
+  }
+
+  .legal-section {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--op-hairline);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .legal-section:last-child {
+    border-bottom: 0;
+  }
+
+  .legal-section h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.875rem;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+  }
+
+  .legal-section__num {
+    color: var(--op-accent);
+    font-size: 0.75rem;
+  }
+
+  .legal-section__body {
+    color: var(--op-ink-2);
+    line-height: 1.7;
+  }
+
+  .legal-section__list {
+    margin: 0.875rem 0 0;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.375rem;
+    color: var(--op-ink-2);
+    line-height: 1.6;
+  }
+
+  .legal-contact {
+    padding-block: 2rem 4rem;
+  }
+
+  .legal-contact p {
+    color: var(--op-ink-2);
+    line-height: 1.7;
+  }
+
+  .legal-contact a {
+    color: var(--op-accent);
+    text-decoration: none;
+  }
+
+  .legal-contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .legal-other {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+  }
+</style>

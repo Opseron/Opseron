@@ -1,0 +1,203 @@
+---
+import type { SiteContent } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import PageHero from "../PageHero.astro";
+import SectionHead from "../SectionHead.astro";
+import CTABand from "../CTABand.astro";
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+
+const { locale, content } = Astro.props;
+const c = content;
+const s = c.security;
+---
+
+<PageHero
+  locale={locale}
+  kicker={s.hero.kicker}
+  titleA={s.hero.titleA}
+  titleEm={s.hero.titleEm}
+  titleB={s.hero.titleB}
+  sub={s.hero.sub}
+  ctas={s.hero.ctas}
+/>
+
+{/* ── PILLARS ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={s.pillars.label} title={s.pillars.title} lede={s.pillars.lede} />
+    <div class="sec-grid">
+      {s.pillars.items.map((p, i) => (
+        <article class="sec-card" data-reveal style={`--op-delay: ${i * 80}ms`}>
+          <h3 class="sec-card__title">{p.title}</h3>
+          <p class="sec-card__desc">{p.desc}</p>
+          <ul class="sec-card__bullets">
+            {p.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* ── OPERATIONS ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={s.ops.label} title={s.ops.title} lede={s.ops.lede} />
+    <div class="sec-op-grid">
+      {s.ops.items.map((o, i) => (
+        <article class="sec-op" data-reveal style={`--op-delay: ${i * 70}ms`}>
+          <span class="sec-op__num op-mono">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="sec-op__title">{o.title}</h3>
+          <p class="sec-op__desc">{o.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* ── COMPLIANCE ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={s.compliance.label} title={s.compliance.title} lede={s.compliance.lede} />
+    <div class="sec-comp-grid">
+      {s.compliance.items.map((cm, i) => (
+        <article class="sec-comp" data-reveal style={`--op-delay: ${i * 70}ms`}>
+          <h3 class="sec-comp__title">{cm.title}</h3>
+          <p class="sec-comp__desc">{cm.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CTABand
+  locale={locale}
+  kicker={s.cta.kicker}
+  titleA={s.cta.titleA}
+  titleEm={s.cta.titleEm}
+  titleB={s.cta.titleB}
+  sub={s.cta.sub}
+  primary={s.cta.primary}
+  secondary={s.cta.secondary}
+/>
+
+<style>
+  .sec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .sec-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.75rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+  }
+
+  .sec-card__title {
+    font-size: 1.375rem;
+  }
+
+  .sec-card__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  .sec-card__bullets {
+    list-style: none;
+    margin: 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--op-hairline);
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .sec-card__bullets li {
+    position: relative;
+    padding-inline-start: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--op-ink-2);
+  }
+
+  .sec-card__bullets li::before {
+    content: "+";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--op-accent);
+    font-family: var(--op-font-mono);
+  }
+
+  .sec-op-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--op-hairline);
+    border-inline-start: 1px solid var(--op-hairline);
+  }
+
+  .sec-op {
+    padding: 1.75rem;
+    border-inline-end: 1px solid var(--op-hairline);
+    border-bottom: 1px solid var(--op-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .sec-op__num {
+    color: var(--op-accent);
+  }
+
+  .sec-op__title {
+    font-size: 1.125rem;
+  }
+
+  .sec-op__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  .sec-comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .sec-comp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+  }
+
+  .sec-comp__title {
+    font-size: 1.125rem;
+  }
+
+  .sec-comp__desc {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  @media (max-width: 767px) {
+    .sec-grid,
+    .sec-op-grid,
+    .sec-comp-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

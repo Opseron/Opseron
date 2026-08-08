@@ -1,0 +1,28 @@
+# Opseron
+
+Opseron is an AI-native enterprise operating system that unifies ERP, CRM, MRP, HRM, SCM and BI on a single data model and event bus. Mid-market manufacturers, distributors, service firms and retailers replace 14 disconnected tools with one system — live in under 24 hours.
+
+## Key facts
+
+- 24 modules: CRM, sales, orders, invoicing, accounting, payroll, inventory, procurement, manufacturing/MRP, projects, tickets, BI and more — one source of truth
+- One data model + event bus (Kafka, WebSockets): a sale flows to order, invoice, stock and commission automatically
+- AI-native: actions run on live records with role-based access, row isolation and immutable audit (Merkle-anchored)
+- Compliance: CNDP Loi 09-08 and GDPR ready; region of your choice, on-premise option at Enterprise level
+- Pricing: from $35 per user per month, every plan includes the whole platform
+- Deployment: standard go-live in under 24 hours, data migration included
+
+## Links
+
+- Website: https://opseron.com
+- App: https://app.opseron.com
+- Contact: sales@opseron.com / hello@opseron.com
+- Source: https://github.com/init-abdellm/opseron
+
+## Languages
+
+- English: https://opseron.com/
+- Français: https://opseron.com/fr/
+- Deutsch: https://opseron.com/de/
+- Español: https://opseron.com/es/
+- 中文: https://opseron.com/zh/
+- العربية: https://opseron.com/ar/

@@ -1,0 +1,64 @@
+{{- range $name, $svc := .Values.services }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "opseron.labels" $ | nindent 4 }}
+    app: {{ $name }}
+spec:
+  replicas: {{ $svc.replicas }}
+  selector:
+    matchLabels:
+      {{- include "opseron.selectorLabels" (dict "name" $name "Release" $.Release) | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "opseron.selectorLabels" (dict "name" $name "Release" $.Release) | nindent 8 }}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "{{ $svc.port }}"
+        prometheus.io/path: "/metrics"
+    spec:
+      {{- if $svc.hasDb }}
+      initContainers:
+        - name: db-migrate
+          image: {{ include "opseron.image" (dict "name" $name "Values" $.Values) }}
+          imagePullPolicy: {{ include "opseron.imagePullPolicy" $ }}
+          command: ["pnpm", "--filter", "@Opseron/{{ $name }}", "run", "db:push"]
+          envFrom:
+            - secretRef:
+                name: {{ $name }}-secret
+      {{- end }}
+      containers:
+        - name: {{ $name }}
+          image: {{ include "opseron.image" (dict "name" $name "Values" $.Values) }}
+          imagePullPolicy: {{ include "opseron.imagePullPolicy" $ }}
+          ports:
+            - containerPort: {{ $svc.port }}
+          envFrom:
+            - configMapRef:
+                name: {{ $name }}-config
+            - secretRef:
+                name: {{ $name }}-secret
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: {{ $svc.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: {{ $svc.port }}
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: {{ dig "resources" "requests" "cpu" $.Values.resources.requests.cpu $svc }}
+              memory: {{ dig "resources" "requests" "memory" $.Values.resources.requests.memory $svc }}
+            limits:
+              cpu: {{ dig "resources" "limits" "cpu" $.Values.resources.limits.cpu $svc }}
+              memory: {{ dig "resources" "limits" "memory" $.Values.resources.limits.memory $svc }}
+{{- end }}

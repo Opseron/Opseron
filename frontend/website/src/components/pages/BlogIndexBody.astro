@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { SiteContent } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import PageHero from "../PageHero.astro";
+import BlogCard from "../BlogCard.astro";
+import { localizedPath } from "../../utils/url";
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+  posts: CollectionEntry<"blog">[];
+}
+
+const { locale, content, posts } = Astro.props;
+const b = content.blogIndex;
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(d);
+---
+
+<PageHero
+  locale={locale}
+  kicker={b.hero.kicker}
+  titleA={b.hero.titleA}
+  titleEm={b.hero.titleEm}
+  titleB={b.hero.titleB}
+  sub={b.hero.sub}
+/>
+
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    {posts.length > 0 ? (
+      <div class="blog-grid">
+        {posts.map((p) => (
+          <BlogCard
+            href={localizedPath(locale, `/blog/${p.id}`)}
+            title={p.data.title}
+            description={p.data.description}
+            date={formatDate(p.data.pubDate)}
+            category={p.data.category}
+            readTime={p.data.readTime}
+            lang={p.data.lang}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="blog-empty op-lead">{b.noPosts}</p>
+    )}
+  </div>
+</section>
+
+<style>
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .blog-empty {
+    text-align: center;
+    color: var(--op-ink-3);
+    padding-block: 3rem;
+  }
+
+  @media (max-width: 767px) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

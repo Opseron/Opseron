@@ -1,0 +1,504 @@
+/* Opseron public website global styles — var(--op-*) tokens ONLY (see tokens.css).
+   Fonts, reset, typography, motifs (crosshairs / hairline rules / figure captions),
+   motion system, RTL handling. */
+
+/* ── Fonts ────────────────────────────────────────────────────────────────── */
+@import "@fontsource-variable/funnel-display";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/noto-sans-arabic";
+@import "@fontsource-variable/noto-sans-sc";
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--op-bg);
+  color: var(--op-ink);
+  font-family: var(--op-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* CJK / Arabic glyph coverage: widen stacks per direction */
+:root[dir="rtl"] body {
+  font-family: var(--op-font-arabic), var(--op-font-body);
+}
+:root:not([dir="rtl"]) body:lang(zh) {
+  font-family: var(--op-font-cjk), var(--op-font-body);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--op-font-display);
+  font-weight: 560;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--op-accent);
+  color: var(--op-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--op-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Typography helpers ───────────────────────────────────────────────────── */
+.op-display {
+  font-family: var(--op-font-display);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+.op-serif {
+  font-family: var(--op-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.op-mono {
+  font-family: var(--op-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.op-lead {
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--op-ink-2);
+}
+
+.op-em {
+  font-style: normal;
+}
+
+/* ── Layout primitives ───────────────────────────────────────────────────── */
+.op-container {
+  width: 100%;
+  max-width: var(--op-container);
+  margin-inline: auto;
+  padding-inline: var(--op-gutter);
+}
+
+.op-container--narrow {
+  max-width: var(--op-container-narrow);
+}
+
+.op-section {
+  padding-block: clamp(4.5rem, 10vw, 8.5rem);
+}
+
+.op-section--tight {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+/* Grid rows: full-width hairline rows + side-ruled columns */
+.op-row {
+  border-top: 1px solid var(--op-hairline);
+}
+
+.op-column {
+  border-inline: 1px solid var(--op-hairline);
+}
+
+@media (max-width: 767px) {
+  .op-column {
+    border-inline: 0;
+  }
+}
+
+.op-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.op-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.op-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.op-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ── Motifs ──────────────────────────────────────────────────────────────── */
+
+/* Section header: hairline rule + mono label + display title */
+.op-section-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  max-width: 58rem;
+}
+
+.op-section-head--center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+.op-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--op-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--op-ink-3);
+}
+
+.op-kicker::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--op-accent-deep);
+}
+
+.op-section-head--center .op-kicker::before {
+  background: var(--op-accent-deep);
+}
+
+.op-section-title {
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  font-weight: 400;
+  max-width: 22ch;
+  letter-spacing: -0.03em;
+}
+
+.op-section-head--center .op-section-title {
+  max-width: 24ch;
+}
+
+.op-section-lede {
+  max-width: 46rem;
+  color: var(--op-ink-2);
+}
+
+/* Crosshair corner marks — disabled for minimal enterprise character */
+.op-cross::before,
+.op-cross::after {
+  content: none;
+}
+
+/* Figure caption strip: FIG. NN — title */
+.op-figcaption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--op-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--op-ink-3);
+  margin-top: 0.75rem;
+}
+
+.op-figcaption::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--op-hairline);
+}
+
+/* Hairline rule with numbered segment (chalkline) */
+.op-chalkline {
+  position: relative;
+  border-top: 1px solid var(--op-hairline);
+}
+
+.op-chalkline--strong {
+  border-color: var(--op-ink);
+}
+
+.op-chalkline__num {
+  position: absolute;
+  top: -0.55em;
+  inset-inline-start: 0;
+  padding-inline-end: 0.5rem;
+  background: var(--op-bg);
+  font-family: var(--op-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--op-ink-3);
+}
+
+/* Scanline texture — disabled for minimal enterprise character */
+.op-grain::after {
+  content: none;
+}
+
+/* ── Cards & frames ──────────────────────────────────────────────────────── */
+.op-card {
+  background: var(--op-surface);
+  border: 1px solid var(--op-hairline);
+  border-radius: var(--op-radius);
+  padding: 1.75rem;
+}
+
+.op-card--flat {
+  background: transparent;
+}
+
+.op-card--dark {
+  background: var(--op-dark);
+  border-color: var(--op-hairline-dark-strong);
+  color: var(--op-ink);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.op-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--op-hit);
+  padding-inline: 1.5rem;
+  border-radius: var(--op-radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--op-font-body);
+  font-weight: 560;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background var(--op-dur-quick) var(--op-ease-quick), border-color var(--op-dur-quick) var(--op-ease-quick), transform var(--op-dur-quick) var(--op-ease-snap), box-shadow var(--op-dur-quick) var(--op-ease-quick);
+}
+
+.op-btn:active {
+  transform: translateY(1px);
+}
+
+.op-btn--primary {
+  background: var(--op-accent);
+  color: var(--op-accent-ink);
+}
+
+.op-btn--primary:hover {
+  background: var(--op-accent-hover);
+}
+
+.op-btn--ghost {
+  background: transparent;
+  border-color: var(--op-hairline-strong);
+  color: var(--op-ink);
+}
+
+.op-btn--ghost:hover {
+  border-color: var(--op-accent-deep);
+  color: var(--op-accent);
+}
+
+.op-btn--dark {
+  background: transparent;
+  border-color: var(--op-hairline-dark-strong);
+  color: var(--op-ink);
+}
+
+.op-btn--dark:hover {
+  border-color: var(--op-accent-deep);
+  color: var(--op-accent);
+}
+
+.op-btn--gold {
+  background: var(--op-gold);
+  color: var(--op-gold-ink);
+}
+
+.op-btn--gold:hover {
+  filter: brightness(0.97);
+}
+
+.op-btn--sm {
+  min-height: 2.25rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+}
+
+/* ── Tags & micro labels ─────────────────────────────────────────────────── */
+.op-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--op-hairline-strong);
+  border-radius: 999px;
+  font-family: var(--op-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--op-ink-2);
+  background: var(--op-surface);
+}
+
+.op-tag--accent {
+  border-color: var(--op-accent-deep);
+  color: var(--op-accent);
+  background: transparent;
+}
+
+.op-tag--gold {
+  border-color: var(--op-gold);
+  color: var(--op-gold-ink);
+  background: var(--op-gold);
+}
+
+/* ── Motion: staggered reveal (CSS only, prefers-reduced-motion aware) ───── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity var(--op-dur-med) var(--op-ease-quick),
+    transform var(--op-dur-med) var(--op-ease-snap);
+  transition-delay: var(--op-delay, 0ms);
+}
+
+[data-reveal][data-reveal="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Ticker marquee (subtle, infinite on large screens) ──────────────────── */
+@keyframes op-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.op-ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  border-block: 1px solid var(--op-hairline);
+  padding-block: 1.25rem;
+  user-select: none;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.op-ticker__track {
+  display: inline-flex;
+  gap: 3rem;
+  padding-inline-end: 3rem;
+  animation: op-ticker 42s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-ticker__track {
+    animation: none;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    justify-content: center;
+  }
+}
+
+:root[dir="rtl"] .op-ticker__track {
+  animation-direction: reverse;
+}
+
+/* ── Console mock (used on home hero) ────────────────────────────────────── */
+.op-console {
+  font-family: var(--op-font-mono);
+  font-size: 0.8125rem;
+}
+
+/* ── Responsive grids ────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .op-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .op-grid--2,
+  .op-grid--3,
+  .op-grid--4 { grid-template-columns: minmax(0, 1fr); }
+
+  .op-section {
+    padding-block: 3.5rem;
+  }
+}
+
+/* ── Deep scope (sections set .dark for contrast bands) ──────────────────── */
+.dark {
+  background: var(--op-dark);
+  color: var(--op-ink);
+}
+
+.dark .op-kicker {
+  color: var(--op-ink-3);
+}
+
+.dark .op-chalkline {
+  border-color: var(--op-hairline-dark-strong);
+}
+
+.dark .op-chalkline__num {
+  background: var(--op-dark);
+  color: var(--op-ink-3);
+}

@@ -1,0 +1,13 @@
+---
+import { contentFor } from "../i18n/content";
+import { DEFAULT_LOCALE } from "../i18n/locales";
+import PageShell from "../components/pages/PageShell.astro";
+import LegalBody from "../components/pages/LegalBody.astro";
+
+const locale = DEFAULT_LOCALE;
+const c = contentFor(locale);
+---
+
+<PageShell locale={locale} path="/privacy" seo={c.legal.privacy}>
+  <LegalBody locale={locale} content={c} doc="privacy" />
+</PageShell>

@@ -1,0 +1,21 @@
+{
+  "title": "Modèles de tickets",
+  "subtitle": "Modèles pré-remplis pour accélérer la création de tickets",
+  "newTemplate": "+ Nouveau modèle",
+  "editTemplate": "Modifier le modèle",
+  "newTemplateForm": "Nouveau modèle",
+  "templateName": "Nom du modèle *",
+  "templateNamePlaceholder": "ex. Réinitialisation de mot de passe",
+  "categoryPlaceholder": "ex. IT, RH, Facilities",
+  "defaultTitle": "Titre par défaut *",
+  "defaultTitlePlaceholder": "ex. Impossible d'accéder au compte",
+  "defaultDescription": "Description par défaut *",
+  "defaultDescriptionPlaceholder": "Décrivez le problème en détail...",
+  "defaultPriority": "Priorité par défaut",
+  "defaultType": "Type par défaut",
+  "updateTemplate": "Mettre à jour le modèle",
+  "createTemplate": "Créer le modèle",
+  "noTemplatesYet": "Aucun modèle pour l'instant.",
+  "noTemplatesDesc": "Créez des modèles pour aider les agents à remplir rapidement les types de tickets courants.",
+  "deleteConfirm": "Supprimer ce modèle ?"
+}

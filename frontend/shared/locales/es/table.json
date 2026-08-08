@@ -1,0 +1,20 @@
+{
+  "noResults": "No se encontraron resultados",
+  "adjustFilters": "Intenta ajustar tus filtros",
+  "showing": "Mostrando",
+  "of": "de",
+  "rows": "filas",
+  "page": "Página",
+  "perPage": "Por página",
+  "sortAsc": "Orden ascendente",
+  "sortDesc": "Orden descendente",
+  "columns": "Columnas",
+  "actions": "Acciones",
+  "selected": "seleccionado(s)",
+  "deleteSelected": "Eliminar seleccionados",
+  "exportSelected": "Exportar seleccionados",
+  "firstPage": "Primera página",
+  "lastPage": "Última página",
+  "nextPage": "Página siguiente",
+  "previousPage": "Página anterior"
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Genehmigungseingang",
+  "subtitle": "Genehmigungsanfragen überprüfen und bearbeiten",
+  "pending": "Ausstehende Genehmigungen",
+  "approved": "Genehmigt",
+  "rejected": "Abgelehnt",
+  "myRequests": "Meine Anfragen",
+  "allCaughtUp": "Keine ausstehenden Genehmigungen — alles erledigt.",
+  "noneFound": "Keine {{status}} Genehmigungen gefunden.",
+  "approvalRequest": "Genehmigungsanfrage",
+  "escalated": "Eskaliert",
+  "context": "Kontext",
+  "history": "Verlauf",
+  "step": "Schritt",
+  "stepOf": "Schritt {{current}} von {{total}}",
+  "waitingOn": "Warten auf",
+  "commentOptional": "Kommentar (optional)",
+  "approving": "Wird genehmigt…",
+  "rejecting": "Wird abgelehnt…"
+}

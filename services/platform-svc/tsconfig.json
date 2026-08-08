@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "paths": {
+      "@workspace/db/schema": ["../../lib/db/src/schema/index.ts"],
+      "@workspace/db": ["../../lib/db/src/index.ts"]
+    }
+  },
+  "include": ["src"]
+}

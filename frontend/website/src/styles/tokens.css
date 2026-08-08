@@ -1,0 +1,77 @@
+/* Opseron public website design tokens — THE single hex source for frontend/website.
+   All other website CSS MUST reference var(--op-*) tokens defined here.
+   Allowlisted in scripts/check-token-usage.mjs.
+   Character: dark navy operations console / product-aligned (#0F172A + #0EA5A4),
+   zinc-ink type, teal signal accent (Funnel Display + Plus Jakarta Sans). */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Color ─────────────────────────────────────────────────────────────── */
+  --op-bg: #0b1220;            /* deep navy — default background              */
+  --op-surface: #0f172a;       /* lifted surface for cards, panels (slate-900) */
+  --op-surface-2: #141f36;     /* pressed surface — chips, wells              */
+  --op-surface-3: #1b2a45;     /* raised wells — hover, code                  */
+  --op-ink: #f1f5f9;           /* near-white ink — primary text (slate-100)   */
+  --op-ink-2: #c7d2e0;         /* secondary / muted ink (slate-300)           */
+  --op-ink-3: #8ea0b8;         /* tertiary — captions, micro labels (slate-400) */
+  --op-ink-4: #64748b;         /* faint ink (slate-500)                       */
+  --op-ink-invert: #0b1220;    /* dark ink on bright sections                 */
+  --op-accent: #2dd4bf;        /* teal-400 — primary accent (readable on navy) */
+  --op-accent-hover: #5eead4;  /* teal-300 pressed                            */
+  --op-accent-ink: #04302a;    /* text on accent                              */
+  --op-accent-deep: #0ea5a4;   /* teal-500 — product mark, fills, gradients   */
+  --op-accent-strong: #14b8a6; /* teal-500 — solid buttons                    */
+  --op-gold: #f5b942;          /* badge / high-signal accent                  */
+  --op-gold-ink: #1c1604;      /* text on gold                                */
+  --op-hairline: #1b2942;      /* hairlines on dark (slate-800 navy)          */
+  --op-hairline-strong: #2c3e5c; /* slate-700                                  */
+  --op-hairline-dark: #0a0f1d; /* hairlines on deepest sections               */
+  --op-hairline-dark-strong: #233252;
+  --op-ok: #34d399;            /* console status — nominal                    */
+  --op-ok-ink: #06201d;
+  --op-warn: #fbbf24;          /* console warn                                */
+  --op-danger: #f87171;        /* console error / alerts                      */
+  --op-dark: #070c17;          /* deepest section base (contrast bands)       */
+  --op-dark-2: #0b1220;        /* dark lifted                                 */
+
+  /* Ambient / signal glows (used by heroes + featured bands) */
+  --op-glow-teal: rgba(45, 212, 191, 0.14);
+  --op-glow-navy: rgba(14, 165, 164, 0.12);
+  --op-glow-line: rgba(45, 212, 191, 0.22);
+
+  /* ── Type ──────────────────────────────────────────────────────────────── */
+  --op-font-display: "Funnel Display Variable", "Funnel Display", ui-sans-serif, system-ui, sans-serif;
+  --op-font-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --op-font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --op-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --op-font-arabic: "Noto Sans Arabic Variable", "Noto Sans Arabic", sans-serif;
+  --op-font-cjk: "Noto Sans SC Variable", "Noto Sans SC", sans-serif;
+
+  /* ── Layout ────────────────────────────────────────────────────────────── */
+  --op-gutter: clamp(1.25rem, 5vw, 3.5rem);
+  --op-container: 76rem;
+  --op-container-narrow: 58rem;
+  --op-rail: calc((100vw - var(--op-container)) / 2);
+  --op-radius: 0.75rem;
+  --op-radius-sm: 0.375rem;
+  --op-hit: 3rem;
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  --op-ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --op-ease-quick: cubic-bezier(0.33, 1, 0.68, 1);
+  --op-dur-quick: 160ms;
+  --op-dur-med: 320ms;
+  --op-dur-slow: 640ms;
+}
+
+/* Dark scope inherits the dark tokens by default — kept as a named scope for
+   legacy attribute parity and future theme switching. */
+[data-theme="marketing-dark"] {
+  color-scheme: dark;
+}
+
+/* ── RTL overrides ───────────────────────────────────────────────────────── */
+:root[dir="rtl"] {
+  --op-gutter: clamp(1.25rem, 5vw, 3.5rem);
+}

@@ -1,0 +1,129 @@
+---
+interface Row { name: string; price: string; suite: string; deploy: string; highlight?: boolean }
+
+interface Props {
+  head: string[];
+  rows: Row[];
+  note?: string;
+}
+
+const { head, rows, note } = Astro.props;
+---
+
+<div class="compare" data-reveal>
+  <div class="compare__table" role="table" aria-label="Comparison">
+    <div class="compare__thead" role="row">
+      {head.map((h) => <div class="compare__th" role="columnheader">{h}</div>)}
+    </div>
+    {
+      rows.map((r) => (
+        <div class:list={["compare__tr", { "compare__tr--hl": r.highlight }]} role="row">
+          <div class="compare__td compare__name" role="cell">{r.name}{r.highlight && <span class="compare__badge"><svg width="12" height="12" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>}</div>
+          <div class="compare__td" role="cell">{r.price}</div>
+          <div class="compare__td" role="cell">{r.suite}</div>
+          <div class="compare__td" role="cell">{r.deploy}</div>
+        </div>
+      ))
+    }
+  </div>
+  {note && <p class="compare__note">{note}</p>}
+</div>
+
+<style>
+  .compare {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .compare__table {
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+    overflow: hidden;
+    background: var(--op-surface);
+  }
+
+  .compare__thead,
+  .compare__tr {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 1fr 1fr;
+    align-items: center;
+  }
+
+  .compare__th {
+    padding: 0.875rem 1.25rem;
+    font-family: var(--op-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--op-ink-3);
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .compare__tr {
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .compare__tr:last-child {
+    border-bottom: 0;
+  }
+
+  .compare__tr--hl {
+    background: var(--op-surface-2);
+    box-shadow: inset 3px 0 0 var(--op-accent);
+  }
+
+  .compare__td {
+    padding: 1rem 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--op-ink-2);
+  }
+
+  .compare__name {
+    color: var(--op-ink);
+    font-weight: 560;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .compare__badge {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--op-accent);
+    color: var(--op-accent-ink);
+    font-size: 0.6875rem;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .compare__note {
+    font-size: 0.8125rem;
+    color: var(--op-ink-3);
+  }
+
+  @media (max-width: 640px) {
+    .compare__thead {
+      display: none;
+    }
+
+    .compare__tr {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem 1rem;
+      padding: 1rem 1.25rem;
+    }
+
+    .compare__td {
+      padding: 0;
+    }
+
+    .compare__name {
+      grid-column: 1 / -1;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  :root[dir="rtl"] .compare__tr--hl {
+    box-shadow: inset -3px 0 0 var(--op-accent);
+  }
+</style>

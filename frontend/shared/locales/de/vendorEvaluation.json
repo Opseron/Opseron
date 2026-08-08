@@ -1,0 +1,17 @@
+{
+  "title": "Lieferantenbewertung",
+  "backToVendor": "Zurück zum Lieferanten",
+  "submitEvaluation": "Bewertung einreichen",
+  "latestScores": "Aktuelle Bewertungen",
+  "evaluationHistory": "Bewertungsverlauf",
+  "performanceTrend": "12-Monats-Leistungstrend",
+  "noEvaluationsYet": "Noch keine Bewertungen.",
+  "saveEvaluation": "Bewertung speichern",
+  "optionalComments": "Optionale Kommentare…",
+  "quality": "Qualität",
+  "delivery": "Lieferung",
+  "pricing": "Preisgestaltung",
+  "communication": "Kommunikation",
+  "period": "Zeitraum",
+  "overall": "Gesamt"
+}

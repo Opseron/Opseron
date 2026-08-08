@@ -1,0 +1,24 @@
+---
+import { contentFor } from "../../i18n/content";
+import type { Locale } from "../../i18n/locales";
+import { LOCALES, DEFAULT_LOCALE } from "../../i18n/locales";
+import PageShell from "../../components/pages/PageShell.astro";
+import AboutBody from "../../components/pages/AboutBody.astro";
+
+export function getStaticPaths() {
+  return LOCALES.filter((l) => l.code !== DEFAULT_LOCALE).map((l) => ({
+    params: { locale: l.code },
+    props: { locale: l.code },
+  }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const c = contentFor(locale);
+---
+
+<PageShell locale={locale} path="/about" seo={c.about}>
+  <AboutBody
+    locale={locale}
+    content={c}
+  />
+</PageShell>

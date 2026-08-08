@@ -1,0 +1,19 @@
+{
+  "confidence": "confidence",
+  "skills": {
+    "nextBestAction": "Next Best Action",
+    "objectionHandling": "Objection Handling",
+    "dealRisk": "Deal Risk",
+    "competitiveIntel": "Competitive Intel"
+  },
+  "subtitle": "AI-powered recommendations for next best actions, objection handling, deal risk, and competitive insights",
+  "searchOpportunities": "Search opportunities…",
+  "unableToLoad": "Unable to load opportunities",
+  "requiresOpportunityData": "The AI Intelligence feature requires opportunity data. This could be due to:",
+  "noDeals": "No deals/opportunities created yet",
+  "backendUnavailable": "Backend service temporarily unavailable",
+  "apiConfigIssues": "API configuration issues",
+  "createOpportunity": "Create Opportunity",
+  "noMatchSearch": "No opportunities match your search.",
+  "noOpportunities": "No opportunities found. Create your first opportunity to get AI insights."
+}

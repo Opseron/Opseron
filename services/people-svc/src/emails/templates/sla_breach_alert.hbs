@@ -1,0 +1,6 @@
+Subject: {{t "email.sla_breach_alert.subject"}}
+<h1 style="margin:0 0 12px 0;font-size:22px;color:#7f1d1d;">{{t "email.sla_breach_alert.title"}}</h1>
+{{> alert background="#fef2f2" color="#991b1b" borderColor="#fca5a5" message=(t "email.sla_breach_alert.message")}}
+<p style="margin:0 0 8px 0;font-size:14px;color:#334155;"><strong>{{t "email.sla_breach_alert.ticket"}}:</strong> {{ticketNumber}}</p>
+<p style="margin:0 0 8px 0;font-size:14px;color:#334155;"><strong>{{t "email.sla_breach_alert.priority"}}:</strong> {{priority}}</p>
+{{> button href=ticketUrl color="#dc2626" label=(t "email.sla_breach_alert.cta")}}

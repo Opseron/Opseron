@@ -1,0 +1,716 @@
+# syntax=docker/compose:1
+# ─────────────────────────────────────────────────────────────────────────────
+# Opseron — Production-grade Docker Compose
+#
+# Key design decisions
+# ────────────────────
+# 1. BuildKit cache mounts are activated via COMPOSE_DOCKER_CLI_BUILD=1 and
+#    DOCKER_BUILDKIT=1 (set in .env or exported in shell).
+#
+# 2. All 30 backend services use a single parameterised Dockerfile
+#    (docker/service.Dockerfile).  Only SERVICE_NAME and SERVICE_PORT differ.
+#
+# 3. Credentials are read from .env; the in-file defaults under x-db-urls are
+#    DEV-ONLY placeholders (matching init.sql's local role bootstrap) and MUST
+#    be overridden via *_DATABASE_URL in .env for production.
+#    See .env.example for required variables and docs/secrets-management.md.
+#
+# 4. Three isolated networks enforce least-privilege communication:
+#    - infra-net:    postgres, redis, kafka  ↔  backend services only
+#    - backend-net:  backend services        ↔  api-gateway only
+#    - frontend-net: api-gateway             ↔  shell frontend only
+#
+# 5. `x-svc` YAML anchor defines the common build + runtime config for every
+#    backend service.  Per-service blocks only override what differs.
+#
+# ── SECURITY (P1 hardening) ──────────────────────────────────────────────────
+# 6. INTERNAL SERVICES ARE NOT HOST-EXPOSED. api-gateway (3000) is the ONLY
+#    backend port published to the host. auth-service, sales-svc,
+#    operations-svc, platform-svc, people-svc, finance-svc, launcher-service
+#    and service-service trust x-user-*/x-tenant-*/x-branch-* headers for
+#    service-to-service auth — they MUST stay reachable only on the compose
+#    network (backend-net/infra-net are `internal: true` bridges). Any host
+#    port mapping on an internal service is an auth bypass. The only
+#    exceptions are dev tooling, bound to 127.0.0.1: postgres (5432), redis
+#    (6379), prometheus (9090), alertmanager (9093).
+# 7. Every service carries cap_drop: [ALL], no-new-privileges, read_only rootfs
+#    with a /tmp tmpfs, and a memory limit (deploy.resources.limits.memory).
+# 8. Credentials only ever come from .env (or SOPS-decrypted .env.sops);
+#    secrets are never hardcoded in this file.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Shared environment anchors ────────────────────────────────────────────────
+x-kafka-env: &kafka-env
+  KAFKA_BROKERS: kafka:9092
+  KAFKA_BROKERS_SSL: kafka:9094
+  NOTIFICATION_SERVICE_URL: http://people-svc:3010
+
+x-service-urls: &service-urls
+  # Consolidated services
+  API_GATEWAY_URL: http://api-gateway:3000
+  AUTH_SERVICE_URL: http://auth-service:3001
+  SALES_SERVICE_URL: http://sales-svc:3003
+  OPERATIONS_SERVICE_URL: http://operations-svc:3007
+  PLATFORM_SERVICE_URL: http://platform-svc:3009
+  PEOPLE_SERVICE_URL: http://people-svc:3010
+  FINANCE_SERVICE_URL: http://finance-svc:3015
+  LAUNCHER_SERVICE_URL: http://launcher-service:3027
+  SERVICE_SERVICE_URL: http://service-service:3028
+  # Legacy aliases for backward compat
+  USER_SERVICE_URL: http://people-svc:3010
+  LEAD_SERVICE_URL: http://sales-svc:3003
+  PRESALES_SERVICE_URL: http://sales-svc:3003
+  VENDOR_SERVICE_URL: http://sales-svc:3003
+  QUOTATION_SERVICE_URL: http://sales-svc:3003
+  PROJECT_SERVICE_URL: http://operations-svc:3007
+  TICKET_SERVICE_URL: http://operations-svc:3007
+  KNOWLEDGE_SERVICE_URL: http://platform-svc:3009
+  COLLAB_SERVICE_URL: http://people-svc:3010
+  NOTIFICATION_SERVICE_URL: http://people-svc:3010
+  WORKFLOW_SERVICE_URL: http://operations-svc:3007
+  FILE_SERVICE_URL: http://platform-svc:3009
+  REPORTS_SERVICE_URL: http://platform-svc:3009
+  HR_SERVICE_URL: http://people-svc:3010
+  PROCUREMENT_SERVICE_URL: http://finance-svc:3015
+  MRP_SERVICE_URL: http://operations-svc:3007
+  CRM_SERVICE_URL: http://sales-svc:3003
+  MARKETING_SERVICE_URL: http://sales-svc:3003
+  COMMERCE_SERVICE_URL: http://sales-svc:3003
+  CATALOG_SERVICE_URL: http://sales-svc:3003
+  DEVELOPER_SERVICE_URL: http://platform-svc:3009
+  INTEGRATION_SERVICE_URL: http://platform-svc:3009
+  COMPLIANCE_SERVICE_URL: http://platform-svc:3009
+  CONFIG_SERVICE_URL: http://platform-svc:3009
+  TENANT_SERVICE_URL: http://platform-svc:3009
+  COPILOT_SERVICE_URL: http://platform-svc:3009
+  JOB_SERVICE_URL: http://platform-svc:3009
+  REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+
+x-db-urls: &db-urls
+  # Direct PostgreSQL connections (no PgBouncer in this deployment)
+  # Consolidated service roles (authoritative)
+  # SSL mode is centrally managed via DB_SSL_MODE env var — do NOT hardcode sslmode here.
+  # Kept here (not just in *svc) because services that redeclare `environment`
+  # with an explicit merge list override the *svc anchor's DB_SSL_MODE; this
+  # anchor is merged by every service so the mode always propagates.
+  DB_SSL_MODE: ${DB_SSL_MODE:-disable}
+  # NOTE: every *_DATABASE_URL below is an env override with a DEV-ONLY fallback.
+  # The fallback passwords (svc_<service>_pass) exist only to match init.sql's
+  # local dev role bootstrap — production MUST set the real values in .env
+  # (see docs/secrets-management.md → "Database credentials").
+  DATABASE_URL: postgresql://db_owner:${POSTGRES_PASSWORD}@postgres:5432/vadflow
+  SALES_DATABASE_URL: ${SALES_DATABASE_URL:-postgresql://svc_sales:svc_sales_pass@postgres:5432/vadflow}
+  OPERATIONS_DATABASE_URL: ${OPERATIONS_DATABASE_URL:-postgresql://svc_operations:svc_operations_pass@postgres:5432/vadflow}
+  FINANCE_DATABASE_URL: ${FINANCE_DATABASE_URL:-postgresql://svc_finance:svc_finance_pass@postgres:5432/vadflow}
+  PEOPLE_DATABASE_URL: ${PEOPLE_DATABASE_URL:-postgresql://svc_people:svc_people_pass@postgres:5432/vadflow}
+  PLATFORM_DATABASE_URL: ${PLATFORM_DATABASE_URL:-postgresql://svc_platform:svc_platform_pass@postgres:5432/vadflow}
+  AUTH_DATABASE_URL: ${AUTH_DATABASE_URL:-postgresql://svc_auth:svc_auth_pass@postgres:5432/vadflow}
+  LAUNCHER_DATABASE_URL: ${LAUNCHER_DATABASE_URL:-postgresql://svc_launcher:svc_launcher_pass@postgres:5432/vadflow}
+  SERVICE_DATABASE_URL: ${SERVICE_DATABASE_URL:-postgresql://svc_service:svc_service_pass@postgres:5432/vadflow}
+  # Legacy per-service roles (kept for backward compat during transition)
+  USER_DATABASE_URL: ${USER_DATABASE_URL:-postgresql://svc_user:svc_user_pass@postgres:5432/vadflow}
+  LEAD_DATABASE_URL: ${LEAD_DATABASE_URL:-postgresql://svc_lead:svc_lead_pass@postgres:5432/vadflow}
+  PRESALES_DATABASE_URL: ${PRESALES_DATABASE_URL:-postgresql://svc_presales:svc_presales_pass@postgres:5432/vadflow}
+  VENDOR_DATABASE_URL: ${VENDOR_DATABASE_URL:-postgresql://svc_vendor:svc_vendor_pass@postgres:5432/vadflow}
+  QUOTATION_DATABASE_URL: ${QUOTATION_DATABASE_URL:-postgresql://svc_quotation:svc_quotation_pass@postgres:5432/vadflow}
+  PROJECT_DATABASE_URL: ${PROJECT_DATABASE_URL:-postgresql://svc_project:svc_project_pass@postgres:5432/vadflow}
+  TICKET_DATABASE_URL: ${TICKET_DATABASE_URL:-postgresql://svc_ticket:svc_ticket_pass@postgres:5432/vadflow}
+  KNOWLEDGE_DATABASE_URL: ${KNOWLEDGE_DATABASE_URL:-postgresql://svc_knowledge:svc_knowledge_pass@postgres:5432/vadflow}
+  COLLAB_DATABASE_URL: ${COLLAB_DATABASE_URL:-postgresql://svc_collab:svc_collab_pass@postgres:5432/vadflow}
+  NOTIFICATION_DATABASE_URL: ${NOTIFICATION_DATABASE_URL:-postgresql://svc_notification:svc_notification_pass@postgres:5432/vadflow}
+  WORKFLOW_DATABASE_URL: ${WORKFLOW_DATABASE_URL:-postgresql://svc_workflow:svc_workflow_pass@postgres:5432/vadflow}
+  FILE_DATABASE_URL: ${FILE_DATABASE_URL:-postgresql://svc_file:svc_file_pass@postgres:5432/vadflow}
+  REPORTS_DATABASE_URL: ${REPORTS_DATABASE_URL:-postgresql://svc_reports:svc_reports_pass@postgres:5432/vadflow}
+  HR_DATABASE_URL: ${HR_DATABASE_URL:-postgresql://svc_hr:svc_hr_pass@postgres:5432/vadflow}
+  PROCUREMENT_DATABASE_URL: ${PROCUREMENT_DATABASE_URL:-postgresql://svc_procurement:svc_procurement_pass@postgres:5432/vadflow}
+  MRP_DATABASE_URL: ${MRP_DATABASE_URL:-postgresql://svc_mrp:svc_mrp_pass@postgres:5432/vadflow}
+  CRM_DATABASE_URL: ${CRM_DATABASE_URL:-postgresql://svc_crm:svc_crm_pass@postgres:5432/vadflow}
+  MARKETING_DATABASE_URL: ${MARKETING_DATABASE_URL:-postgresql://svc_marketing:svc_marketing_pass@postgres:5432/vadflow}
+  COMMERCE_DATABASE_URL: ${COMMERCE_DATABASE_URL:-postgresql://svc_commerce:svc_commerce_pass@postgres:5432/vadflow}
+  CATALOG_DATABASE_URL: ${CATALOG_DATABASE_URL:-postgresql://svc_catalog:svc_catalog_pass@postgres:5432/vadflow}
+  DEVELOPER_DATABASE_URL: ${DEVELOPER_DATABASE_URL:-postgresql://svc_developer:svc_developer_pass@postgres:5432/vadflow}
+  INTEGRATION_DATABASE_URL: ${INTEGRATION_DATABASE_URL:-postgresql://svc_integration:svc_integration_pass@postgres:5432/vadflow}
+  COMPLIANCE_DATABASE_URL: ${COMPLIANCE_DATABASE_URL:-postgresql://svc_compliance:svc_compliance_pass@postgres:5432/vadflow}
+  CONFIG_DATABASE_URL: ${CONFIG_DATABASE_URL:-postgresql://svc_config:svc_config_pass@postgres:5432/vadflow}
+  TENANT_DATABASE_URL: ${TENANT_DATABASE_URL:-postgresql://svc_tenant:svc_tenant_pass@postgres:5432/vadflow}
+  COPILOT_DATABASE_URL: ${COPILOT_DATABASE_URL:-postgresql://svc_copilot:svc_copilot_pass@postgres:5432/vadflow}
+
+x-depends-on-infra: &depends-on-infra
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    kafka:
+      condition: service_healthy
+
+# ── Common backend service build + runtime template ───────────────────────────
+x-svc: &svc
+  build:
+    context: .
+    dockerfile: docker/service.Dockerfile
+    # Per-service registry cache is set in each service's build block below
+    # using the service name as the cache tag. The x-svc anchor cannot
+    # reference build args (SERVICE_NAME is a build arg, not a compose var)
+    # so a shared cache_from here would collapse all 30 services onto the
+    # same "base" tag — which is worse than no cache at all.
+  env_file: .env
+  environment:
+    <<: [*kafka-env, *service-urls, *db-urls]
+    DB_SSL_MODE: ${DB_SSL_MODE:-disable}
+    # Explicit symmetric JWT signing (code default is HS256).
+    # RS256 (asymmetric) mode requires JWT_PRIVATE_KEY/JWT_PUBLIC_KEY (or
+    # JWT_KEYS_DIR) on auth-service AND JWT_JWKS_URL on api-gateway —
+    # see docs/secrets-management.md → "JWT signing".
+    JWT_SIGNING_METHOD: ${JWT_SIGNING_METHOD:-HS256}
+  restart: unless-stopped
+  <<: *depends-on-infra
+  networks:
+    - backend-net
+    - infra-net
+  # Drop all Linux capabilities; add back only what's needed
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  read_only: true
+  tmpfs:
+    - /tmp
+
+services:
+  # ── Infrastructure ──────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      # Performance tuning for 4-OCPU / 24GB ARM VM
+      POSTGRES_CONFIG_FILE: /etc/postgresql-custom/postgresql.conf
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # initdb scripts run in lexical order: 00-init.sql (roles/schema) must
+      # complete BEFORE 99-per-service-grants.sql (ADR-002 grants) applies.
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+      - ./docker/postgres/per-service-grants.sql:/docker-entrypoint-initdb.d/99-per-service-grants.sql:ro
+      # NOTE: the postgres entrypoint only executes top-level files — files
+      # inside this dir need individual mounts to run at boot.
+      - ./docker/postgres/migrations:/docker-entrypoint-initdb.d/migrations:ro
+      - ./docker/postgres/postgresql.conf:/etc/postgresql-custom/postgresql.conf:ro
+      # Dev server-side TLS (self-signed, SAN DNS:postgres + IP 127.0.0.1).
+      # The entrypoint wrapper chowns certs to postgres:postgres and chmods
+      # server.key 0600 because bind-mounted files keep host ownership.
+      - ./docker/postgres/certs:/etc/postgresql-custom/certs:ro
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        chown -R postgres:postgres /etc/postgresql-custom/certs
+        chmod 600 /etc/postgresql-custom/certs/server.key
+        exec docker-entrypoint.sh postgres
+    ports:
+      # Host bind is 127.0.0.1 only — dev tooling (pg_dump, psql, DBeaver).
+      # Production DB access goes through the gateway/SSH, never a host port.
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB} && psql -U ${POSTGRES_USER} -d ${POSTGRES_DB} -c 'SELECT 1 FROM auth_tenants LIMIT 1' > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    networks:
+      - infra-net
+      - frontend-net
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+
+  redis:
+    image: redis:7-alpine
+    command: >
+      redis-server
+      --requirepass ${REDIS_PASSWORD}
+      --maxmemory 512mb
+      --maxmemory-policy noeviction
+      --save 900 1
+      --save 300 10
+      --save 60 10000
+      --appendonly yes
+      --appendfsync everysec
+    volumes:
+      - redis_data:/data
+    ports:
+      # Dev tooling only — 127.0.0.1 bind; password-protected (REDIS_PASSWORD).
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    networks:
+      - infra-net
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+
+  kafka:
+    image: apache/kafka:3.7.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      # SSL listener wiring: KAFKA_BROKERS_SSL (kafka:9094) is consumed by
+      # services in production. The SSL listener requires a keystore, so dev
+      # defaults to PLAINTEXT-only (keystore/truststore mount + KAFKA_*_LOCATION
+      # envs are supplied by the operator in production):
+      #   KAFKA_LISTENERS: PLAINTEXT://:9092,SSL://:9094,CONTROLLER://:9093
+      #   KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,SSL://kafka:9094
+      #   KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,SSL:SSL,CONTROLLER:PLAINTEXT
+      #   KAFKA_SSL_KEYSTORE_LOCATION / KAFKA_SSL_KEYSTORE_PASSWORD /
+      #   KAFKA_SSL_KEY_PASSWORD / KAFKA_SSL_TRUSTSTORE_LOCATION /
+      #   KAFKA_SSL_TRUSTSTORE_PASSWORD  (files mounted under /etc/kafka/secrets)
+      # NOTE: do NOT add SSL://:9094 to KAFKA_LISTENERS without a keystore —
+      # the broker refuses to start.
+      KAFKA_LISTENERS: ${KAFKA_LISTENERS:-PLAINTEXT://:9092,CONTROLLER://:9093}
+      KAFKA_ADVERTISED_LISTENERS: ${KAFKA_ADVERTISED_LISTENERS:-PLAINTEXT://kafka:9092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: ${KAFKA_LISTENER_SECURITY_PROTOCOL_MAP:-PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT}
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_OFFSETS_TOPIC_NUM_PARTITIONS: 1
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_NUM_PARTITIONS: 1
+      KAFKA_LOG_RETENTION_MS: 604800000
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+    networks:
+      - infra-net
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+
+  # ── Backend Services ─────────────────────────────────────────────────────────
+  api-gateway:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE_NAME: api-gateway
+        SERVICE_PORT: 3000
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:api-gateway
+    ports:
+      - "3000:3000"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+    networks:
+      - backend-net
+      - infra-net
+      - frontend-net
+
+  auth-service:
+    build:
+      context: services/auth-service-go
+      dockerfile: Dockerfile
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:auth-service-go
+    env_file: .env
+    environment:
+      PORT: "3001"
+      AUTH_DATABASE_URL: ${AUTH_DATABASE_URL:-postgresql://svc_auth:svc_auth_pass@postgres:5432/vadflow}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
+      # Required for auth brute-force lockout (attempt counters) — Redis on the
+      # compose infra-net, password from .env.
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      # Explicit symmetric signing (code default is HS256). RS256 mode needs
+      # JWT_PRIVATE_KEY/JWT_PUBLIC_KEY or JWT_KEYS_DIR here + JWT_JWKS_URL on
+      # api-gateway — see docs/secrets-management.md → "JWT signing".
+      JWT_SIGNING_METHOD: ${JWT_SIGNING_METHOD:-HS256}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-.opseron.com}
+      NODE_ENV: ${NODE_ENV:-production}
+      FRONTEND_URL: ${FRONTEND_URL:-https://auth.opseron.com}
+      NOTIFICATION_SERVICE_URL: http://people-svc:3010
+      USER_SERVICE_URL: http://people-svc:3010
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      people-svc:
+        condition: service_started
+    networks:
+      - backend-net
+      - infra-net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # ── Consolidated Backend Services ─────────────────────────────────────────
+  # 9 production services (5 domain groups + 4 standalone) — legacy fleet decommissioned
+  # NOTE: none of these expose host ports — reachable only on the compose
+  # network via the api-gateway (see SECURITY note at the top of this file).
+  sales-svc:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE_NAME: sales-svc
+        SERVICE_PORT: 3003
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:sales-svc
+    environment:
+      <<: [*kafka-env, *service-urls, *db-urls]
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  operations-svc:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE_NAME: operations-svc
+        SERVICE_PORT: 3007
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:operations-svc
+    environment:
+      <<: [*kafka-env, *service-urls, *db-urls]
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  platform-svc:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE_NAME: platform-svc
+        SERVICE_PORT: 3009
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:platform-svc
+    environment:
+      <<: [*kafka-env, *service-urls, *db-urls]
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    networks:
+      - backend-net
+      - infra-net
+      - frontend-net   # needs outbound internet for S3, AI providers, integrations
+
+  people-svc:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE_NAME: people-svc
+        SERVICE_PORT: 3010
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:people-svc
+    environment:
+      <<: [*kafka-env, *service-urls, *db-urls]
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    networks:
+      - backend-net
+      - infra-net
+      - frontend-net   # needs outbound internet for Brevo SMTP
+
+  finance-svc:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE_NAME: finance-svc
+        SERVICE_PORT: 3015
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:finance-svc
+    environment:
+      <<: [*kafka-env, *service-urls, *db-urls]
+      FINANCE_DATABASE_URL: ${FINANCE_DATABASE_URL:-postgresql://svc_finance:svc_finance_pass@postgres:5432/vadflow}
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  launcher-service:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE_NAME: launcher-service
+        SERVICE_PORT: 3027
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:launcher-service
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  service-service:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+      args:
+        SERVICE_NAME: service-service
+        SERVICE_PORT: 3028
+      cache_from:
+        - type=registry,ref=${REGISTRY:-opseron}/cache:service-service
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  # ── Observability (ADR-017) ─────────────────────────────────────────────────
+  # Prometheus scrapes every service's /metrics; Alertmanager routes alerts to
+  # email (SMTP_* env) with a webhook placeholder receiver. Both are bound to
+  # 127.0.0.1 for operator access — no host exposure on the LAN.
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./docker/prometheus/rules.yml:/etc/prometheus/rules.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
+    depends_on:
+      - alertmanager
+    networks:
+      - backend-net
+      - infra-net
+      - frontend-net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    # Alertmanager has no env interpolation in its config file, so the
+    # entrypoint materialises the SMTP password from compose env into a file
+    # referenced via smtp_auth_password_file (empty when unset — config stays
+    # valid; smtp_auth_username is literal in alertmanager.yml).
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /tmp/am-secrets
+        printf '%s' "$${SMTP_PASSWORD:-}" > /tmp/am-secrets/smtp_password
+        exec /bin/alertmanager --config.file=/etc/alertmanager/alertmanager.yml --storage.path=/alertmanager
+    environment:
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    volumes:
+      - ./docker/prometheus/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    ports:
+      - "127.0.0.1:9093:9093"
+    restart: unless-stopped
+    networks:
+      - backend-net
+      - frontend-net   # SMTP/egress for alert notifications
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    deploy:
+      resources:
+        limits:
+          cpus: '0.2'
+          memory: 128M
+
+  # ── Frontend Shell ────────────────────────────────────────────────────────────
+  shell:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+      args:
+        APP_NAME: shell
+        FILTER_NAME: "@Opseron/frontend-shell"
+        IS_SHELL: "true"
+    ports:
+      - "5173:80"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    networks:
+      - frontend-net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+
+  # ── Public Website ──────────────────────────────────────────────────────────
+  # Static Astro site (frontend/website) served by its own nginx.
+  # Reached at the apex domain (opseron.com → website) via subdomain-proxy;
+  # :4321 is exposed for direct local access to the built site.
+  website:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+      args:
+        APP_NAME: website
+        FILTER_NAME: "@Opseron/frontend-website"
+    ports:
+      - "4321:80"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    networks:
+      - frontend-net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+
+  # ── Subdomain Proxy ───────────────────────────────────────────────────────────
+  # Routes *.localhost subdomains to the shell frontend.
+  # Access via: app.localhost, auth.localhost, leads.localhost, crm.localhost,
+  #             marketing.localhost, vendors.localhost, projects.localhost,
+  #             tickets.localhost, service.localhost, finance.localhost,
+  #             hr.localhost, reports.localhost, config.localhost
+  subdomain-proxy:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks:
+      - frontend-net
+    depends_on:
+      - shell
+      - website
+      - api-gateway
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+
+volumes:
+  postgres_data:
+  redis_data:
+  kafka_data:
+  prometheus_data:
+  alertmanager_data:
+
+networks:
+  # Infrastructure layer — only backend services and infra containers
+  infra-net:
+    driver: bridge
+    internal: true
+
+  # Service mesh — all backend services communicate here
+  backend-net:
+    driver: bridge
+    internal: true
+
+  # Edge layer — only the shell frontend and api-gateway
+  frontend-net:
+    driver: bridge

@@ -1,0 +1,33 @@
+{
+  "email": {
+    "footer": {
+      "legal": "Open source sous AGPL-3.0.",
+      "address": "Plateforme d operations entreprise",
+      "unsubscribe": "Gerer les preferences de notification",
+      "unsubscribeUrl": "https://app.opseron.com/settings/notifications"
+    },
+    "password_reset": {
+      "subject": "Reinitialiser votre mot de passe",
+      "title": "Demande de reinitialisation",
+      "intro": "Une demande de reinitialisation de mot de passe a ete recue.",
+      "cta": "Reinitialiser le mot de passe",
+      "expiry": "Ce lien expire dans 1 heure."
+    },
+    "invite_user": {
+      "subject": "Vous avez ete invite",
+      "title": "Rejoindre votre espace organisation",
+      "intro": "Votre compte a ete invite a collaborer sur Opseron.",
+      "invitedBy": "vous a invite a rejoindre",
+      "cta": "Accepter l invitation",
+      "expiry": "Cette invitation expire dans 7 jours."
+    },
+    "sla_breach_alert": {
+      "subject": "Alerte de depassement SLA",
+      "title": "Alerte SLA service",
+      "message": "Un ticket a depasse ou risque de depasser son SLA.",
+      "ticket": "Ticket",
+      "priority": "Priorite",
+      "cta": "Voir le ticket"
+    }
+  }
+}

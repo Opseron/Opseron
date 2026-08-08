@@ -1,0 +1,20 @@
+{
+  "noResults": "Keine Ergebnisse gefunden",
+  "adjustFilters": "Versuchen Sie, Ihre Filter anzupassen",
+  "showing": "Anzeige",
+  "of": "von",
+  "rows": "Zeilen",
+  "page": "Seite",
+  "perPage": "Pro Seite",
+  "sortAsc": "Aufsteigend sortieren",
+  "sortDesc": "Absteigend sortieren",
+  "columns": "Spalten",
+  "actions": "Aktionen",
+  "selected": "ausgewählt",
+  "deleteSelected": "Ausgewählte löschen",
+  "exportSelected": "Ausgewählte exportieren",
+  "firstPage": "Erste Seite",
+  "lastPage": "Letzte Seite",
+  "nextPage": "Nächste Seite",
+  "previousPage": "Vorherige Seite"
+}

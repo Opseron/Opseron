@@ -1,0 +1,218 @@
+---
+import type { SiteContent } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import PageHero from "../PageHero.astro";
+import SectionHead from "../SectionHead.astro";
+import PricingTiers from "../PricingTiers.astro";
+import CTABand from "../CTABand.astro";
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+
+const { locale, content } = Astro.props;
+const c = content;
+const p = c.pricing;
+---
+
+<PageHero
+  locale={locale}
+  kicker={p.hero.kicker}
+  titleA={p.hero.titleA}
+  titleEm={p.hero.titleEm}
+  titleB={p.hero.titleB}
+  sub={p.hero.sub}
+  ctas={p.hero.ctas}
+/>
+
+{/* ── TIERS ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column">
+    <PricingTiers locale={locale} tiers={p.tiers} />
+    {p.hero.note && <p class="pricing-note op-mono">{p.hero.note}</p>}
+  </div>
+</section>
+
+{/* ── COMPARISON ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={p.compare.label} title={p.compare.title} lede={p.compare.lede} />
+    <div class="cmp" data-reveal>
+      <div class="cmp__row cmp__head">
+        {p.compare.head.map((h) => <div class="cmp__cell">{h}</div>)}
+      </div>
+      {p.compare.rows.map((r, i) => (
+        <div class:list={["cmp__row", i === 0 ? "cmp__row--hl" : ""]}>
+          {r.map((cell, j) => (
+            <div class:list={["cmp__cell", j === 0 ? "cmp__name" : ""]}>
+              {j === 0 && i === 0 ? <>{cell}<span class="cmp__badge"><svg width="12" height="12" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></> : cell}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* ── FAQ ── */}
+<section class="op-section op-section--tight op-row" id="questions">
+  <div class="op-container op-column op-container--narrow">
+    <SectionHead kicker={p.questions.label} title={p.questions.title} />
+    <div class="faq">
+      {p.questions.items.map((q) => (
+        <details class="faq__item">
+          <summary class="faq__q">
+            <span>{q.q}</span>
+            <span class="faq__mark op-mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq__a">{q.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CTABand
+  locale={locale}
+  kicker={p.cta.kicker}
+  titleA={p.cta.titleA}
+  titleEm={p.cta.titleEm}
+  titleB={p.cta.titleB}
+  sub={p.cta.sub}
+  primary={p.cta.primary}
+  secondary={p.cta.secondary}
+/>
+
+<style>
+  .pricing-note {
+    margin-top: 1.5rem;
+    color: var(--op-ink-3);
+    font-size: 0.8125rem;
+  }
+
+  .cmp {
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+    overflow: hidden;
+    background: var(--op-surface);
+  }
+
+  .cmp__row {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 1fr 1fr 1fr;
+    align-items: center;
+  }
+
+  .cmp__head .cmp__cell {
+    font-family: var(--op-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--op-ink-3);
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .cmp__cell {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--op-ink-2);
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .cmp__row:last-child .cmp__cell {
+    border-bottom: 0;
+  }
+
+  .cmp__row--hl {
+    background: var(--op-surface-2);
+    box-shadow: inset 3px 0 0 var(--op-accent);
+  }
+
+  .cmp__name {
+    color: var(--op-ink);
+    font-weight: 560;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cmp__badge {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--op-accent);
+    color: var(--op-accent-ink);
+    font-size: 0.6875rem;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .faq {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--op-hairline);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .faq__q {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    font-weight: 560;
+    font-size: 1.0625rem;
+  }
+
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__mark {
+    color: var(--op-accent);
+    transition: transform 0.2s ease;
+  }
+
+  .faq__item[open] .faq__mark {
+    transform: rotate(45deg);
+  }
+
+  .faq__a {
+    margin: 0;
+    padding: 0 0 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--op-ink-2);
+    max-width: 52rem;
+  }
+
+  :root[dir="rtl"] .cmp__row--hl {
+    box-shadow: inset -3px 0 0 var(--op-accent);
+  }
+
+  @media (max-width: 640px) {
+    .cmp__head {
+      display: none;
+    }
+
+    .cmp__row {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem 1rem;
+      padding: 1rem 0;
+    }
+
+    .cmp__cell {
+      padding: 0;
+    }
+
+    .cmp__name {
+      grid-column: 1 / -1;
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

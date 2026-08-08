@@ -1,0 +1,256 @@
+name: CD
+
+on:
+  push:
+    branches:
+      - main
+
+# Grant GITHUB_TOKEN the ability to push to GHCR for all jobs
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-base:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set lowercase owner
+        id: owner
+        run: echo "name=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+
+      - name: Build and push node-base image
+        run: |
+          docker buildx build \
+            -f docker/base/Dockerfile.node-base \
+            -t ghcr.io/${{ steps.owner.outputs.name }}/node-base:22-pnpm10 \
+            --push .
+
+  build-push:
+    runs-on: ubuntu-latest
+    needs: build-base
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Backend services (consolidated — shared parameterised Dockerfile)
+          - service: api-gateway
+            context: .
+            dockerfile: docker/service.Dockerfile
+            service_name: api-gateway
+            service_port: "3000"
+          - service: auth-service
+            context: services/auth-service-go
+            dockerfile: services/auth-service-go/Dockerfile
+          - service: sales-svc
+            context: .
+            dockerfile: docker/service.Dockerfile
+            service_name: sales-svc
+            service_port: "3003"
+          - service: operations-svc
+            context: .
+            dockerfile: docker/service.Dockerfile
+            service_name: operations-svc
+            service_port: "3007"
+          - service: platform-svc
+            context: .
+            dockerfile: docker/service.Dockerfile
+            service_name: platform-svc
+            service_port: "3009"
+          - service: people-svc
+            context: .
+            dockerfile: docker/service.Dockerfile
+            service_name: people-svc
+            service_port: "3010"
+          - service: finance-svc
+            context: .
+            dockerfile: docker/service.Dockerfile
+            service_name: finance-svc
+            service_port: "3015"
+          - service: launcher-service
+            context: .
+            dockerfile: docker/service.Dockerfile
+            service_name: launcher-service
+            service_port: "3027"
+          - service: service-service
+            context: .
+            dockerfile: docker/service.Dockerfile
+            service_name: service-service
+            service_port: "3028"
+          # Shell frontend
+          - service: shell
+            context: .
+            dockerfile: docker/frontend.Dockerfile
+            app_name: shell
+            filter_name: "@Opseron/frontend-shell"
+            is_shell: "true"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Set lowercase owner
+        id: owner
+        run: echo "name=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+
+      - name: Build and push ${{ matrix.service }}
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          push: true
+          build-args: |
+            NODE_BASE_IMAGE=ghcr.io/${{ steps.owner.outputs.name }}/node-base:22-pnpm10
+            SERVICE_NAME=${{ matrix.service_name }}
+            SERVICE_PORT=${{ matrix.service_port }}
+            APP_NAME=${{ matrix.app_name }}
+            FILTER_NAME=${{ matrix.filter_name }}
+            IS_SHELL=${{ matrix.is_shell }}
+          tags: |
+            ghcr.io/${{ steps.owner.outputs.name }}/${{ matrix.service }}:${{ github.sha }}
+            ghcr.io/${{ steps.owner.outputs.name }}/${{ matrix.service }}:latest
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+
+  deploy-staging:
+    runs-on: ubuntu-latest
+    needs: build-push
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBECONFIG }}" > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Deploy to staging
+        run: |
+          helm upgrade --install opseron ./infra/helm/revocharts \
+            -f infra/helm/revocharts/values-staging.yaml \
+            --namespace opseron \
+            --create-namespace \
+            --set image.tag=${{ github.sha }} \
+            --set secrets.api-gateway.jwtSecret=${{ secrets.API_GATEWAY_JWT_SECRET }} \
+            --set secrets.auth-service.databaseUrl=${{ secrets.AUTH_SERVICE_DATABASE_URL }} \
+            --set secrets.auth-service.jwtSecret=${{ secrets.AUTH_SERVICE_JWT_SECRET }} \
+            --set secrets.sales-svc.databaseUrl=${{ secrets.SALES_SVC_DATABASE_URL }} \
+            --set secrets.sales-svc.jwtSecret=${{ secrets.SALES_SVC_JWT_SECRET }} \
+            --set secrets.operations-svc.databaseUrl=${{ secrets.OPERATIONS_SVC_DATABASE_URL }} \
+            --set secrets.operations-svc.jwtSecret=${{ secrets.OPERATIONS_SVC_JWT_SECRET }} \
+            --set secrets.operations-svc.redisUrl=${{ secrets.OPERATIONS_SVC_REDIS_URL }} \
+            --set secrets.platform-svc.databaseUrl=${{ secrets.PLATFORM_SVC_DATABASE_URL }} \
+            --set secrets.platform-svc.jwtSecret=${{ secrets.PLATFORM_SVC_JWT_SECRET }} \
+            --set secrets.platform-svc.redisUrl=${{ secrets.PLATFORM_SVC_REDIS_URL }} \
+            --set secrets.platform-svc.s3AccessKeyId=${{ secrets.PLATFORM_SVC_S3_ACCESS_KEY_ID }} \
+            --set secrets.platform-svc.s3SecretAccessKey=${{ secrets.PLATFORM_SVC_S3_SECRET_ACCESS_KEY }} \
+            --set secrets.people-svc.databaseUrl=${{ secrets.PEOPLE_SVC_DATABASE_URL }} \
+            --set secrets.people-svc.jwtSecret=${{ secrets.PEOPLE_SVC_JWT_SECRET }} \
+            --set secrets.people-svc.redisUrl=${{ secrets.PEOPLE_SVC_REDIS_URL }} \
+            --set secrets.people-svc.smtpPass=${{ secrets.PEOPLE_SVC_SMTP_PASS }} \
+            --set secrets.finance-svc.databaseUrl=${{ secrets.FINANCE_SVC_DATABASE_URL }} \
+            --set secrets.finance-svc.jwtSecret=${{ secrets.FINANCE_SVC_JWT_SECRET }} \
+            --set secrets.launcher-service.databaseUrl=${{ secrets.LAUNCHER_SERVICE_DATABASE_URL }} \
+            --set secrets.launcher-service.jwtSecret=${{ secrets.LAUNCHER_SERVICE_JWT_SECRET }} \
+            --set secrets.service-service.databaseUrl=${{ secrets.SERVICE_SERVICE_DATABASE_URL }} \
+            --set secrets.service-service.jwtSecret=${{ secrets.SERVICE_SERVICE_JWT_SECRET }}
+
+      - name: Wait for rollout
+        run: kubectl rollout status deployment --namespace opseron --timeout=5m
+
+      - name: Rollback on failure
+        if: failure()
+        run: |
+          helm rollback opseron --namespace opseron
+          exit 1
+
+  deploy-production:
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBECONFIG }}" > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Deploy to production
+        run: |
+          helm upgrade --install opseron ./infra/helm/revocharts \
+            -f infra/helm/revocharts/values-production.yaml \
+            --namespace opseron \
+            --create-namespace \
+            --set image.tag=${{ github.sha }} \
+            --set secrets.api-gateway.jwtSecret=${{ secrets.API_GATEWAY_JWT_SECRET }} \
+            --set secrets.auth-service.databaseUrl=${{ secrets.AUTH_SERVICE_DATABASE_URL }} \
+            --set secrets.auth-service.jwtSecret=${{ secrets.AUTH_SERVICE_JWT_SECRET }} \
+            --set secrets.sales-svc.databaseUrl=${{ secrets.SALES_SVC_DATABASE_URL }} \
+            --set secrets.sales-svc.jwtSecret=${{ secrets.SALES_SVC_JWT_SECRET }} \
+            --set secrets.operations-svc.databaseUrl=${{ secrets.OPERATIONS_SVC_DATABASE_URL }} \
+            --set secrets.operations-svc.jwtSecret=${{ secrets.OPERATIONS_SVC_JWT_SECRET }} \
+            --set secrets.operations-svc.redisUrl=${{ secrets.OPERATIONS_SVC_REDIS_URL }} \
+            --set secrets.platform-svc.databaseUrl=${{ secrets.PLATFORM_SVC_DATABASE_URL }} \
+            --set secrets.platform-svc.jwtSecret=${{ secrets.PLATFORM_SVC_JWT_SECRET }} \
+            --set secrets.platform-svc.redisUrl=${{ secrets.PLATFORM_SVC_REDIS_URL }} \
+            --set secrets.platform-svc.s3AccessKeyId=${{ secrets.PLATFORM_SVC_S3_ACCESS_KEY_ID }} \
+            --set secrets.platform-svc.s3SecretAccessKey=${{ secrets.PLATFORM_SVC_S3_SECRET_ACCESS_KEY }} \
+            --set secrets.people-svc.databaseUrl=${{ secrets.PEOPLE_SVC_DATABASE_URL }} \
+            --set secrets.people-svc.jwtSecret=${{ secrets.PEOPLE_SVC_JWT_SECRET }} \
+            --set secrets.people-svc.redisUrl=${{ secrets.PEOPLE_SVC_REDIS_URL }} \
+            --set secrets.people-svc.smtpPass=${{ secrets.PEOPLE_SVC_SMTP_PASS }} \
+            --set secrets.finance-svc.databaseUrl=${{ secrets.FINANCE_SVC_DATABASE_URL }} \
+            --set secrets.finance-svc.jwtSecret=${{ secrets.FINANCE_SVC_JWT_SECRET }} \
+            --set secrets.launcher-service.databaseUrl=${{ secrets.LAUNCHER_SERVICE_DATABASE_URL }} \
+            --set secrets.launcher-service.jwtSecret=${{ secrets.LAUNCHER_SERVICE_JWT_SECRET }} \
+            --set secrets.service-service.databaseUrl=${{ secrets.SERVICE_SERVICE_DATABASE_URL }} \
+            --set secrets.service-service.jwtSecret=${{ secrets.SERVICE_SERVICE_JWT_SECRET }}
+
+      - name: Wait for rollout
+        run: kubectl rollout status deployment --namespace opseron --timeout=5m
+
+      - name: Rollback on failure
+        if: failure()
+        run: |
+          helm rollback opseron --namespace opseron
+          exit 1

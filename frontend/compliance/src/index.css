@@ -1,0 +1,39 @@
+/* Module-specific styles — use UI Kit tokens via --op-* variables */
+
+/* ── Layout utilities (replaces inline style={}) ───────────────────────── */
+.op-flex-row       { display: flex; }
+.op-flex-col       { display: flex; flex-direction: column; }
+.op-flex-wrap      { flex-wrap: wrap; }
+.op-flex-1         { flex: 1; }
+.op-items-center   { align-items: center; }
+.op-items-start    { align-items: flex-start; }
+.op-justify-between { justify-content: space-between; }
+.op-justify-center { justify-content: center; }
+.op-gap-1          { gap: 0.25rem; }
+.op-gap-2          { gap: 0.5rem; }
+.op-gap-3          { gap: 0.75rem; }
+.op-gap-4          { gap: 1rem; }
+.op-mt-1           { margin-top: 0.25rem; }
+.op-mt-2           { margin-top: 0.5rem; }
+.op-mt-3           { margin-top: 0.75rem; }
+.op-mt-4           { margin-top: 1rem; }
+.op-mb-2           { margin-bottom: 0.5rem; }
+.op-mb-3           { margin-bottom: 0.75rem; }
+.op-mb-4           { margin-bottom: 1rem; }
+.op-ml-1           { margin-left: 0.25rem; }
+.op-ml-2           { margin-left: 0.5rem; }
+.op-mx-auto        { margin-left: auto; margin-right: auto; }
+.op-text-xs        { font-size: 0.75rem; }
+.op-text-sm        { font-size: 0.8125rem; }
+.op-text-center    { text-align: center; }
+.op-font-mono      { font-family: monospace; }
+.op-w-full         { width: 100%; }
+.op-overflow-hidden { overflow: hidden; }
+.op-resize-y       { resize: vertical; }
+.op-capitalize     { text-transform: capitalize; }
+
+/* ── Stat value color variants ─────────────────────────────────────────── */
+.op-stat-value--success { color: var(--op-success); }
+.op-stat-value--warning { color: var(--op-warning); }
+.op-stat-value--danger  { color: var(--op-danger); }
+

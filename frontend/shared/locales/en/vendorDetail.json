@@ -1,0 +1,13 @@
+{
+  "vendorNotFound": "Vendor not found",
+  "vendorDetails": "Vendor Details",
+  "productCatalog": "Product Catalog",
+  "addProduct": "Add Product",
+  "vendorContacts": "Vendor Contacts",
+  "noProductsYet": "No products yet.",
+  "products": "products",
+  "evaluate": "Evaluate",
+  "msrp": "MSRP ($)",
+  "overview": "Overview",
+  "contacts": "Contacts"
+}

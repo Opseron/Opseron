@@ -1,0 +1,38 @@
+{
+  "name": "@Opseron/frontend-crm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5183",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 5183"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "catalog:",
+    "@dnd-kit/sortable": "catalog:",
+    "@dnd-kit/utilities": "catalog:",
+    "@hookform/resolvers": "^3.10.0",
+    "@tanstack/react-query": "catalog:",
+    "@workspace/api-client-react": "workspace:*",
+    "axios": "catalog:",
+    "date-fns": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.71.2",
+    "react-i18next": "catalog:",
+    "react-grid-layout": "^2.2.3",
+    "react-router-dom": "^6.27.0",
+    "sonner": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "catalog:",
+    "@types/react-grid-layout": "^2.1.0",
+    "typescript": "^5.6.3",
+    "vite": "catalog:"
+  }
+}

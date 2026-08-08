@@ -1,0 +1,14 @@
+{
+  "upgradeTitle": "Upgrade / Downgrade Subscription",
+  "planName": "Plan Name",
+  "seats": "Seats",
+  "saveChanges": "Save Changes",
+  "loadError": "Failed to load subscriptions.",
+  "title": "Subscription Management",
+  "noSubscriptions": "No subscriptions found.",
+  "plan": "Plan",
+  "mrrShort": "MRR",
+  "billingCycle": "Billing Cycle",
+  "nextRenewal": "Next Renewal",
+  "upgradeDowngrade": "Upgrade / Downgrade"
+}

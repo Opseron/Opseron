@@ -1,0 +1,30 @@
+image:
+  tag: latest
+
+ingress:
+  host: staging.opseron.example.com
+  tls:
+    enabled: false
+
+# Lower replica counts for staging
+services:
+  api-gateway:
+    replicas: 1
+  auth-service:
+    replicas: 1
+  sales-svc:
+    replicas: 1
+  operations-svc:
+    replicas: 1
+  platform-svc:
+    replicas: 1
+  people-svc:
+    replicas: 1
+  finance-svc:
+    replicas: 1
+  launcher-service:
+    replicas: 1
+  service-service:
+    replicas: 1
+  shell:
+    replicas: 1

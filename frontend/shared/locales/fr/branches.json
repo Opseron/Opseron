@@ -1,0 +1,21 @@
+{
+  "subtitle": "Configuration multi-succursales et régions",
+  "newBranch": "+ Nouvelle succursale",
+  "editBranch": "Modifier la succursale",
+  "createBranch": "Créer la succursale",
+  "updateBranch": "Mettre à jour la succursale",
+  "treeView": "Vue arborescente",
+  "mapView": "Vue carte",
+  "hierarchyInfo": "Créez des succursales, régions ou divisions sous votre organisation. Les utilisateurs peuvent être assignés à des succursales spécifiques.",
+  "hierarchyExample": "Exemple : Siège → Amérique du Nord → Bureau de New York",
+  "noBranches": "Aucune succursale. Créez votre première succursale pour construire la hiérarchie.",
+  "branchesTotal": "{{count}} succursale(s) au total",
+  "rootLevel": "— Niveau racine —",
+  "parentBranch": "Succursale parente",
+  "branchCode": "Code de succursale",
+  "domainHint": "Indice de domaine",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "branchType": "Type",
+  "slug": "Identifiant"
+}

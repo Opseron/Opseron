@@ -1,0 +1,33 @@
+{
+  "title": "Conformité",
+  "auditLog": "Journal d'audit",
+  "checklists": "Listes de contrôle",
+  "consentRecords": "Registres de consentement",
+  "dsar": "Demandes DSAR",
+  "dsarDetail": "Détails DSAR",
+  "erasure": "Demandes d'effacement",
+  "erasureDetail": "Détails de l'effacement",
+  "riskAssessments": "Évaluations des risques",
+  "riskDetail": "Détails de l'évaluation des risques",
+  "auditEvents": "Événements d'audit",
+  "openDSARs": "DSAR ouvertes",
+  "overdueRisk": "Risques en retard",
+  "auditLogSubtitle": "Registre immuable de toutes les actions de conformité",
+  "auditEntries": "Entrées d'audit",
+  "actionType": "Type d'action",
+  "actorPlaceholder": "Nom ou e-mail de l'utilisateur",
+  "outcome": "Résultat",
+  "partialFailure": "Échec partiel",
+  "targetResource": "Ressource cible",
+  "activeFilters": "Filtres actifs",
+  "exportFailed": "Export failed. Please try again.",
+  "noEntries": "No audit log entries found.",
+  "status": {
+    "responded": "Responded",
+    "timedOut": "Timed Out",
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "failed": "Failed",
+    "retrying": "Retrying"
+  }
+}

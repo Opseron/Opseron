@@ -1,0 +1,14 @@
+{
+  "title": "KI-Copilot",
+  "placeholder": "Fragen Sie mich alles…",
+  "send": "Senden",
+  "thinking": "Denkt nach…",
+  "conversationHistory": "Gesprächsverlauf",
+  "noConversations": "Noch keine Gespräche",
+  "newChat": "Neues Gespräch",
+  "deleteChat": "Gespräch löschen",
+  "clearAll": "Alle löschen",
+  "contextLabel": "Kontext",
+  "suggestions": "Vorschläge",
+  "askAbout": "Fragen zu {{topic}}"
+}

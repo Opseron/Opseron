@@ -1,0 +1,85 @@
+---
+import type { ModuleDef } from "../i18n/types";
+
+interface Props {
+  modules: ModuleDef[];
+}
+
+const { modules } = Astro.props;
+---
+
+<ul class="module-grid" data-reveal>
+  {
+    modules.map((m, i) => (
+      <li class="module-grid__cell" style={`--op-delay: ${Math.min(i * 40, 320)}ms`}>
+        <span class="module-grid__num">{String(i + 1).padStart(2, "0")}</span>
+        <span class="module-grid__tag">{m.tag}</span>
+        <h3 class="module-grid__name">{m.name}</h3>
+        <p class="module-grid__desc">{m.desc}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .module-grid {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    border-top: 1px solid var(--op-hairline);
+    border-inline-start: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius-sm);
+    overflow: hidden;
+  }
+
+  .module-grid__cell {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    justify-items: start;
+    padding: 1.5rem;
+    border-inline-end: 1px solid var(--op-hairline);
+    border-bottom: 1px solid var(--op-hairline);
+    background: var(--op-surface);
+    transition: background var(--op-dur-quick), border-color var(--op-dur-quick);
+  }
+
+  .module-grid__cell:hover {
+    background: var(--op-surface-2);
+  }
+
+  .module-grid__num {
+    font-family: var(--op-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    color: var(--op-accent);
+  }
+
+  .module-grid__tag {
+    font-size: 0.8125rem;
+    color: var(--op-ink-3);
+  }
+
+  .module-grid__name {
+    font-size: 1.0625rem;
+    font-weight: 560;
+    margin-top: 0.25rem;
+  }
+
+  .module-grid__desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--op-ink-2);
+  }
+
+  @media (max-width: 767px) {
+    .module-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-top: 2rem;
+    }
+  }
+</style>

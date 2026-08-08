@@ -1,0 +1,13 @@
+{
+  "vendorNotFound": "Fournisseur introuvable",
+  "vendorDetails": "Détails du fournisseur",
+  "productCatalog": "Catalogue produits",
+  "addProduct": "Ajouter un produit",
+  "vendorContacts": "Contacts fournisseur",
+  "noProductsYet": "Aucun produit pour l'instant.",
+  "products": "produits",
+  "evaluate": "Évaluer",
+  "msrp": "PDSF ($)",
+  "overview": "Vue d'ensemble",
+  "contacts": "Contacts"
+}

@@ -1,0 +1,42 @@
+:root {
+  --op-font-sans:    "Inter var", "Inter", system-ui, -apple-system, sans-serif;
+  --op-font-display: "Inter var", "Inter", system-ui, sans-serif;
+  --op-font-mono:    "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  --op-text-xs:     0.6875rem;
+  --op-text-sm:     0.75rem;
+  --op-text-base:   0.875rem;
+  --op-text-lg:     1rem;
+  --op-text-xl:     1.125rem;
+  --op-text-2xl:    1.5rem;
+  --op-text-3xl:    1.875rem;
+
+  --op-weight-regular:  400;
+  --op-weight-medium:   500;
+  --op-weight-semibold: 600;
+  --op-weight-bold:     700;
+
+  --op-leading-tight:   1.25;
+  --op-leading-normal:  1.5;
+  --op-leading-relaxed: 1.625;
+
+  --op-tracking-tight:  -0.015em;
+  --op-tracking-normal: 0;
+  --op-tracking-wide:   0.025em;
+
+  --op-font-ui: var(--op-font-sans);
+  --op-font-code: var(--op-font-mono);
+}
+
+[data-density="compact"] {
+  --op-text-xs:     0.625rem;
+  --op-text-sm:     0.6875rem;
+  --op-text-base:   0.8125rem;
+  --op-text-lg:     0.9375rem;
+  --op-text-xl:     1.0625rem;
+  --op-text-2xl:    1.375rem;
+  --op-text-3xl:    1.75rem;
+
+  --op-leading-tight:   1.2;
+  --op-leading-normal:  1.4;
+}

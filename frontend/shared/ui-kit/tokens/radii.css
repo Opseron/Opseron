@@ -1,0 +1,17 @@
+:root {
+  --op-radius-none:  0;
+  --op-radius-sm:    4px;
+  --op-radius-md:    6px;
+  --op-radius-lg:    8px;
+  --op-radius-xl:    12px;
+  --op-radius-2xl:   16px;
+  --op-radius-3xl:   20px;
+  --op-radius-full:  9999px;
+
+  --op-radius-card:     var(--op-radius-lg);
+  --op-radius-button:   var(--op-radius-md);
+  --op-radius-input:    var(--op-radius-md);
+  --op-radius-badge:    var(--op-radius-full);
+  --op-radius-dialog:   var(--op-radius-xl);
+  --op-radius-dropdown: var(--op-radius-lg);
+}

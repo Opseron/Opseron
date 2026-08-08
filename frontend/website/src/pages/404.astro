@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import { contentFor } from "../i18n/content";
+import { DEFAULT_LOCALE } from "../i18n/locales";
+import { localizedPath } from "../utils/url";
+
+const locale = DEFAULT_LOCALE;
+const c = contentFor(locale);
+const nf = c.notFound;
+const link = (p: string) => localizedPath(locale, p);
+---
+
+<Base
+  locale={locale}
+  content={c}
+  path="/404"
+  title="404"
+  description={nf.sub}
+>
+  <section class="nf">
+    <div class="op-container nf__inner">
+      <p class="nf__code op-mono" data-reveal>404</p>
+      <p class="op-kicker" data-reveal>{nf.kicker}</p>
+      <h1 class="nf__title" data-reveal>
+        <span>{nf.titleA}</span>
+        <span class="nf__em">{nf.titleEm}</span>
+        <span> {nf.titleB}</span>
+      </h1>
+      <p class="nf__sub" data-reveal>{nf.sub}</p>
+      <div class="nf__actions" data-reveal>
+        <a class="op-btn op-btn--primary" href={link(nf.home.href)}>{nf.home.label}</a>
+        <a class="op-btn op-btn--ghost" href={link(nf.explore.href)}>{nf.explore.label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 60vh;
+    display: grid;
+    align-items: center;
+  }
+
+  .nf__inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    padding-block: 4rem;
+  }
+
+  .nf__code {
+    font-size: clamp(4rem, 14vw, 9rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--op-accent);
+  }
+
+  .nf__title {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+  }
+
+  .nf__em {
+    color: var(--op-accent);
+  }
+
+  .nf__sub {
+    max-width: 36rem;
+    color: var(--op-ink-2);
+  }
+
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.875rem;
+    margin-top: 0.75rem;
+  }
+</style>

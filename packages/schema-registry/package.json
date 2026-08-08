@@ -1,0 +1,24 @@
+{
+  "name": "@Opseron/schema-registry",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/*.ts --outdir=dist --format=esm --platform=node"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "@Opseron/kafka-client": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "esbuild": "^0.27.3",
+    "vitest": "^2"
+  }
+}

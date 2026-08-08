@@ -1,0 +1,21 @@
+{
+  "title": "Ticket Templates",
+  "subtitle": "Pre-filled templates to speed up ticket creation",
+  "newTemplate": "+ New Template",
+  "editTemplate": "Edit Template",
+  "newTemplateForm": "New Template",
+  "templateName": "Template Name *",
+  "templateNamePlaceholder": "e.g. Password Reset Request",
+  "categoryPlaceholder": "e.g. IT, HR, Facilities",
+  "defaultTitle": "Default Title *",
+  "defaultTitlePlaceholder": "e.g. Unable to access account",
+  "defaultDescription": "Default Description *",
+  "defaultDescriptionPlaceholder": "Describe the issue in detail...",
+  "defaultPriority": "Default Priority",
+  "defaultType": "Default Type",
+  "updateTemplate": "Update Template",
+  "createTemplate": "Create Template",
+  "noTemplatesYet": "No templates yet.",
+  "noTemplatesDesc": "Create templates to help agents quickly fill in common ticket types.",
+  "deleteConfirm": "Delete this template?"
+}

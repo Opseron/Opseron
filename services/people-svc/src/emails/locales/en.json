@@ -1,0 +1,41 @@
+{
+  "email": {
+    "footer": {
+      "legal": "AGPL-3.0 open source.",
+      "address": "Enterprise Operations Platform",
+      "unsubscribe": "Manage notification preferences",
+      "unsubscribeUrl": "https://app.opseron.com/settings/notifications"
+    },
+    "password_reset": {
+      "subject": "Reset your password",
+      "title": "Password reset request",
+      "intro": "A request was received to reset your account password.",
+      "cta": "Reset password",
+      "expiry": "This link expires in 1 hour."
+    },
+    "invite_user": {
+      "subject": "You have been invited",
+      "title": "Join your organization workspace",
+      "intro": "Your account has been invited to collaborate on Opseron.",
+      "invitedBy": "invited you to join",
+      "cta": "Accept invitation",
+      "expiry": "This invitation expires in 7 days."
+    },
+    "sla_breach_alert": {
+      "subject": "SLA breach alert",
+      "title": "Service SLA breach alert",
+      "message": "A ticket has breached or is at immediate risk of breaching SLA.",
+      "ticket": "Ticket",
+      "priority": "Priority",
+      "cta": "View ticket"
+    },
+    "ticket_csat_survey": {
+      "subject": "How was your support experience?",
+      "title": "We'd love your feedback",
+      "intro": "Your ticket has been resolved — please take a moment to rate your experience.",
+      "ticket_title": "Subject",
+      "request": "Tap the button below to open the survey and rate how we did.",
+      "cta": "Rate your experience"
+    }
+  }
+}

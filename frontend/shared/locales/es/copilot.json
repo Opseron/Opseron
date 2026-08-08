@@ -1,0 +1,14 @@
+{
+  "title": "Copiloto IA",
+  "placeholder": "Pregúntame lo que sea…",
+  "send": "Enviar",
+  "thinking": "Pensando…",
+  "conversationHistory": "Historial de conversaciones",
+  "noConversations": "Sin conversaciones aún",
+  "newChat": "Nueva conversación",
+  "deleteChat": "Eliminar conversación",
+  "clearAll": "Limpiar todo",
+  "contextLabel": "Contexto",
+  "suggestions": "Sugerencias",
+  "askAbout": "Preguntar sobre {{topic}}"
+}

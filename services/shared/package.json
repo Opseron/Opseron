@@ -1,0 +1,259 @@
+{
+  "name": "@Opseron/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared build scripts and utilities for Opseron microservices",
+  "scripts": {
+    "build": "esbuild --format=esm --platform=node --outdir=dist index.ts createService.ts optimisticLock.ts errorResponse.ts featureFlags.ts src/*.ts src/auth/*.ts src/db/*.ts src/dynamic-objects/*.ts src/errors/*.ts src/middleware/*.ts src/module/*.ts src/nav/*.ts src/utils/*.ts src/audit/*.ts src/import/*.ts src/lifecycle/*.ts",
+    "test": "vitest --run"
+  },
+  "exports": {
+    "./nav/registry.js": {
+      "types": "./src/nav/registry.ts",
+      "default": "./dist/src/nav/registry.js"
+    },
+    "./observability.js": {
+      "types": "./src/observability.ts",
+      "default": "./dist/src/observability.js"
+    },
+    "./middleware/requirePermission.js": {
+      "types": "./src/middleware/requirePermission.ts",
+      "default": "./dist/src/middleware/requirePermission.js"
+    },
+    "./middleware/requireInternalToken.js": {
+      "types": "./src/middleware/requireInternalToken.ts",
+      "default": "./dist/src/middleware/requireInternalToken.js"
+    },
+    "./middleware/requireTenant.js": {
+      "types": "./src/middleware/requireTenant.ts",
+      "default": "./dist/src/middleware/requireTenant.js"
+    },
+    "./middleware/requireAuthorization.js": {
+      "types": "./src/middleware/requireAuthorization.ts",
+      "default": "./dist/src/middleware/requireAuthorization.js"
+    },
+    "./db/connection.js": {
+      "types": "./src/db/connection.ts",
+      "default": "./dist/src/db/connection.js"
+    },
+    "./db/tenantUtils.js": {
+      "types": "./src/db/tenantUtils.ts",
+      "default": "./dist/src/db/tenantUtils.js"
+    },
+    "./db/Repository.js": {
+      "types": "./src/db/Repository.ts",
+      "default": "./dist/src/db/Repository.js"
+    },
+    "./module/moduleDefinition.js": {
+      "types": "./src/module/moduleDefinition.ts",
+      "default": "./dist/src/module/moduleDefinition.js"
+    },
+    "./module/registry.js": {
+      "types": "./src/module/registry.ts",
+      "default": "./dist/src/module/registry.js"
+    },
+    "./auth/authorization.js": {
+      "types": "./src/auth/authorization.ts",
+      "default": "./dist/src/auth/authorization.js"
+    },
+    "./utils/errorHandler.js": {
+      "types": "./src/utils/errorHandler.ts",
+      "default": "./dist/src/utils/errorHandler.js"
+    },
+    "./utils/ssrfGuard.js": {
+      "types": "./src/utils/ssrfGuard.ts",
+      "default": "./dist/src/utils/ssrfGuard.js"
+    },
+    "./utils/departmentScope.js": {
+      "types": "./src/utils/departmentScope.ts",
+      "default": "./dist/src/utils/departmentScope.js"
+    },
+    "./utils/resourceAccess.js": {
+      "types": "./src/utils/resourceAccess.ts",
+      "default": "./dist/src/utils/resourceAccess.js"
+    },
+    "./createService.js": {
+      "types": "./createService.ts",
+      "default": "./dist/createService.js"
+    },
+    "./optimisticLock.js": {
+      "types": "./optimisticLock.ts",
+      "default": "./dist/optimisticLock.js"
+    },
+    "./kafkaDlqHelper.js": {
+      "types": "./src/kafkaDlqHelper.ts",
+      "default": "./dist/src/kafkaDlqHelper.js"
+    },
+    "./kafkaIdempotency.js": {
+      "types": "./src/kafkaIdempotency.ts",
+      "default": "./dist/src/kafkaIdempotency.js"
+    },
+    "./circuitBreaker.js": {
+      "types": "./src/circuitBreaker.ts",
+      "default": "./dist/src/circuitBreaker.js"
+    },
+    "./health.js": {
+      "types": "./src/health.ts",
+      "default": "./dist/src/health.js"
+    },
+    "./tracing.js": {
+      "types": "./src/tracing.ts",
+      "default": "./dist/src/tracing.js"
+    },
+    "./dlqRoutes.js": {
+      "types": "./src/dlqRoutes.ts",
+      "default": "./dist/src/dlqRoutes.js"
+    },
+    "./errorResponse.js": {
+      "types": "./errorResponse.ts",
+      "default": "./dist/errorResponse.js"
+    },
+    "./audit/auditTypes.js": {
+      "types": "./src/audit/auditTypes.ts",
+      "default": "./dist/src/audit/auditTypes.js"
+    },
+    "./audit/auditProducer.js": {
+      "types": "./src/audit/auditProducer.ts",
+      "default": "./dist/src/audit/auditProducer.js"
+    },
+    "./audit/constants.js": {
+      "types": "./src/audit/constants.ts",
+      "default": "./dist/src/audit/constants.js"
+    },
+    "./middleware/fieldSecurity.js": {
+      "types": "./src/middleware/fieldSecurity.ts",
+      "default": "./dist/src/middleware/fieldSecurity.js"
+    },
+    "./utils/dataClassification.js": {
+      "types": "./src/utils/dataClassification.ts",
+      "default": "./dist/src/utils/dataClassification.js"
+    },
+    "./utils/ssrfGuard.js": {
+      "types": "./src/utils/ssrfGuard.ts",
+      "default": "./dist/src/utils/ssrfGuard.js"
+    },
+    "./utils/departmentScope.js": {
+      "types": "./src/utils/departmentScope.ts",
+      "default": "./dist/src/utils/departmentScope.js"
+    },
+    "./utils/resourceAccess.js": {
+      "types": "./src/utils/resourceAccess.ts",
+      "default": "./dist/src/utils/resourceAccess.js"
+    },
+    "./import/types.js": {
+      "types": "./src/import/types.ts",
+      "default": "./dist/src/import/types.js"
+    },
+    "./import/FieldMapper.js": {
+      "types": "./src/import/FieldMapper.ts",
+      "default": "./dist/src/import/FieldMapper.js"
+    },
+    "./import/ImportEngine.js": {
+      "types": "./src/import/ImportEngine.ts",
+      "default": "./dist/src/import/ImportEngine.js"
+    },
+    "./import/ImportWorker.js": {
+      "types": "./src/import/ImportWorker.ts",
+      "default": "./dist/src/import/ImportWorker.js"
+    },
+    "./import/ImportScheduler.js": {
+      "types": "./src/import/ImportScheduler.ts",
+      "default": "./dist/src/import/ImportScheduler.js"
+    },
+    "./import/index.js": {
+      "types": "./src/import/index.ts",
+      "default": "./dist/src/import/index.js"
+    },
+    "./middleware/errorHandler.js": {
+      "types": "./src/middleware/errorHandler.ts",
+      "default": "./dist/src/middleware/errorHandler.js"
+    },
+    "./middleware/requireAudit.js": {
+      "types": "./src/middleware/requireAudit.ts",
+      "default": "./dist/src/middleware/requireAudit.js"
+    },
+    "./errors/AppError.js": {
+      "types": "./src/errors/AppError.ts",
+      "default": "./dist/src/errors/AppError.js"
+    },
+    "./errors/errorCatalog.js": {
+      "types": "./src/errors/errorCatalog.ts",
+      "default": "./dist/src/errors/errorCatalog.js"
+    },
+    "./dynamic-objects/DynamicObjectService.js": {
+      "types": "./src/dynamic-objects/DynamicObjectService.ts",
+      "default": "./dist/src/dynamic-objects/DynamicObjectService.js"
+    },
+    "./lifecycle/StateMachine.js": {
+      "types": "./src/lifecycle/StateMachine.ts",
+      "default": "./dist/src/lifecycle/StateMachine.js"
+    },
+    "./lifecycle/predefinedMachines.js": {
+      "types": "./src/lifecycle/predefinedMachines.ts",
+      "default": "./dist/src/lifecycle/predefinedMachines.js"
+    },
+    "./lifecycle/RecycleBinService.js": {
+      "types": "./src/lifecycle/RecycleBinService.ts",
+      "default": "./dist/src/lifecycle/RecycleBinService.js"
+    },
+    "./lifecycle/TimeTravelService.js": {
+      "types": "./src/lifecycle/TimeTravelService.ts",
+      "default": "./dist/src/lifecycle/TimeTravelService.js"
+    },
+    "./lifecycle/index.js": {
+      "types": "./src/lifecycle/index.ts",
+      "default": "./dist/src/lifecycle/index.js"
+    },
+    "./featureFlags.js": {
+      "types": "./featureFlags.ts",
+      "default": "./dist/featureFlags.js"
+    },
+    ".": {
+      "types": "./index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@Opseron/kafka-client": "workspace:*",
+    "drizzle-orm": "^0.45.2",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.20.0",
+    "zod": "^3.25.76",
+    "bullmq": "^5.56.0",
+    "csv-parse": "^6.2.1",
+    "xlsx": "^0.18",
+    "ioredis": "^5.10.1",
+    "dotenv": "^16.4.7",
+    "express": "^5",
+    "cors": "^2",
+    "cookie-parser": "^1",
+    "pino": "^9",
+    "pino-http": "^10",
+    "pino-pretty": "^13",
+    "prom-client": "^15",
+    "esbuild": "^0.27.3",
+    "esbuild-plugin-pino": "^2.3.3",
+    "thread-stream": "^3",
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/sdk-node": "^0.200.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.200.0",
+    "@opentelemetry/instrumentation-express": "^0.50.0",
+    "@opentelemetry/instrumentation-http": "^0.200.0",
+    "@opentelemetry/instrumentation-pg": "^0.54.0",
+    "@opentelemetry/instrumentation-ioredis": "^0.51.0",
+    "@opentelemetry/instrumentation-kafkajs": "^0.10.0",
+    "@opentelemetry/resources": "^2.0.0",
+    "@opentelemetry/semantic-conventions": "^1.32.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.3",
+    "@types/express": "^5.0.6",
+    "@types/cors": "^2",
+    "@types/cookie-parser": "^1",
+    "@types/pg": "^8",
+    "@types/supertest": "^6",
+    "supertest": "^7",
+    "vitest": "^2"
+  }
+}

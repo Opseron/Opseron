@@ -1,0 +1,105 @@
+name: Security Scans
+
+# P1 security remediation — vulnerability/secret scanning on every push & PR.
+#   (a) Trivy filesystem scan (CRITICAL/HIGH, exit-code 1, ignore-unfixed)
+#   (b) pnpm audit --prod (fails on high+ advisories)
+#   (c) tests/secrets-scan.test.ts — no secret values in tracked files
+#   (d) govulncheck for the Go auth service
+#
+# Config: .trivy.yaml (skip-dirs, severity, ignore-unfixed)
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+concurrency:
+  group: security-scans-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    name: Trivy FS scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@v0.35.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: 'true'
+          cache: 'true'
+
+  dependency-audit:
+    name: pnpm audit (production deps)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Exits non-zero when any advisory at high or critical level is found
+      # for production dependencies.
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level high
+
+  secrets-scan:
+    name: Secrets scan (tracked files)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Property 19 — no real secret values in tracked files
+      # (DB connection strings, AWS keys, PEM private keys).
+      - name: Run secrets scan test
+        run: pnpm --filter @Opseron/tests exec vitest run secrets-scan.test.ts
+
+  govulncheck:
+    name: govulncheck (auth-service-go)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run govulncheck
+        uses: golang/govulncheck-action@v1
+        with:
+          go-package: ./...
+          cache-dependency-path: services/auth-service-go/go.sum
+          work-dir: services/auth-service-go

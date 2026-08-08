@@ -1,0 +1,112 @@
+{
+  "packId": "saas-company",
+  "version": "1.0.0",
+  "name": "SaaS Company Pack",
+  "industry": "saas",
+  "definition": {
+    "chartOfAccounts": [
+      { "code": "1000", "name": "Common Stock", "type": "equity", "class": 1 },
+      { "code": "1010", "name": "Retained Earnings", "type": "equity", "class": 1 },
+      { "code": "2000", "name": "Computer Equipment", "type": "asset", "class": 2 },
+      { "code": "2010", "name": "Accumulated Depreciation — Equipment", "type": "asset", "class": 2 },
+      { "code": "2100", "name": "Capitalized Software Development Costs", "type": "asset", "class": 2 },
+      { "code": "3000", "name": "Accounts Receivable", "type": "asset", "class": 3 },
+      { "code": "3010", "name": "Deferred Revenue — Current", "type": "liability", "class": 3 },
+      { "code": "3020", "name": "Deferred Revenue — Non-Current", "type": "liability", "class": 3 },
+      { "code": "3030", "name": "Prepaid Expenses", "type": "asset", "class": 3 },
+      { "code": "4000", "name": "Accounts Payable", "type": "liability", "class": 4 },
+      { "code": "4010", "name": "Accrued Liabilities", "type": "liability", "class": 4 },
+      { "code": "4020", "name": "Sales Tax Payable", "type": "liability", "class": 4 },
+      { "code": "5000", "name": "Cash and Cash Equivalents", "type": "asset", "class": 5 },
+      { "code": "5010", "name": "Bank Account — Operating", "type": "asset", "class": 5 },
+      { "code": "6000", "name": "Subscription Revenue", "type": "revenue", "class": 6 },
+      { "code": "6010", "name": "Professional Services Revenue", "type": "revenue", "class": 6 },
+      { "code": "6020", "name": "Usage-Based Revenue", "type": "revenue", "class": 6 },
+      { "code": "7000", "name": "Cost of Revenue — Hosting", "type": "expense", "class": 7 },
+      { "code": "7010", "name": "Cost of Revenue — Support", "type": "expense", "class": 7 },
+      { "code": "7100", "name": "Sales & Marketing Expenses", "type": "expense", "class": 7 },
+      { "code": "7110", "name": "Customer Acquisition Cost", "type": "expense", "class": 7 },
+      { "code": "7200", "name": "Research & Development Expenses", "type": "expense", "class": 7 },
+      { "code": "7300", "name": "General & Administrative Expenses", "type": "expense", "class": 7 },
+      { "code": "7310", "name": "Payroll Expenses", "type": "expense", "class": 7 },
+      { "code": "7320", "name": "Software Subscriptions", "type": "expense", "class": 7 }
+    ],
+    "taxRules": [
+      { "name": "VAT 20%", "rate": 0.20, "locale": "EU", "category": "standard" },
+      { "name": "VAT 0% (B2B EU)", "rate": 0.00, "locale": "EU", "category": "reverse-charge" },
+      { "name": "Sales Tax US", "rate": 0.08, "locale": "US", "category": "standard" },
+      { "name": "Tax Exempt", "rate": 0.00, "locale": "GLOBAL", "category": "exempt" }
+    ],
+    "workflowRules": [
+      {
+        "name": "Trial expiry reminder",
+        "trigger": "subscription.trial_ending",
+        "conditions": [{ "field": "daysUntilExpiry", "operator": "lte", "value": 3 }],
+        "actions": [
+          { "type": "send_notification", "template": "trial_expiry_reminder", "recipient": "account_owner" }
+        ]
+      },
+      {
+        "name": "Churn risk alert",
+        "trigger": "crm.churn_score_updated",
+        "conditions": [{ "field": "churnScore", "operator": "gte", "value": 0.7 }],
+        "actions": [
+          { "type": "create_task", "title": "High churn risk — schedule check-in call", "assignTo": "csm" },
+          { "type": "send_notification", "template": "churn_risk_alert", "recipient": "csm" }
+        ]
+      },
+      {
+        "name": "Auto-create renewal opportunity",
+        "trigger": "contract.expiring_soon",
+        "conditions": [{ "field": "daysUntilExpiry", "operator": "lte", "value": 60 }],
+        "actions": [
+          { "type": "create_opportunity", "name": "Renewal — {{account.name}}", "stage": "renewal", "assignTo": "account_manager" }
+        ]
+      },
+      {
+        "name": "MRR expansion alert",
+        "trigger": "subscription.upgraded",
+        "conditions": [],
+        "actions": [
+          { "type": "send_notification", "template": "mrr_expansion", "recipient": "sales_manager" }
+        ]
+      }
+    ],
+    "customFields": [
+      {
+        "entityType": "customer",
+        "fields": [
+          { "name": "mrr", "label": "Monthly Recurring Revenue (MRR)", "dataType": "number", "required": false },
+          { "name": "arr", "label": "Annual Recurring Revenue (ARR)", "dataType": "number", "required": false },
+          { "name": "subscription_plan", "label": "Subscription Plan", "dataType": "select", "options": ["starter", "growth", "enterprise"], "required": true },
+          { "name": "trial_end_date", "label": "Trial End Date", "dataType": "date", "required": false },
+          { "name": "health_score", "label": "Customer Health Score", "dataType": "number", "required": false },
+          { "name": "nps_score", "label": "NPS Score", "dataType": "number", "required": false }
+        ]
+      },
+      {
+        "entityType": "opportunity",
+        "fields": [
+          { "name": "deal_type", "label": "Deal Type", "dataType": "select", "options": ["new-business", "expansion", "renewal", "reactivation"], "required": true },
+          { "name": "arr_impact", "label": "ARR Impact", "dataType": "number", "required": false }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "name": "SaaS Metrics Dashboard",
+        "widgets": [
+          { "type": "kpi", "metric": "mrr", "title": "MRR" },
+          { "type": "kpi", "metric": "arr", "title": "ARR" },
+          { "type": "kpi", "metric": "churn_rate", "title": "Churn Rate" },
+          { "type": "kpi", "metric": "net_revenue_retention", "title": "Net Revenue Retention" },
+          { "type": "chart", "chartType": "line", "metric": "mrr_growth", "title": "MRR Growth" },
+          { "type": "chart", "chartType": "funnel", "metric": "trial_to_paid_conversion", "title": "Trial → Paid Conversion" },
+          { "type": "list", "metric": "churn_risk_accounts", "title": "At-Risk Accounts" }
+        ]
+      }
+    ],
+    "modules": ["crm", "finance", "tickets", "marketing", "projects"],
+    "topModulesForIndustry": ["crm", "finance", "tickets"]
+  }
+}

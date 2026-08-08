@@ -1,0 +1,20 @@
+{
+  "noResults": "لا توجد نتائج",
+  "adjustFilters": "حاول تعديل الفلاتر",
+  "showing": "عرض",
+  "of": "من",
+  "rows": "صفوف",
+  "page": "صفحة",
+  "perPage": "لكل صفحة",
+  "sortAsc": "ترتيب تصاعدي",
+  "sortDesc": "ترتيب تنازلي",
+  "columns": "الأعمدة",
+  "actions": "الإجراءات",
+  "selected": "محدد",
+  "deleteSelected": "حذف المحدد",
+  "exportSelected": "تصدير المحدد",
+  "firstPage": "الصفحة الأولى",
+  "lastPage": "الصفحة الأخيرة",
+  "nextPage": "الصفحة التالية",
+  "previousPage": "الصفحة السابقة"
+}

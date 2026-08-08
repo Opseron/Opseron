@@ -1,0 +1,22 @@
+{
+  "title": "Reglas de escalación",
+  "subtitle": "Escalar tickets automáticamente según condiciones",
+  "newRule": "+ Nueva regla",
+  "newRuleForm": "Nueva regla de escalación",
+  "ruleName": "Nombre de la regla",
+  "ruleNamePlaceholder": "ej. Escalar tickets críticos después de 2 horas",
+  "conditions": "Condiciones (TODAS deben cumplirse)",
+  "addCondition": "+ Agregar condición",
+  "noConditions": "Sin condiciones agregadas aún.",
+  "actions": "Acciones",
+  "addAction": "+ Agregar acción",
+  "noActions": "Sin acciones agregadas aún.",
+  "saveRule": "Guardar regla",
+  "noRulesYet": "Sin reglas de escalación aún.",
+  "noRulesDesc": "Crea una regla para escalar tickets automáticamente según antigüedad, prioridad o estado SLA.",
+  "deleteConfirm": "¿Eliminar esta regla?",
+  "conditionsLabel": "Condiciones: ",
+  "actionsLabel": "Acciones: ",
+  "none": "Ninguna",
+  "searchUser": "Buscar usuario…"
+}

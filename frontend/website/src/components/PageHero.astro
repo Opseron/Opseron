@@ -1,0 +1,136 @@
+---
+import type { CTA } from "../i18n/types";
+import { localizedPath } from "../utils/url";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  locale: Locale;
+  kicker?: string;
+  titleA?: string;
+  titleEm?: string;
+  titleB?: string;
+  title?: string;
+  sub?: string;
+  ctas?: CTA[];
+  figure?: "console" | "crosshair";
+}
+
+const { locale, kicker, titleA, titleEm, titleB, title, sub, ctas = [], figure = "crosshair" } = Astro.props;
+const href = (c: CTA) => localizedPath(locale, c.href);
+---
+
+<section class="page-hero op-section--tight" data-reveal>
+  <div class="op-container">
+    <div class="page-hero__inner">
+      <div class="page-hero__body">
+        {kicker && <p class="op-kicker">{kicker}</p>}
+        {titleA ? (
+          <h1 class="page-hero__title">
+            <span>{titleA}</span>
+            {titleEm && <span class="page-hero__em">{titleEm}</span>}
+            {titleB && <span> {titleB}</span>}
+          </h1>
+        ) : (
+          <h1 class="page-hero__title">{title}</h1>
+        )}
+        {sub && <p class="page-hero__sub op-lead">{sub}</p>}
+        {ctas.length > 0 && (
+          <div class="page-hero__actions">
+            {ctas.map((c) => (
+              <a
+                class:list={["op-btn", c.variant === "ghost" ? "op-btn--ghost" : "op-btn--primary"]}
+                href={href(c)}
+              >
+                {c.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      <div class="page-hero__mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" stroke="var(--op-hairline-strong)" stroke-width="1" />
+          <circle cx="50" cy="50" r="32" stroke="var(--op-hairline-strong)" stroke-width="1" />
+          <path d="M50 4v28M50 68v28M4 50h28M68 50h28" stroke="var(--op-accent)" stroke-width="1.5" />
+          <circle cx="50" cy="50" r="4" fill="var(--op-accent)" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    border-bottom: 1px solid var(--op-hairline);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(760px 400px at 14% -20%, var(--op-glow-teal), transparent 60%),
+      radial-gradient(640px 360px at 92% 10%, var(--op-glow-navy), transparent 60%);
+  }
+
+  .page-hero__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    gap: 3rem;
+    align-items: center;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .page-hero__body {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .page-hero__title {
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    max-width: 20ch;
+  }
+
+  .page-hero__em {
+    color: var(--op-accent);
+    font-style: normal;
+    font-weight: inherit;
+  }
+
+  .page-hero__sub {
+    max-width: 44rem;
+  }
+
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+  }
+
+  .page-hero__mark {
+    justify-self: center;
+    max-width: 15rem;
+    width: 100%;
+    opacity: 0.9;
+  }
+
+  .page-hero__mark svg {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 767px) {
+    .page-hero__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .page-hero__mark {
+      display: none;
+    }
+  }
+</style>

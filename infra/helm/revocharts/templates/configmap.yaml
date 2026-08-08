@@ -1,0 +1,52 @@
+{{- range $name, $svc := .Values.services }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}-config
+  labels:
+    {{- include "opseron.labels" $ | nindent 4 }}
+    app: {{ $name }}
+data:
+  NODE_ENV: "production"
+  LOG_LEVEL: "info"
+  PORT: "{{ $svc.port }}"
+  # Inter-service URLs using Kubernetes DNS names — consolidated topology
+  API_GATEWAY_URL: "http://api-gateway:3000"
+  AUTH_SERVICE_URL: "http://auth-service:3001"
+  SALES_SERVICE_URL: "http://sales-svc:3003"
+  OPERATIONS_SERVICE_URL: "http://operations-svc:3007"
+  PLATFORM_SERVICE_URL: "http://platform-svc:3009"
+  PEOPLE_SERVICE_URL: "http://people-svc:3010"
+  FINANCE_SERVICE_URL: "http://finance-svc:3015"
+  LAUNCHER_SERVICE_URL: "http://launcher-service:3027"
+  SERVICE_SERVICE_URL: "http://service-service:3028"
+  # Legacy aliases for backward compat with existing API gateway routes
+  API_GATEWAY_SERVICE_URL: "http://api-gateway:3000"
+  USER_SERVICE_URL: "http://people-svc:3010"
+  LEAD_SERVICE_URL: "http://sales-svc:3003"
+  PRESALES_SERVICE_URL: "http://sales-svc:3003"
+  VENDOR_SERVICE_URL: "http://sales-svc:3003"
+  QUOTATION_SERVICE_URL: "http://sales-svc:3003"
+  PROJECT_SERVICE_URL: "http://operations-svc:3007"
+  TICKET_SERVICE_URL: "http://operations-svc:3007"
+  KNOWLEDGE_SERVICE_URL: "http://platform-svc:3009"
+  COLLAB_SERVICE_URL: "http://people-svc:3010"
+  NOTIFICATION_SERVICE_URL: "http://people-svc:3010"
+  WORKFLOW_SERVICE_URL: "http://operations-svc:3007"
+  FILE_SERVICE_URL: "http://platform-svc:3009"
+  REPORTS_SERVICE_URL: "http://platform-svc:3009"
+  HR_SERVICE_URL: "http://people-svc:3010"
+  PROCUREMENT_SERVICE_URL: "http://finance-svc:3015"
+  MRP_SERVICE_URL: "http://operations-svc:3007"
+  CRM_SERVICE_URL: "http://sales-svc:3003"
+  MARKETING_SERVICE_URL: "http://sales-svc:3003"
+  COMMERCE_SERVICE_URL: "http://sales-svc:3003"
+  CATALOG_SERVICE_URL: "http://sales-svc:3003"
+  DEVELOPER_SERVICE_URL: "http://platform-svc:3009"
+  INTEGRATION_SERVICE_URL: "http://platform-svc:3009"
+  COMPLIANCE_SERVICE_URL: "http://platform-svc:3009"
+  CONFIG_SERVICE_URL: "http://platform-svc:3009"
+  COPILOT_SERVICE_URL: "http://platform-svc:3009"
+  JOB_SERVICE_URL: "http://platform-svc:3009"
+{{- end }}

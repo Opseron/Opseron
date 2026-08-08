@@ -1,0 +1,21 @@
+-- =============================================================================
+-- Opseron – Per-Service Role Setup (DEPRECATED)
+-- =============================================================================
+--
+-- This file is superseded by the canonical role definitions:
+--
+--   1. docker/postgres/init.sql              — creates the roles (svc_sales,
+--      svc_operations, svc_platform, svc_people, svc_finance, svc_auth,
+--      svc_launcher, svc_service, svc_reports, db_owner) with credentials
+--      driven by .env (POSTGRES_PASSWORD / *_PASSWORD overrides).
+--   2. docker/postgres/per-service-grants.sql — grants per consolidated
+--      service (sales-svc, operations-svc, platform-svc, people-svc,
+--      finance-svc, launcher-service, service-service, api-gateway).
+--
+-- The legacy per-service roles (svc_user, svc_lead, svc_ticket, ...) belong
+-- to decommissioned services that were consolidated into the services above.
+-- New role setup should only cover the consolidated role set.
+--
+-- To (re)create roles on an existing database, run the role creation block
+-- from docker/postgres/init.sql instead of this file.
+-- =============================================================================

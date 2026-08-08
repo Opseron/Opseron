@@ -1,0 +1,8 @@
+Subject: {{t "email.invite_user.subject"}}
+<h1 style="margin:0 0 12px 0;font-size:22px;color:#0f172a;">{{t "email.invite_user.title"}}</h1>
+{{> section content=(t "email.invite_user.intro")}}
+<p style="margin:0 0 12px 0;font-size:14px;color:#334155;">
+  {{inviterName}} {{t "email.invite_user.invitedBy"}} <strong>{{orgName}}</strong>.
+</p>
+{{> button href=inviteUrl color=theme.primaryColor label=(t "email.invite_user.cta")}}
+{{> alert background="#eff6ff" color="#1e3a8a" borderColor="#93c5fd" message=(t "email.invite_user.expiry")}}

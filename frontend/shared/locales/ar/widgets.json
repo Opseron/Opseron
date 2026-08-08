@@ -1,0 +1,97 @@
+{
+  "noData": "لا توجد بيانات متاحة",
+  "noDataShort": "لا توجد بيانات",
+  "noPipelineData": "لا توجد بيانات مسار",
+  "noDistributionData": "لا توجد بيانات توزيع",
+  "noLocationData": "لا توجد بيانات موقع",
+  "noServices": "لا توجد خدمات",
+  "noTeamMembers": "لا يوجد أعضاء فريق بعد",
+  "failedToLoad": "فشل التحميل",
+  "failedToLoadData": "فشل تحميل البيانات",
+  "retry": "إعادة المحاولة",
+  "updating": "جارٍ التحديث",
+  "inactive": "غير نشط",
+  "noBranchLocations": "لا توجد مواقع فروع. أضف الدولة في الإعدادات ← الفروع.",
+  "region_one": "منطقة",
+  "region_other": "مناطق",
+  "location_one": "موقع",
+  "location_other": "مواقع",
+  "filterPlaceholder": "تصفية...",
+  "justNow": "الآن",
+  "minutesAgo": "منذ {{count}} د",
+  "hoursAgo": "منذ {{count}} س",
+  "daysAgo": "منذ {{count}} ي",
+  "gauge": {
+    "critical": "حرج",
+    "low": "منخفض",
+    "moderate": "متوسط",
+    "onTrack": "على المسار",
+    "excellent": "ممتاز"
+  },
+  "insight": {
+    "impactDrivers": "محركات التأثير",
+    "needsAttention": "يحتاج انتباهاً",
+    "confidence": {
+      "high": "ثقة عالية",
+      "medium": "ثقة متوسطة",
+      "low": "ثقة منخفضة"
+    },
+    "more": "+{{count}} المزيد"
+  },
+  "calendar": {
+    "previousMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "months": {
+      "january": "يناير",
+      "february": "فبراير",
+      "march": "مارس",
+      "april": "أبريل",
+      "may": "مايو",
+      "june": "يونيو",
+      "july": "يوليو",
+      "august": "أغسطس",
+      "september": "سبتمبر",
+      "october": "أكتوبر",
+      "november": "نوفمبر",
+      "december": "ديسمبر"
+    },
+    "days": {
+      "mo": "إث",
+      "tu": "ثل",
+      "we": "أر",
+      "th": "خم",
+      "fr": "جم",
+      "sa": "سب",
+      "su": "أح"
+    }
+  },
+  "orgChart": {
+    "departments": {
+      "management": "الإدارة",
+      "sales": "المبيعات",
+      "presales": "ما قبل البيع",
+      "project_management": "إدارة المشاريع",
+      "finance": "المالية",
+      "operations": "العمليات",
+      "support": "الدعم",
+      "hr": "الموارد البشرية"
+    }
+  },
+  "map": {
+    "low": "منخفض",
+    "high": "مرتفع"
+  },
+  "list": {
+    "ofTotal": "{{from}}–{{to}} من {{total}}"
+  },
+  "updatedNow": "تم التحديث الآن",
+  "updatedAt": "تم التحديث {{time}}",
+  "target": "الهدف: {{value}}",
+  "lastMonth": "الشهر الماضي: {{value}}",
+  "vsLastMonth": "{{delta}}% vs الشهر الماضي",
+  "growth": "+{{pct}}% نمو",
+  "nothingToShow": "لا شيء للعرض",
+  "viewAll": "عرض الكل",
+  "viewPipeline": "عرض المسار",
+  "viewAllLeads": "عرض كل العملاء المحتملين"
+}

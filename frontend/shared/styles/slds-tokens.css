@@ -1,0 +1,43 @@
+:root {
+  --slds-brand: #0176d3;
+  --slds-brand-dark: #014486;
+  --slds-brand-light: #eaf4fd;
+  --slds-navy: #032d60;
+  --slds-success: #2e844a;
+  --slds-success-light: #eef6ee;
+  --slds-warning: #dd7a01;
+  --slds-warning-light: #fef7e6;
+  --slds-danger: #c23934;
+  --slds-danger-light: #fef1ee;
+  --slds-text: #181818;
+  --slds-text-secondary: #706e6b;
+  --slds-border: #dddbda;
+  --slds-surface: #ffffff;
+  --slds-bg: #f3f2f2;
+  --slds-bg-subtle: #f9f8f8;
+
+  --slds-font-family: "Salesforce Sans", "Inter", system-ui, sans-serif;
+  --slds-font-size-x-small: 0.625rem;
+  --slds-font-size-small: 0.75rem;
+  --slds-font-size-medium: 0.8125rem;
+  --slds-font-size-large: 0.875rem;
+  --slds-font-size-x-large: 1rem;
+  --slds-font-size-xx-large: 1.125rem;
+  --slds-font-size-heading: 1.25rem;
+
+  --c-brand: var(--slds-brand);
+  --c-brand-dk: var(--slds-brand-dark);
+  --c-brand-lt: var(--slds-brand-light);
+  --c-navy: var(--slds-navy);
+  --c-success: var(--slds-success);
+  --c-success-bg: var(--slds-success-light);
+  --c-warning: var(--slds-warning);
+  --c-warning-bg: var(--slds-warning-light);
+  --c-danger: var(--slds-danger);
+  --c-danger-bg: var(--slds-danger-light);
+  --c-text: var(--slds-text);
+  --c-muted: var(--slds-text-secondary);
+  --c-border: var(--slds-border);
+  --c-surface: var(--slds-surface);
+  --c-bg: var(--slds-bg);
+}

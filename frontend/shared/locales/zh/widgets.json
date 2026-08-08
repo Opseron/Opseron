@@ -1,0 +1,97 @@
+{
+  "noData": "无可用数据",
+  "noDataShort": "无数据",
+  "noPipelineData": "无管道数据",
+  "noDistributionData": "无分布数据",
+  "noLocationData": "无位置数据",
+  "noServices": "无服务",
+  "noTeamMembers": "暂无团队成员",
+  "failedToLoad": "加载失败",
+  "failedToLoadData": "数据加载失败",
+  "retry": "重试",
+  "updating": "更新中",
+  "inactive": "非活跃",
+  "noBranchLocations": "无分支机构位置。请在设置 → 分支机构中添加国家。",
+  "region_one": "地区",
+  "region_other": "地区",
+  "location_one": "位置",
+  "location_other": "位置",
+  "filterPlaceholder": "筛选...",
+  "justNow": "刚刚",
+  "minutesAgo": "{{count}} 分钟前",
+  "hoursAgo": "{{count}} 小时前",
+  "daysAgo": "{{count}} 天前",
+  "gauge": {
+    "critical": "严重",
+    "low": "低",
+    "moderate": "中等",
+    "onTrack": "正常",
+    "excellent": "优秀"
+  },
+  "insight": {
+    "impactDrivers": "影响因素",
+    "needsAttention": "需要关注",
+    "confidence": {
+      "high": "高置信度",
+      "medium": "中置信度",
+      "low": "低置信度"
+    },
+    "more": "+{{count}} 更多"
+  },
+  "calendar": {
+    "previousMonth": "上个月",
+    "nextMonth": "下个月",
+    "months": {
+      "january": "一月",
+      "february": "二月",
+      "march": "三月",
+      "april": "四月",
+      "may": "五月",
+      "june": "六月",
+      "july": "七月",
+      "august": "八月",
+      "september": "九月",
+      "october": "十月",
+      "november": "十一月",
+      "december": "十二月"
+    },
+    "days": {
+      "mo": "周一",
+      "tu": "周二",
+      "we": "周三",
+      "th": "周四",
+      "fr": "周五",
+      "sa": "周六",
+      "su": "周日"
+    }
+  },
+  "orgChart": {
+    "departments": {
+      "management": "管理层",
+      "sales": "销售",
+      "presales": "售前",
+      "project_management": "项目管理",
+      "finance": "财务",
+      "operations": "运营",
+      "support": "支持",
+      "hr": "人力资源"
+    }
+  },
+  "map": {
+    "low": "低",
+    "high": "高"
+  },
+  "list": {
+    "ofTotal": "{{from}}–{{to}} / {{total}}"
+  },
+  "updatedNow": "刚刚更新",
+  "updatedAt": "更新于 {{time}}",
+  "target": "目标：{{value}}",
+  "lastMonth": "上个月：{{value}}",
+  "vsLastMonth": "{{delta}}% 对比上个月",
+  "growth": "+{{pct}}% 增长",
+  "nothingToShow": "无内容可显示",
+  "viewAll": "查看全部",
+  "viewPipeline": "查看管道",
+  "viewAllLeads": "查看所有线索"
+}

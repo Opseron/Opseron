@@ -1,0 +1,654 @@
+---
+import type { SiteContent } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import Ticker from "../Ticker.astro";
+import CompareTable from "../CompareTable.astro";
+import CTABand from "../CTABand.astro";
+import { localizedPath } from "../../utils/url";
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+
+const { locale, content } = Astro.props;
+const c = content;
+const h = c.home;
+const link = (p: string) => localizedPath(locale, p);
+const stripNum = (l: string) => l.replace(/^\d{1,2}\s*[—–-]\s*/, "");
+const heroCta = (v?: string, ghost = false) =>
+  ghost || v === "ghost" ? "op-btn--ghost" : v === "gold" ? "op-btn--gold" : "op-btn--primary";
+---
+
+{/* ── HERO — the real console, full-bleed ── */}
+<section class="home-hero">
+  <video
+    class="home-hero__bg"
+    src="/hero.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    aria-label="Opseron operations console in action"
+  />
+  <div class="home-hero__shade" aria-hidden="true"></div>
+  <div class="op-container home-hero__inner">
+    <div class="home-hero__body">
+      {h.hero.kicker && <p class="op-kicker">{h.hero.kicker}</p>}
+      <h1 class="home-hero__title">
+        {h.hero.titleA}
+        <br />
+        <span class="home-hero__accent">{h.hero.titleEm} {h.hero.titleB}</span>
+      </h1>
+      <p class="home-hero__sub">{h.hero.sub}</p>
+      <div class="home-hero__actions">
+        {
+          h.hero.ctas.map((cta, i) => (
+            <a class:list={["op-btn", heroCta(cta.variant, i === 1)]} href={link(cta.href)}>{cta.label}</a>
+          ))
+        }
+      </div>
+      {h.hero.note && <p class="home-hero__note op-mono">{h.hero.note}</p>}
+      <ul class="home-hero__trust" data-reveal>
+        {h.hero.trust.map((t) => <li><span class="home-hero__tick" aria-hidden="true"></span>{t}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<Ticker items={h.ticker} />
+
+{/* ── THE PROBLEM ── */}
+<section class="ed">
+  <div class="op-container ed-split">
+    <div class="ed-statement" data-reveal>
+      <p class="ed-label op-mono">{stripNum(h.problem.label)}</p>
+      <h2 class="ed-title">
+        {h.problem.titleA}
+        <em>{h.problem.titleEm}</em>
+        {h.problem.titleB}
+      </h2>
+      <p class="ed-lede">{h.problem.lede}</p>
+    </div>
+    <ol class="ed-manifesto" data-reveal>
+      {
+        h.problem.items.map((it, i) => (
+          <li>
+            <span class="ed-manifesto__n op-mono">{String(i + 1).padStart(2, "0")}</span>
+            <div class="ed-manifesto__body">
+              <h3>{it.title}</h3>
+              <p>{it.desc}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+{/* ── CONNECTED ── */}
+<section class="ed ed--band">
+  <div class="op-container ed-split">
+    <div class="ed-statement" data-reveal>
+      <p class="ed-label op-mono">{stripNum(h.chain.label)}</p>
+      <h2 class="ed-title">
+        {h.chain.titleA}
+        <em>{h.chain.titleEm}</em>
+        {h.chain.titleB}
+      </h2>
+      <p class="ed-lede">{h.chain.lede}</p>
+    </div>
+    <ol class="ed-flow" data-reveal>
+      {
+        h.chain.steps.map((s) => (
+          <li>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+            <span class="ed-flow__auto op-mono">{s.auto}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+{/* ── MODULES — the suite as an index ── */}
+<section class="ed">
+  <div class="op-container">
+    <div class="ed-statement ed-statement--lead" data-reveal>
+      <p class="ed-label op-mono">{stripNum(h.modules.label)}</p>
+      <h2 class="ed-title">
+        {h.modules.titleA}
+        <em>{h.modules.titleEm}</em>
+        {h.modules.titleB}
+      </h2>
+      <p class="ed-lede">{h.modules.lede}</p>
+    </div>
+    <ul class="ed-index" data-reveal>
+      {
+        c.ui.modules.map((m) => (
+          <li>
+            <div class="ed-index__head">
+              <h3>{m.name}</h3>
+              <span class="ed-index__tag op-mono">{m.tag}</span>
+            </div>
+            <p>{m.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="ed-cta" data-reveal>
+      <a class="op-btn op-btn--primary" href={link(h.modules.cta.href)}>{h.modules.cta.label}</a>
+    </p>
+  </div>
+</section>
+
+{/* ── REAL-TIME ── */}
+<section class="ed ed--dark">
+  <div class="op-container ed-split">
+    <div class="ed-statement" data-reveal>
+      <p class="ed-label op-mono">{stripNum(h.dark.label)}</p>
+      <h2 class="ed-title">
+        {h.dark.titleA}
+        <em>{h.dark.titleEm}</em>
+        {h.dark.titleB}
+      </h2>
+      <p class="ed-lede">{h.dark.lede}</p>
+    </div>
+    <ul class="ed-checks" data-reveal>
+      {
+        h.dark.cards.map((card) => (
+          <li>
+            <h3>{card.title}</h3>
+            <p>{card.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+{/* ── THE MATH ── */}
+<section class="ed">
+  <div class="op-container ed-col">
+    <div class="ed-statement ed-statement--lead" data-reveal>
+      <p class="ed-label op-mono">{stripNum(h.why.label)}</p>
+      <h2 class="ed-title">
+        {h.why.titleA}
+        <em>{h.why.titleEm}</em>
+        {h.why.titleB}
+      </h2>
+      <p class="ed-lede">{h.why.lede}</p>
+    </div>
+    <CompareTable head={h.why.table.head} rows={h.why.table.rows} note={h.why.note} />
+  </div>
+</section>
+
+{/* ── JOURNAL ── */}
+<section class="ed ed--tight">
+  <div class="op-container ed-blog">
+    <div data-reveal>
+      <p class="ed-label op-mono">{stripNum(h.blog.label)}</p>
+      <h2 class="ed-title">{h.blog.title}</h2>
+    </div>
+    <a class="op-btn op-btn--ghost" href={link("/blog")}>{h.blog.viewAll}</a>
+  </div>
+</section>
+
+<CTABand
+  locale={locale}
+  kicker={h.cta.kicker}
+  titleA={h.cta.titleA}
+  titleEm={h.cta.titleEm}
+  titleB={h.cta.titleB}
+  sub={h.cta.sub}
+  primary={h.cta.primary}
+  secondary={h.cta.secondary}
+/>
+
+<style>
+  /* ── Hero — real console, full-bleed ── */
+  .home-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(94svh, 58rem);
+    margin-top: calc(-4.625rem);
+    border-bottom: 1px solid var(--op-hairline);
+    background: var(--op-dark);
+  }
+
+  .home-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-hero__shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(7, 12, 23, 0.5) 0%,
+      rgba(7, 12, 23, 0.12) 40%,
+      rgba(7, 12, 23, 0.92) 100%
+    );
+  }
+
+  .home-hero__inner {
+    position: relative;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 7rem 1.25rem 3.5rem;
+  }
+
+  .home-hero__body {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    max-width: 46rem;
+  }
+
+  .home-hero__title {
+    font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+    max-width: 14ch;
+    letter-spacing: -0.03em;
+    line-height: 1.03;
+    font-weight: 500;
+    text-shadow: 0 2px 24px rgba(7, 12, 23, 0.6);
+    overflow-wrap: break-word;
+  }
+
+  .home-hero__accent {
+    color: var(--op-accent);
+  }
+
+  .home-hero__sub {
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+    line-height: 1.55;
+    color: var(--op-ink);
+    text-shadow: 0 1px 14px rgba(7, 12, 23, 0.55);
+    overflow-wrap: break-word;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  .home-hero__note {
+    color: var(--op-ink-3);
+    font-size: 0.75rem;
+  }
+
+  .home-hero__trust {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem 1.75rem;
+  }
+
+  .home-hero__trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--op-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--op-ink-2);
+  }
+
+  .home-hero__tick {
+    width: 0.375rem;
+    height: 0.375rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--op-accent);
+  }
+
+  /* ── Editorial sections ── */
+  .ed {
+    padding-block: clamp(5rem, 10vw, 8.5rem);
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .ed--band {
+    background: var(--op-surface);
+  }
+
+  .ed--dark {
+    background: var(--op-dark);
+    border-block: 1px solid var(--op-hairline);
+  }
+
+  .ed--tight {
+    padding-block: clamp(4rem, 8vw, 6rem);
+  }
+
+  .ed-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 6.5rem);
+    align-items: start;
+  }
+
+  .ed-col {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .ed-statement {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    max-width: 42rem;
+  }
+
+  .ed-statement--lead {
+    max-width: 52rem;
+  }
+
+  .ed-label {
+    color: var(--op-accent);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ed-label::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background: var(--op-accent);
+    opacity: 0.7;
+  }
+
+  .ed-title {
+    font-family: var(--op-font-display);
+    font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .ed-title em {
+    font-style: normal;
+    color: var(--op-accent);
+  }
+
+  .ed-lede {
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    line-height: 1.6;
+    color: var(--op-ink-2);
+    margin: 0;
+    max-width: 44ch;
+    overflow-wrap: break-word;
+  }
+
+  .ed-cta {
+    margin: 0.5rem 0 0;
+  }
+
+  /* ── Manifesto ── */
+  .ed-manifesto {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .ed-manifesto li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--op-hairline);
+  }
+
+  .ed-manifesto li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ed-manifesto__n {
+    color: var(--op-ink-3);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    padding-top: 0.375rem;
+  }
+
+  .ed-manifesto h3 {
+    font-size: 1.375rem;
+    font-weight: 540;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.5rem;
+  }
+
+  .ed-manifesto p {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--op-ink-2);
+    margin: 0;
+  }
+
+  /* ── Flow ── */
+  .ed-flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .ed-flow li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .ed-flow li:first-child {
+    padding-top: 0;
+  }
+
+  .ed-flow li:last-child {
+    border-bottom: 0;
+  }
+
+  .ed-flow h3 {
+    font-size: 1.25rem;
+    font-weight: 540;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.375rem;
+  }
+
+  .ed-flow p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+    margin: 0;
+  }
+
+  .ed-flow__auto {
+    color: var(--op-accent);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── Module index ── */
+  .ed-index {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--op-hairline);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4rem;
+  }
+
+  .ed-index li {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .ed-index__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .ed-index h3 {
+    font-size: 1.375rem;
+    font-weight: 540;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .ed-index__tag {
+    color: var(--op-accent);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ed-index p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+    margin: 0;
+    max-width: 46ch;
+  }
+
+  /* ── Checks ── */
+  .ed-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    gap: 2rem;
+  }
+
+  .ed-checks li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .ed-checks li::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.5rem;
+    border-radius: 2px;
+    background: var(--op-accent);
+  }
+
+  .ed-checks h3 {
+    font-size: 1.125rem;
+    font-weight: 540;
+    margin: 0 0 0.375rem;
+  }
+
+  .ed-checks p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+    margin: 0;
+  }
+
+  /* ── Journal row ── */
+  .ed-blog {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .ed-blog .ed-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1023px) {
+    .home-hero {
+      margin-top: calc(-4.125rem);
+      min-height: min(90svh, 50rem);
+    }
+
+    .home-hero__inner {
+      padding: 6rem 0.75rem 3rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .ed-split {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .home-hero {
+      min-height: min(90svh, 44rem);
+    }
+
+    .home-hero__inner {
+      padding-top: 5rem;
+    }
+
+    .home-hero__title {
+      font-size: clamp(2rem, 9vw, 2.75rem);
+      max-width: 100%;
+    }
+
+    .ed-title {
+      font-size: clamp(1.625rem, 7vw, 2.25rem);
+    }
+
+    .ed-index {
+      grid-template-columns: 1fr;
+      margin-top: 2rem;
+    }
+
+    .ed-manifesto li {
+      grid-template-columns: 1fr;
+      gap: 0.375rem;
+    }
+
+    .ed-flow li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

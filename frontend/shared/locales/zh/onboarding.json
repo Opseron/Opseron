@@ -1,0 +1,137 @@
+{
+  "setupWizard": "Setup Wizard",
+  "welcome": {
+    "title": "Welcome",
+    "subtitle": "Get started with your platform",
+    "heading": "Welcome to Opseron",
+    "description": "Let's set up your platform in a few easy steps.",
+    "getStarted": "Get Started",
+    "steps": {
+      "chooseModules": "Choose modules",
+      "setupProfile": "Set up profile",
+      "importData": "Import data"
+    }
+  },
+  "modules": {
+    "title": "Select Modules",
+    "subtitle": "Choose the services you need",
+    "heading": "Select Your Modules",
+    "bundles": {
+      "starter": "Starter",
+      "starterDesc": "Essential tools for small teams getting started",
+      "growth": "Growth",
+      "growthDesc": "Full sales, marketing & operations stack for scaling teams",
+      "enterprise": "Enterprise",
+      "enterpriseDesc": "Complete platform with all modules, compliance & developer tools",
+      "custom": "Custom"
+    },
+    "groups": {
+      "sales": "Sales",
+      "finance": "Finance",
+      "operations": "Operations",
+      "people": "People",
+      "support": "Support",
+      "system": "System"
+    },
+    "items": {
+      "crm": "CRM",
+      "crmDesc": "Contacts, accounts, and sales pipeline",
+      "leads": "Leads & Opportunities",
+      "leadsDesc": "Lead management and opportunity tracking",
+      "quotations": "Quotations & CPQ",
+      "quotationsDesc": "Configure, price, and quote products",
+      "marketing": "Marketing",
+      "marketingDesc": "Campaigns, lead scoring, and NPS surveys",
+      "finance": "Finance & Accounting",
+      "financeDesc": "GL, invoicing, bank reconciliation",
+      "commerce": "Commerce",
+      "commerceDesc": "Orders, contracts, and subscriptions",
+      "procurement": "Procurement",
+      "procurementDesc": "Purchase orders and inventory management",
+      "catalog": "Product Catalog",
+      "catalogDesc": "Products, SKUs, and pricing",
+      "mrp": "Manufacturing (MRP)",
+      "mrpDesc": "BOMs, work orders, and production planning",
+      "hr": "Human Resources",
+      "hrDesc": "Employees, payroll, and leave management",
+      "projects": "Projects",
+      "projectsDesc": "Project management and time tracking",
+      "tickets": "Support Tickets",
+      "ticketsDesc": "Customer support and SLA management",
+      "knowledge": "Knowledge Base",
+      "knowledgeDesc": "Internal documentation and FAQs",
+      "service": "Field Service",
+      "serviceDesc": "Service orders and equipment maintenance",
+      "compliance": "Compliance",
+      "complianceDesc": "GDPR/CCPA tools and risk assessments",
+      "developer": "Developer Tools",
+      "developerDesc": "API keys, webhooks, and integrations"
+    },
+    "dependencies": {
+      "quotationsRequiresLeads": "Quotations requires Leads & Opportunities"
+    }
+  },
+  "planBilling": {
+    "title": "Plan & Billing",
+    "subtitle": "Choose your subscription plan"
+  },
+  "domain": {
+    "free_subdomain_assigned": "Your Opseron subdomain has been assigned automatically.",
+    "option_custom": "Use a custom domain",
+    "option_subdomain": "Use an Opseron subdomain",
+    "dns_txt_instructions": "Add a TXT record at _opseron-verify.{{domain}} with value opseron-verify={{token}}.",
+    "file_verification_instructions": "Host /.well-known/opseron-verify.txt with your verification token content.",
+    "error_reserved_domain": "This domain is reserved and cannot be used.",
+    "error_invalid_domain": "此域名无效。请输入类似 erp.example.com 的域名。"
+  },
+  "organization": {
+    "title": "Organization",
+    "subtitle": "Tell us about your company",
+    "heading": "Organization Profile",
+    "orgName": "Organization Name",
+    "defaultCurrency": "Default Currency",
+    "timezone": "Timezone",
+    "website": "Website",
+    "phone": "Phone",
+    "address": "Address"
+  },
+  "questionnaire": {
+    "title": "Business Profile",
+    "subtitle": "Help us tailor your experience",
+    "heading": "Business Profile",
+    "description": "Help us tailor your experience. All fields are optional.",
+    "employees": "Number of Employees",
+    "industry": "Primary Industry",
+    "revenue": "Annual Revenue",
+    "locations": "Office Locations",
+    "departments": "Departments",
+    "timeline": "Go-Live Timeline",
+    "goals": "Primary Goals (select all that apply)"
+  },
+  "import": {
+    "title": "Import Data",
+    "subtitle": "Bring in your existing data",
+    "heading": "Import Your Data",
+    "items": {
+      "customers": "Customers",
+      "customersDesc": "Import your customer accounts",
+      "contacts": "Contacts",
+      "contactsDesc": "Import contact persons",
+      "products": "Products",
+      "productsDesc": "Import your product catalog",
+      "employees": "Employees",
+      "employeesDesc": "Import employee records",
+      "chartOfAccounts": "Chart of Accounts",
+      "chartOfAccountsDesc": "Import GL accounts"
+    },
+    "downloadTemplate": "Download Template",
+    "uploadCsv": "Upload CSV"
+  },
+  "complete": {
+    "title": "All Set",
+    "subtitle": "Your platform is ready",
+    "heading": "You're All Set!",
+    "description": "Your platform has been configured. You can start using it now.",
+    "goToDashboard": "Go to Dashboard"
+  }
+}

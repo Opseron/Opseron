@@ -1,0 +1,22 @@
+{
+  "title": "Eskalationsregeln",
+  "subtitle": "Tickets automatisch basierend auf Bedingungen eskalieren",
+  "newRule": "+ Neue Regel",
+  "newRuleForm": "Neue Eskalationsregel",
+  "ruleName": "Regelname",
+  "ruleNamePlaceholder": "z.B. Kritische Tickets nach 2 Stunden eskalieren",
+  "conditions": "Bedingungen (ALLE müssen zutreffen)",
+  "addCondition": "+ Bedingung hinzufügen",
+  "noConditions": "Noch keine Bedingungen hinzugefügt.",
+  "actions": "Aktionen",
+  "addAction": "+ Aktion hinzufügen",
+  "noActions": "Noch keine Aktionen hinzugefügt.",
+  "saveRule": "Regel speichern",
+  "noRulesYet": "Noch keine Eskalationsregeln.",
+  "noRulesDesc": "Erstellen Sie eine Regel, um Tickets automatisch basierend auf Alter, Priorität oder SLA-Status zu eskalieren.",
+  "deleteConfirm": "Diese Regel löschen?",
+  "conditionsLabel": "Bedingungen: ",
+  "actionsLabel": "Aktionen: ",
+  "none": "Keine",
+  "searchUser": "Benutzer suchen…"
+}

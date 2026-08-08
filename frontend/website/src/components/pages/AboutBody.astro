@@ -1,0 +1,195 @@
+---
+import type { SiteContent } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import PageHero from "../PageHero.astro";
+import SectionHead from "../SectionHead.astro";
+import CTABand from "../CTABand.astro";
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+
+const { locale, content } = Astro.props;
+const c = content;
+const a = c.about;
+---
+
+<PageHero
+  locale={locale}
+  kicker={a.hero.kicker}
+  titleA={a.hero.titleA}
+  titleEm={a.hero.titleEm}
+  titleB={a.hero.titleB}
+  sub={a.hero.sub}
+/>
+
+{/* ── STORY ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column op-container--narrow">
+    <p class="op-kicker">{a.story.label}</p>
+    <h2 class="story-title">{a.story.title}</h2>
+    <div class="story-paras">
+      {a.story.paragraphs.map((para) => <p>{para}</p>)}
+    </div>
+  </div>
+</section>
+
+{/* ── NUMBERS ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <ul class="about-stats">
+      {a.numbers.map((n, i) => (
+        <li class="about-stats__item" data-reveal style={`--op-delay: ${i * 70}ms`}>
+          <span class="about-stats__value">{n.value}</span>
+          <span class="about-stats__label">{n.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+{/* ── VALUES ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={a.values.label} title={a.values.title} />
+    <div class="values-grid">
+      {a.values.items.map((v, i) => (
+        <article class="value-card" data-reveal style={`--op-delay: ${i * 80}ms`}>
+          <span class="value-card__num op-mono">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="value-card__title">{v.title}</h3>
+          <p class="value-card__desc">{v.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* ── PRINCIPLES ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={a.principles.label} title={a.principles.title} />
+    <ul class="principles">
+      {a.principles.items.map((pr, i) => (
+        <li class="principle" data-reveal style={`--op-delay: ${i * 70}ms`}>
+          <span class="principle__num op-mono">{String(i + 1).padStart(2, "0")}</span>
+          {pr}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<CTABand
+  locale={locale}
+  kicker={a.cta.kicker}
+  titleA={a.cta.titleA}
+  titleEm={a.cta.titleEm}
+  titleB={a.cta.titleB}
+  sub={a.cta.sub}
+  primary={a.cta.primary}
+  secondary={a.cta.secondary}
+/>
+
+<style>
+  .story-title {
+    margin: 1rem 0 1.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .story-paras {
+    display: grid;
+    gap: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--op-ink-2);
+  }
+
+  .about-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    border-top: 1px solid var(--op-ink);
+  }
+
+  .about-stats__item {
+    display: grid;
+    gap: 0.375rem;
+    padding-top: 1.25rem;
+  }
+
+  .about-stats__value {
+    font-family: var(--op-font-display);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+  }
+
+  .about-stats__label {
+    font-size: 0.875rem;
+    color: var(--op-ink-2);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .value-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+  }
+
+  .value-card__num {
+    color: var(--op-accent);
+  }
+
+  .value-card__title {
+    font-size: 1.25rem;
+  }
+
+  .value-card__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--op-hairline);
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--op-hairline);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--op-ink);
+  }
+
+  .principle__num {
+    color: var(--op-accent);
+    padding-top: 0.25rem;
+  }
+
+  @media (max-width: 767px) {
+    .about-stats,
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

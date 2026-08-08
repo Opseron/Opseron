@@ -1,0 +1,17 @@
+{
+  "employee": "Employee",
+  "reviewer": "Reviewer",
+  "period": "Period",
+  "rating": "Rating",
+  "newReview": "New Review",
+  "total": "Total",
+  "pending": "Pending",
+  "submitted": "Submitted",
+  "acknowledged": "Acknowledged",
+  "ratingDistribution": "Rating Distribution",
+  "reviews": "Reviews",
+  "employeeId": "Employee",
+  "reviewerId": "Reviewer",
+  "reviewPeriod": "Review Period",
+  "noReviews": "No performance reviews found."
+}

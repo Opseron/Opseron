@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stylelint/stylelint/main/docs/developer-guide/cli.md",
+  "rules": {
+    "color-no-hex": [true, { "severity": "error", "message": "Use --op-* CSS variables instead of hex colors" }],
+    "declaration-no-important": [true, { "severity": "warn", "message": "Avoid !important — use CSS layers or specificity instead" }],
+    "custom-property-pattern": "^op-",
+    "selector-disallowed-list": [
+      ["/var\\(--c-[a-z]/"],
+      { "message": "Legacy --c-* tokens are disallowed. Use --op-* equivalents.", "severity": "error" }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "frontend/shared/styles/slds-tokens.css",
+        "frontend/shared/ui-kit/tokens/*.css",
+        "frontend/shared/styles/components.css",
+        "frontend/shared/styles/global.css",
+        "frontend/shared/styles/utilities.css"
+      ],
+      "rules": {
+        "color-no-hex": null,
+        "custom-property-pattern": null
+      }
+    },
+    {
+      "files": [
+        "frontend/shared/styles/slds-tokens.css",
+        "frontend/shared/styles/components.css",
+        "frontend/shared/styles/global.css",
+        "frontend/shared/styles/utilities.css"
+      ],
+      "rules": {
+        "selector-disallowed-list": null
+      }
+    }
+  ]
+}

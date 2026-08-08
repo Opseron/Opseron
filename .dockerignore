@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# .dockerignore — Opseron
+#
+# Rules are evaluated top-to-bottom; later rules override earlier ones.
+# Goal: send the minimal context to the Docker daemon while keeping every file
+# that a Dockerfile COPY instruction actually needs.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Version control ───────────────────────────────────────────────────────────
+.git
+.github
+.gitignore
+
+# ── IDE / tooling ─────────────────────────────────────────────────────────────
+.vscode
+.kiro
+.agents
+.local
+.config
+
+# ── OS noise ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ── Build outputs (never send compiled artefacts as build context) ────────────
+**/dist
+**/build
+**/coverage
+**/.turbo
+
+# ── Dependency trees (Docker installs its own inside the image) ───────────────
+**/node_modules
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+**/*.log
+**/logs
+
+# ── Test artefacts ────────────────────────────────────────────────────────────
+tests
+**/*.test.ts
+**/*.spec.ts
+**/__tests__
+**/__mocks__
+
+# ── Sandbox artefacts ─────────────────────────────────────────────────────────
+artifacts
+
+# ── Secrets — never in build context ─────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Docs (not needed at runtime) ─────────────────────────────────────────────
+*.md
+!README.md
+
+# ── Docker files themselves (no need to embed them in the image) ──────────────
+**/Dockerfile
+**/Dockerfile.*
+docker-compose*.yml

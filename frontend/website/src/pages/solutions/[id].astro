@@ -1,0 +1,24 @@
+---
+import { contentFor } from "../../i18n/content";
+import { DEFAULT_LOCALE } from "../../i18n/locales";
+import PageShell from "../../components/pages/PageShell.astro";
+import SolutionBody from "../../components/pages/SolutionBody.astro";
+
+export function getStaticPaths() {
+  const ids = ["manufacturing", "distribution", "services", "retail"] as const;
+  return ids.map((id) => ({ params: { id }, props: { id } }));
+}
+
+const { id } = Astro.props as { id: "manufacturing" | "distribution" | "services" | "retail" };
+const locale = DEFAULT_LOCALE;
+const c = contentFor(locale);
+const seo = c.solutions[id];
+---
+
+<PageShell locale={locale} path={`/solutions/${id}`} seo={seo}>
+  <SolutionBody
+    locale={locale}
+    content={c}
+    id={id}
+  />
+</PageShell>

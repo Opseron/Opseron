@@ -1,0 +1,241 @@
+:root {
+  /* ── Brand identity ── */
+  --op-brand:        #0F172A;
+  --op-brand-dk:     #070B14;
+  --op-brand-lt:     #1E293B;
+  --op-brand-hover:  #1A2332;
+  --op-brand-text:   #FFFFFF;
+  --op-accent:       #0EA5A4;
+  --op-accent-dk:    #0891B2;
+  --op-accent-lt:    rgba(14, 165, 164, 0.10);
+  --op-accent-text:  #FFFFFF;
+  --op-accent-rgb:   14, 165, 164;
+
+  /* ── Semantic surface aliases ── */
+  --op-surface-canvas:    var(--op-bg);
+  --op-surface-workspace: var(--op-surface);
+  --op-surface-panel:     var(--op-surface);
+  --op-surface-raised:    var(--op-surface);
+  --op-surface-input:     var(--op-white);
+  --op-surface-sidebar:   var(--op-sidebar-bg);
+  --op-surface-topbar:    var(--op-surface);
+
+  /* ── Semantic text aliases ── */
+  --op-text-primary:   var(--op-text);
+  --op-text-secondary: var(--op-secondary);
+  --op-text-tertiary:  var(--op-muted);
+  --op-text-disabled:  var(--op-muted);
+  --op-text-inverse:   var(--op-text-inverse);
+  --op-text-link:      var(--op-accent);
+
+  /* ── Semantic action aliases ── */
+  --op-action-primary:       var(--op-accent);
+  --op-action-primary-hover: var(--op-accent-dk);
+  --op-action-danger:        var(--op-danger);
+  --op-action-danger-hover:  #DC2626;
+  --op-action-ghost:         transparent;
+  --op-action-ghost-hover:   var(--op-gray-100);
+  --op-action-disabled:      var(--op-muted);
+
+  /* ── Semantic status ── */
+  --op-success:      #10B981;
+  --op-success-bg:   rgba(16, 185, 129, 0.08);
+  --op-warning:      #F59E0B;
+  --op-warning-bg:   rgba(245, 158, 11, 0.08);
+  --op-danger:       #EF4444;
+  --op-danger-bg:    rgba(239, 68, 68, 0.08);
+  --op-danger-soft:  rgba(239, 68, 68, 0.05);
+  --op-danger-ring:  rgba(239, 68, 68, 0.20);
+  --op-info:         #3B82F6;
+  --op-info-bg:      rgba(59, 130, 246, 0.08);
+  --op-purple-bg:    rgba(124, 58, 237, 0.10);
+  --op-success-ring: rgba(16, 185, 129, 0.20);
+  --op-warning-ring: rgba(245, 158, 11, 0.20);
+  --op-info-ring:    rgba(59, 130, 246, 0.20);
+
+  /* ── Overlays & scrims ── */
+  --op-overlay:        rgba(15, 23, 42, 0.40);
+  --op-overlay-strong: rgba(15, 23, 42, 0.55);
+  --op-overlay-brand:  rgba(3, 45, 96, 0.45);
+
+  /* ── Shadow aliases for floating panels ── */
+  --op-shadow-modal:   0 20px 60px rgba(15, 23, 42, 0.20);
+  --op-shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.12);
+
+  /* ── Text on saturated backgrounds ── */
+  --op-text-on-accent: #FFFFFF;
+  --op-text-on-danger: #FFFFFF;
+  --op-text-on-brand:  #FFFFFF;
+
+  /* ── Surfaces & text ── */
+  --op-white:        #FFFFFF;
+  --op-bg:           #F8F9FA;
+  --op-surface:      #FFFFFF;
+  --op-border:       #E2E6ED;
+  --op-border-light: #EBEEF2;
+  --op-border-strong:#C8CDD6;
+  --op-muted:        #6B7280;
+  --op-secondary:    #374151;
+  --op-text:         #111827;
+  --op-text-inverse: #FFFFFF;
+
+  /* ── Sidebar ── */
+  --op-sidebar-bg:           #0F172A;
+  --op-sidebar-bg-hover:     rgba(255,255,255,0.06);
+  --op-sidebar-bg-active:    rgba(14,165,164,0.12);
+  --op-sidebar-text:         rgba(255,255,255,0.60);
+  --op-sidebar-text-active:  #0EA5A4;
+  --op-sidebar-border:       rgba(255,255,255,0.06);
+  --op-sidebar-width-exp:    240px;
+  --op-sidebar-width-coll:   72px;
+
+  /* ── Gray scale ── */
+  --op-gray-50:  #F9FAFB;
+  --op-gray-100: #F3F4F6;
+  --op-gray-200: #E5E7EB;
+  --op-gray-300: #D1D5DB;
+  --op-gray-400: #9CA3AF;
+  --op-gray-500: #6B7280;
+  --op-gray-600: #4B5563;
+  --op-gray-700: #374151;
+  --op-gray-800: #1F2937;
+  --op-gray-900: #111827;
+
+  /* ── Chart colors ── */
+  --op-chart-1:  #6366F1;
+  --op-chart-2:  #F97316;
+  --op-chart-3:  #8B5CF6;
+  --op-chart-4:  #EAB308;
+  --op-chart-5:  #22C55E;
+  --op-chart-6:  #EC4899;
+  --op-chart-7:  #14B8A6;
+
+  /* ── Integration brand colors ── */
+  --op-integration-microsoft:    #0078D4;
+  --op-integration-outlook:      #0067B8;
+  --op-integration-teams:        #5050BD;
+  --op-integration-salesforce:   #E01E5A;
+  --op-integration-slack:        #4A154B;
+  --op-integration-stripe:       #0088CC;
+  --op-integration-xero:         #0088CC;
+  --op-integration-discord:      #5865F2;
+  --op-integration-telegram:     #0088CC;
+  --op-integration-whatsapp:     #25D366;
+  --op-integration-gmail:        #EA4335;
+
+  /* ── Badge colors ── */
+  --op-badge-green:  #16A34A;
+  --op-badge-red:    #DC2626;
+  --op-badge-amber:  #D97706;
+  --op-badge-blue:   #2563EB;
+  --op-badge-gray:   #6B7280;
+  --op-badge-purple: #7C3AED;
+
+  /* ── Brand identity colors ── */
+  --op-brand-discord:   #5865F2;
+  --op-brand-telegram:  #0088CC;
+  --op-brand-whatsapp:  #25D366;
+  --op-brand-gmail:     #EA4335;
+  --op-brand-slack:     #4A154B;
+  --op-brand-salesforce: #00A1E0;
+  --op-brand-stripe:    #635BFF;
+  --op-brand-microsoft: #0078D4;
+  --op-brand-azure:     #0078D4;
+  --op-brand-outlook:   #0078D4;
+  --op-brand-teams:     #6264A7;
+
+  /* ── Badge backgrounds (tint) ── */
+  --op-badge-amber-bg: #FEF3C7;
+  --op-badge-green-bg: #F0FDF4;
+  --op-badge-blue-bg:  #EFF6FF;
+  --op-badge-red-bg:   #FEF0F0;
+  --op-badge-purple-bg:#F5F3FF;
+  --op-badge-gray-bg:  #F9FAFB;
+
+  /* ── Semantic spacing aliases ── */
+  --op-space-card:    var(--op-space-4);
+  --op-space-section: var(--op-space-6);
+  --op-space-panel:   var(--op-space-4);
+  --op-space-inset:   var(--op-space-4);
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --op-bg:           #0B1120;
+  --op-surface:      #111827;
+  --op-border:       #1F2937;
+  --op-border-light: #1F2937;
+  --op-border-strong:#374151;
+  --op-muted:        #6B7280;
+  --op-secondary:    #9CA3AF;
+  --op-text:         #E5E7EB;
+  --op-brand:        #1E293B;
+  --op-brand-lt:     #273548;
+  --op-accent:       #0EA5A4;
+  --op-accent-lt:    rgba(14,165,164,0.10);
+  --op-sidebar-bg:   #070B14;
+  --op-sidebar-bg-hover: rgba(255,255,255,0.05);
+
+  --op-chart-1:  #818CF8;
+  --op-chart-2:  #FB923C;
+  --op-chart-3:  #A78BFA;
+  --op-chart-4:  #FDE047;
+  --op-chart-5:  #4ADE80;
+  --op-chart-6:  #F472B6;
+  --op-chart-7:  #2DD4BF;
+
+  /* ── Integration brand colors (dark mode) ── */
+  --op-integration-microsoft:    #60A5FA;
+  --op-integration-outlook:      #60A5FA;
+  --op-integration-teams:        #8B8CFF;
+  --op-integration-salesforce:   #F87171;
+  --op-integration-slack:        #D8B4FE;
+  --op-integration-stripe:       #60A5FA;
+  --op-integration-xero:         #60A5FA;
+  --op-integration-discord:      #818CF8;
+  --op-integration-telegram:     #60A5FA;
+  --op-integration-whatsapp:     #4ADE80;
+  --op-integration-gmail:        #F87171;
+}
+
+/* ── Night-shift mode ── */
+[data-theme="night-shift"] {
+  --op-bg:           #0B1120;
+  --op-surface:      #111827;
+  --op-border:       #1F2937;
+  --op-border-light: #1F2937;
+  --op-border-strong:#374151;
+  --op-muted:        #6B7280;
+  --op-secondary:    #9CA3AF;
+  --op-text:         #E5E7EB;
+  --op-brand:        #1E293B;
+  --op-brand-lt:     #273548;
+  --op-accent:       #0EA5A4;
+  --op-accent-lt:    rgba(14,165,164,0.12);
+  --op-success:      #34D399;
+  --op-warning:      #FBBF24;
+  --op-danger:       #F87171;
+  --op-info:         #60A5FA;
+  --op-sidebar-bg:   #070B14;
+
+  --op-chart-1:  #818CF8;
+  --op-chart-2:  #FB923C;
+  --op-chart-3:  #A78BFA;
+  --op-chart-4:  #FDE047;
+  --op-chart-5:  #4ADE80;
+  --op-chart-6:  #F472B6;
+  --op-chart-7:  #2DD4BF;
+
+  /* ── Integration brand colors (night-shift) ── */
+  --op-integration-microsoft:    #60A5FA;
+  --op-integration-outlook:      #60A5FA;
+  --op-integration-teams:        #8B8CFF;
+  --op-integration-salesforce:   #F87171;
+  --op-integration-slack:        #D8B4FE;
+  --op-integration-stripe:       #60A5FA;
+  --op-integration-xero:         #60A5FA;
+  --op-integration-discord:      #818CF8;
+  --op-integration-telegram:     #60A5FA;
+  --op-integration-whatsapp:     #4ADE80;
+  --op-integration-gmail:        #F87171;
+}

@@ -1,0 +1,7 @@
+Subject: Your quotation {{quoteNumber}} from Opseron
+Hello{{#if customerName}} {{customerName}}{{/if}},
+Thank you for your interest in Opseron. Your quotation is ready for review — please find the PDF attached.
+Quote Number: {{quoteNumber}}
+Total: {{currency}} {{total}}
+{{#if validUntil}}Valid Until: {{validUntil}}{{/if}}
+{{#if quoteUrl}}You can also view it online here: {{quoteUrl}}{{/if}}

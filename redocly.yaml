@@ -1,0 +1,10 @@
+extends:
+  - recommended
+
+rules:
+  operation-4xx-response: off
+  operation-operationId: warn
+  no-identical-paths: off
+  path-not-include-query: warn
+  no-unused-components: warn
+  no-ambiguous-paths: warn

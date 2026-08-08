@@ -1,0 +1,123 @@
+image:
+  registry: ghcr.io
+  tag: latest
+
+github:
+  org: your-org
+
+services:
+  api-gateway:
+    port: 3000
+    hasDb: false
+    hasRedis: false
+    replicas: 2
+  auth-service:
+    port: 3001
+    hasDb: true
+    hasRedis: false
+    replicas: 1
+  sales-svc:
+    port: 3003
+    hasDb: true
+    hasRedis: false
+    replicas: 1
+  operations-svc:
+    port: 3007
+    hasDb: true
+    hasRedis: true
+    replicas: 1
+  platform-svc:
+    port: 3009
+    hasDb: true
+    hasRedis: true
+    replicas: 1
+  people-svc:
+    port: 3010
+    hasDb: true
+    hasRedis: true
+    replicas: 1
+  finance-svc:
+    port: 3015
+    hasDb: true
+    hasRedis: false
+    replicas: 1
+  launcher-service:
+    port: 3027
+    hasDb: true
+    hasRedis: false
+    replicas: 1
+  service-service:
+    port: 3028
+    hasDb: true
+    hasRedis: false
+    replicas: 1
+  shell:
+    port: 80
+    hasDb: false
+    hasRedis: false
+    replicas: 2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+hpa:
+  minReplicas: 1
+  maxReplicas: 5
+  cpuTargetUtilization: 70
+
+ingress:
+  host: opseron.example.com
+  tls:
+    enabled: false
+    secretName: opseron-tls
+
+loki-stack:
+  enabled: true
+  grafana:
+    enabled: true
+  prometheus:
+    enabled: true
+
+# Secrets are rendered by templates/secret.yaml (b64enc) into per-service
+# Kubernetes Secrets. Defaults are empty on purpose — never put real values
+# here. Production: keep real values in a SOPS-encrypted values file
+# (values-prod.sops.yaml, decrypted with sops at deploy time — see README.md).
+secrets:
+  api-gateway:
+    jwtSecret: ""
+  auth-service:
+    databaseUrl: ""
+    jwtSecret: ""
+  sales-svc:
+    databaseUrl: ""
+    jwtSecret: ""
+  operations-svc:
+    databaseUrl: ""
+    jwtSecret: ""
+    redisUrl: ""
+  platform-svc:
+    databaseUrl: ""
+    jwtSecret: ""
+    redisUrl: ""
+    s3AccessKeyId: ""
+    s3SecretAccessKey: ""
+  people-svc:
+    databaseUrl: ""
+    jwtSecret: ""
+    redisUrl: ""
+    smtpPass: ""
+  finance-svc:
+    databaseUrl: ""
+    jwtSecret: ""
+  launcher-service:
+    databaseUrl: ""
+    jwtSecret: ""
+  service-service:
+    databaseUrl: ""
+    jwtSecret: ""
+  shell: {}

@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import { contentFor } from "../../i18n/content";
+import type { Locale } from "../../i18n/locales";
+import { LOCALES, DEFAULT_LOCALE } from "../../i18n/locales";
+import PageShell from "../../components/pages/PageShell.astro";
+import BlogIndexBody from "../../components/pages/BlogIndexBody.astro";
+
+export function getStaticPaths() {
+  return LOCALES.filter((l) => l.code !== DEFAULT_LOCALE).map((l) => ({
+    params: { locale: l.code },
+    props: { locale: l.code },
+  }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const c = contentFor(locale);
+const posts = (await getCollection("blog", ({ data }) => data.lang === locale)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<PageShell locale={locale} path="/blog" seo={c.blogIndex}>
+  <BlogIndexBody
+    locale={locale}
+    content={c}
+    posts={posts}
+  />
+</PageShell>

@@ -1,0 +1,33 @@
+{
+  "failedAttempt": "{{attemptsRemaining}} attempts remaining",
+  "fullLoginFailed": "Full login failed",
+  "currentTime": "Current time",
+  "currentDate": "Current date",
+  "pinPlaceholder": "Enter PIN",
+  "unlockButton": "Unlock",
+  "noPinConfigured": "No lock screen PIN configured.",
+  "fullLoginPrompt": "PIN failed too many times. Sign in with your password.",
+  "signOutLink": "Sign out instead",
+  "forgotPin": "Forgot PIN?",
+  "forgotPinTitle": "PIN Reset Requested",
+  "forgotPinMessage": "A reset request has been sent to your manager/admin. You'll receive an email when the PIN is reset.",
+  "forgotPinSent": "Reset request sent",
+  "forgotPinFailed": "Failed to send reset request",
+  "forgotPinSubmit": "Submit Request",
+  "backToPin": "Back to PIN entry",
+  "settings": {
+    "pinSaved": "Lock screen PIN saved",
+    "cardTitle": "Lock Screen",
+    "setPin": "Set PIN",
+    "pinMismatch": "PIN values do not match",
+    "pinStatus": "PIN status",
+    "pinSetValue": "set",
+    "pinNotSetValue": "not set",
+    "autoLockEnabled": "Enable auto-lock",
+    "autoLockTimeout": "Auto-lock timeout",
+    "autoLockDisabled": "Disabled",
+    "minutes": "{{count}} minutes",
+    "lockNow": "Lock Now",
+    "alreadyLocked": "Screen is already locked"
+  }
+}

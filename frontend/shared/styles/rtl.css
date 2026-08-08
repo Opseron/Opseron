@@ -1,0 +1,50 @@
+/**
+ * RTL / Bidirectional layout support
+ * Uses CSS logical properties for direction-agnostic layouts.
+ */
+
+[dir="rtl"] {
+  --text-align-start: right;
+  --text-align-end: left;
+}
+
+[dir="ltr"] {
+  --text-align-start: left;
+  --text-align-end: right;
+}
+
+/* Flip flex direction for RTL in navigation elements */
+[dir="rtl"] .global-module-nav {
+  flex-direction: row-reverse;
+}
+
+/* Sidebar positioning for RTL */
+[dir="rtl"] .app-layout .sidebar {
+  right: 0;
+  left: auto;
+}
+
+/* Logical margin/padding helpers */
+[dir="rtl"] .ms-auto { margin-inline-start: auto; }
+[dir="rtl"] .me-auto { margin-inline-end: auto; }
+
+/* Text alignment using logical properties */
+[dir="rtl"] .text-start { text-align: right; }
+[dir="rtl"] .text-end   { text-align: left; }
+
+/* Icon and chevron flipping for directional icons */
+[dir="rtl"] .icon-directional {
+  transform: scaleX(-1);
+}
+
+/* Form inputs */
+[dir="rtl"] .form-input,
+[dir="rtl"] .form-select {
+  text-align: right;
+}
+
+/* Dropdown menus */
+[dir="rtl"] .dropdown-menu {
+  right: 0;
+  left: auto;
+}

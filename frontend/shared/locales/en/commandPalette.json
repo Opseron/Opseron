@@ -1,0 +1,13 @@
+{
+  "navigate": "Navigate",
+  "actions": "Actions",
+  "system": "System",
+  "dialogAria": "Command palette",
+  "searchPlaceholder": "Search actions, pages, settings...",
+  "searchInputAria": "Search commands",
+  "resultsAria": "Command results",
+  "searchFor": "Search For",
+  "noResults": "No commands found",
+  "open": "open",
+  "close": "close"
+}

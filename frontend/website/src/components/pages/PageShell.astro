@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import { contentFor } from "../../i18n/content";
+import type { Locale } from "../../i18n/locales";
+import type { SeoMeta } from "../../i18n/types";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  seo: SeoMeta;
+}
+
+const { locale, path, seo } = Astro.props;
+const c = contentFor(locale);
+---
+
+<Base
+  locale={locale}
+  content={c}
+  path={path}
+  title={seo.title}
+  description={seo.description}
+  ogTitle={seo.ogTitle}
+  ogDesc={seo.ogDesc}
+>
+  <slot />
+</Base>

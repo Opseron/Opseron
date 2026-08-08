@@ -1,0 +1,175 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import type { Locale } from "../i18n/locales";
+import { LOCALES, SITE, localeInfo } from "../i18n/locales";
+import type { SiteContent } from "../i18n/types";
+import { canonicalUrl, localizedPath } from "../utils/url";
+
+export interface Props {
+  locale: Locale;
+  content: SiteContent;
+  /** locale-agnostic path for canonical/hreflang, e.g. "/" or "/platform" */
+  path: string;
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDesc?: string;
+  ogImage?: string;
+  /** Extra JSON-LD blocks appended to the default Organization/WebSite */
+  structuredData?: Record<string, unknown>[];
+  bodyClass?: string;
+}
+
+const {
+  locale,
+  content,
+  path,
+  title,
+  description,
+  ogTitle,
+  ogDesc,
+  ogImage,
+  structuredData = [],
+  bodyClass = "",
+} = Astro.props;
+
+const info = localeInfo(locale);
+const url = canonicalUrl(locale, path);
+const finalTitle = title ?? `${SITE.name} — ${content.home.title.split("—")[0].trim()}`;
+const finalDesc = description ?? content.home.description;
+const og = ogImage ?? `/og/${locale}/home.png`;
+const page = localizedPath(locale, path);
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE.legalName,
+  url: SITE.url,
+  email: SITE.email,
+  logo: `${SITE.url}/og/en/logo.png`,
+  sameAs: [SITE.repoUrl],
+};
+
+const webLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: info.bcp47,
+  publisher: { "@id": `${SITE.url}#organization` },
+};
+
+const softwareLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Opseron",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: {
+    "@type": "Offer",
+    price: "25",
+    priceCurrency: "USD",
+  },
+  description: "Opseron unifies ERP, CRM, MRP, HRM, SCM and BI on a single platform.",
+  url: SITE.url,
+};
+
+const alternates = LOCALES.map((l) => ({
+  rel: "alternate",
+  hreflang: localeInfo(l.code).bcp47,
+  href: canonicalUrl(l.code, path),
+}));
+---
+
+<!doctype html>
+<html lang={info.bcp47} dir={info.dir} data-theme="marketing-dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{finalTitle}</title>
+    <meta name="description" content={finalDesc} />
+    <link rel="canonical" href={url} />
+
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl("en", path)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={ogTitle ?? finalTitle} />
+    <meta property="og:description" content={ogDesc ?? finalDesc} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={`${SITE.url}${og}`} />
+    <meta property="og:locale" content={info.bcp47} />
+    {alternates.map((a) => <meta property="og:locale:alternate" content={localeInfo(a.hreflang as Locale).bcp47} />)}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle ?? finalTitle} />
+    <meta name="twitter:description" content={ogDesc ?? finalDesc} />
+    <meta name="twitter:image" content={`${SITE.url}${og}`} />
+
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b1220" />
+
+    <link rel="icon" type="image/png" href="/Logo-256.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — ${content.blogIndex.title.split("|")[0].trim()}`} href="/rss.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify([orgLd, webLd, softwareLd, ...structuredData])} />
+  </head>
+  <body class:list={[bodyClass]}>
+    <a class="skip-link" href="#main">{content.ui.common.skipToContent}</a>
+    <Header locale={locale} ui={content.ui} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} ui={content.ui} path={path} />
+
+    <script>
+      // IntersectionObserver-driven reveals (respects prefers-reduced-motion in CSS)
+      const els = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                (e.target as HTMLElement).dataset.reveal = "true";
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => ((el as HTMLElement).dataset.reveal = "true"));
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    background: var(--op-ink);
+    color: var(--op-bg);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transform: translateY(-150%);
+    transition: transform var(--op-dur-quick);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  main {
+    min-height: 60vh;
+  }
+</style>

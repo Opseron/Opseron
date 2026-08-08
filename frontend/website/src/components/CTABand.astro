@@ -1,0 +1,84 @@
+---
+import type { CTA } from "../i18n/types";
+import { localizedPath } from "../utils/url";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  locale: Locale;
+  kicker?: string;
+  titleA?: string;
+  titleEm?: string;
+  titleB?: string;
+  title?: string;
+  sub?: string;
+  primary: CTA;
+  secondary?: CTA;
+}
+
+const { locale, kicker, titleA, titleEm, titleB, title, sub, primary, secondary } = Astro.props;
+const href = (c: CTA) => localizedPath(locale, c.href);
+---
+
+<section class="cta-band op-section op-row" data-reveal>
+  <div class="op-container op-column cta-band__inner">
+    {kicker && <p class="op-kicker cta-band__kicker">{kicker}</p>}
+    {titleA ? (
+      <h2 class="cta-band__title">
+        <span>{titleA}</span>
+        {titleEm && <span class="cta-band__em">{titleEm}</span>}
+        {titleB && <span> {titleB}</span>}
+      </h2>
+    ) : (
+      <h2 class="cta-band__title">{title}</h2>
+    )}
+    {sub && <p class="cta-band__sub">{sub}</p>}
+    <div class="cta-band__actions">
+      <a class="op-btn op-btn--primary" href={href(primary)}>{primary.label}</a>
+      {secondary && (
+        <a class="op-btn op-btn--ghost" href={href(secondary)}>{secondary.label}</a>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    overflow: hidden;
+    background: var(--op-dark);
+    border-block: 1px solid var(--op-hairline);
+  }
+
+  .cta-band__inner {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .cta-band__title {
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 400;
+    max-width: 18ch;
+  }
+
+  .cta-band__em {
+    color: var(--op-accent);
+    font-style: normal;
+    font-weight: inherit;
+  }
+
+  .cta-band__sub {
+    max-width: 42rem;
+    color: var(--op-ink-2);
+    font-size: 1.0625rem;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.875rem;
+  }
+</style>

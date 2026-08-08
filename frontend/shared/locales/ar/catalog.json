@@ -1,0 +1,11 @@
+{
+  "title": "كتالوج المنتجات",
+  "products": "المنتجات",
+  "skus": "وحدات SKU",
+  "skuCode": "رمز SKU",
+  "pricingTiers": "مستويات التسعير",
+  "bulkImport": "استيراد جماعي",
+  "bulkExport": "تصدير جماعي",
+  "productDetail": "تفاصيل المنتج",
+  "variants": "المتغيرات"
+}

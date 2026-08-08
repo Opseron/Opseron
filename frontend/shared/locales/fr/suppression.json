@@ -1,0 +1,6 @@
+{
+  "addedToSuppression": "Added To Suppression",
+  "failedToAdd": "Failed to add address. It may already be suppressed.",
+  "validEmailRequired": "Please enter a valid email address.",
+  "addToList": "Add to Suppression List"
+}

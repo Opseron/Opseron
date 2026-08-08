@@ -1,0 +1,341 @@
+Opseron — CE QUE LE SYSTEME FAIT
+====================================
+Document de briefing pour documentation commerciale et technique
+Marché cible : Entreprises mid-market et enterprise, à l'échelle mondiale (Maroc comme marché d'ancrage initial)
+Positionnement : Concurrent direct de Salesforce, SAP, Odoo, Microsoft Dynamics
+
+
+CE QU'EST Opseron EN UNE PHRASE
+------------------------------------
+Opseron est une plateforme de gestion d'entreprise complète qui permet à une
+organisation de gérer l'intégralité de ses opérations commerciales, financières,
+humaines et industrielles depuis un seul endroit, sans avoir besoin d'acheter ou
+de connecter plusieurs logiciels séparés.
+
+
+LE PROBLÈME QU'IL RÉSOUT
+--------------------------
+Aujourd'hui, une entreprise de taille moyenne utilise en moyenne 8 à 12
+outils différents qui ne se parlent pas entre eux : un logiciel de comptabilité,
+un CRM pour les ventes, un outil RH, un logiciel de gestion de stock, une
+plateforme d'emailing, un outil de ticketing pour le support client, des feuilles
+Excel pour faire le lien entre tout ça. Résultat : les données sont éparpillées,
+les équipes perdent du temps à ressaisir les mêmes informations, les décisions
+sont prises sur des données incomplètes ou obsolètes, et le coût total de tous
+ces abonnements est élevé.
+
+Opseron remplace tout ça par une seule plateforme unifiée.
+
+
+CE QUE LE SYSTÈME FAIT CONCRÈTEMENT
+--------------------------------------
+
+1. GESTION COMMERCIALE ET VENTES
+   - Capture et qualification des prospects (leads) venant de n'importe quelle
+     source : site web, appel téléphonique, email, événement, réseaux sociaux
+   - Suivi du pipeline commercial avec toutes les étapes de la vente, de la
+     première prise de contact jusqu'à la signature
+   - Génération automatique de devis professionnels avec calcul des prix,
+     remises, taxes et marges
+   - Signature électronique des devis directement depuis la plateforme
+   - Suivi de qui a ouvert le devis, quand, depuis quel pays, combien de temps
+   - Approbation automatique des devis qui dépassent un certain montant
+   - Prévisions de ventes avec probabilités de clôture par commercial et par période
+
+2. GESTION DE LA RELATION CLIENT (CRM)
+   - Fiche complète de chaque client avec tout l'historique des interactions
+   - Score de santé de chaque client calculé automatiquement : est-ce qu'il
+     risque de partir ? Est-il satisfait ? A-t-il des impayés ?
+   - Enquêtes de satisfaction (NPS) envoyées automatiquement aux bons moments
+   - Recommandations générées par l'intelligence artificielle : quelle action
+     faire en priorité pour ne pas perdre ce client ?
+   - Découpage du portefeuille clients par territoire géographique ou sectoriel
+
+3. MARKETING ET GÉNÉRATION DE DEMANDE
+   - Création et envoi de campagnes email avec suivi complet : qui a ouvert,
+     qui a cliqué, qui s'est désabonné
+   - Tests A/B automatiques pour trouver le meilleur message
+   - Scoring automatique des prospects : le système calcule un score pour chaque
+     prospect en fonction de son comportement et de son profil, et alerte
+     l'équipe commerciale quand un prospect est prêt à être contacté
+   - Séquences d'automatisation : si un prospect télécharge un document, il
+     reçoit automatiquement une série d'emails personnalisés dans les jours suivants
+   - Gestion des listes de suppression pour la conformité RGPD/CNDP
+
+4. COMPTABILITÉ ET FINANCE
+   - Plan comptable complet avec toutes les écritures comptables
+   - Facturation clients et suivi des paiements
+   - Gestion des factures fournisseurs et des paiements à effectuer
+   - Rapprochement bancaire automatique
+   - Gestion des immobilisations et calcul automatique des amortissements
+   - Budgets annuels avec suivi en temps réel de l'écart entre prévu et réalisé
+   - Notes de frais des employés avec circuit d'approbation
+   - Gestion multi-devises avec taux de change configurables
+   - Écritures récurrentes automatiques (loyers, abonnements, etc.)
+   - Centres de coût et de profit pour analyser la rentabilité par département
+     ou par projet
+
+5. RESSOURCES HUMAINES ET PAIE
+   - Dossier complet de chaque employé avec contrat, poste, manager, historique
+   - Gestion des congés : demande, approbation, soldes, règles d'acquisition
+   - Suivi des présences et des heures travaillées
+   - Calcul automatique de la paie avec toutes les cotisations et déductions
+   - Génération des bulletins de paie
+   - Recrutement : publication des offres, suivi des candidatures, pipeline
+     d'entretiens, conversion en dossier employé à l'embauche
+   - Évaluations de performance et objectifs individuels
+   - Gestion des avantages sociaux
+
+6. ACHATS ET GESTION DES STOCKS
+   - Demandes d'achat avec circuit d'approbation
+   - Appels d'offres envoyés à plusieurs fournisseurs simultanément avec
+     comparaison automatique des offres reçues
+   - Bons de commande avec suivi des livraisons partielles
+   - Gestion des stocks dans plusieurs entrepôts avec emplacements précis
+   - Traçabilité complète par numéro de lot ou numéro de série
+   - Calcul automatique du coût réel des stocks (méthode FIFO)
+   - Intégration des frais de transport et de douane dans le coût des produits
+   - Prévisions de demande pour anticiper les ruptures de stock
+   - Évaluation périodique des fournisseurs sur la qualité, les délais et les prix
+
+7. PRODUCTION ET FABRICATION
+   - Nomenclatures de fabrication : liste de tous les composants nécessaires
+     pour fabriquer un produit, avec les quantités exactes
+   - Ordres de fabrication avec planification des ressources et des machines
+   - Suivi en temps réel de l'avancement de la production
+   - Contrôle qualité à chaque étape avec gestion des non-conformités
+   - Calcul automatique des besoins en matières premières en fonction des
+     commandes clients à livrer
+   - Détection des conflits de capacité avant qu'ils ne deviennent des problèmes
+
+8. GESTION DE PROJETS
+   - Projets avec jalons, tâches, dépendances entre tâches
+   - Suivi du temps passé par chaque membre de l'équipe
+   - Budget projet avec suivi des coûts réels vs prévus
+   - Calcul de la rentabilité de chaque projet
+   - Conversion automatique d'une opportunité commerciale gagnée en projet
+
+9. SUPPORT CLIENT ET SERVICE APRÈS-VENTE
+   - Gestion des tickets de support avec niveaux de priorité
+   - Engagements de service (SLA) : le système alerte automatiquement si un
+     ticket risque de dépasser le délai de réponse garanti
+   - Escalade automatique vers le bon responsable si nécessaire
+   - Portail client : le client peut soumettre et suivre ses tickets sans avoir
+     un compte dans le système
+   - Base de connaissances interne et externe avec recherche intelligente
+   - Le système suggère automatiquement des articles de la base de connaissances
+     pour aider à résoudre un ticket
+
+10. INTELLIGENCE ARTIFICIELLE INTÉGRÉE
+    - L'IA analyse en permanence les données de l'entreprise et génère des
+      alertes proactives : tel client risque de partir, tel stock va manquer
+      dans 3 semaines, telle opportunité commerciale a peu de chances d'aboutir
+    - Pour chaque opportunité commerciale, l'IA recommande la prochaine action
+      à faire, le meilleur moment pour relancer, et les arguments à utiliser
+    - L'IA peut rédiger des emails, des propositions commerciales, des résumés
+      de réunions, et expliquer des anomalies dans les données
+    - Compatible avec les principaux fournisseurs d'IA du marché
+
+11. AUTOMATISATION DES PROCESSUS
+    - Création de workflows automatiques sans écrire de code : si une facture
+      est en retard de paiement, envoyer automatiquement une relance et créer
+      une tâche pour le commercial
+    - Déclencheurs configurables : stock bas, contrat à renouveler, SLA violé,
+      prospect qualifié, paie traitée
+    - Historique complet de chaque automatisation exécutée
+
+12. CONFORMITÉ ET PROTECTION DES DONNÉES
+    - Gestion des droits des personnes selon la loi marocaine (CNDP/Loi 09-08)
+      et le RGPD européen
+    - Journal d'audit immuable : toute action sensible est enregistrée de façon
+      permanente et ne peut pas être modifiée ou supprimée
+    - Gestion des risques opérationnels, financiers et légaux
+    - Registre des traitements de données personnelles
+
+13. INTÉGRATIONS ET OUVERTURE
+    - Connexion native avec Slack, Stripe, Xero, Microsoft 365, Outlook
+    - API ouverte pour connecter n'importe quel autre système
+    - Webhooks : le système peut notifier automatiquement des applications
+      externes quand quelque chose se passe
+    - Système de plugins pour étendre les fonctionnalités
+
+14. RAPPORTS ET ANALYTICS
+    - Tableaux de bord en temps réel pour chaque département
+    - Indicateurs clés de performance (KPIs) pour les ventes, la finance,
+      la production, le support
+    - Exports en PDF et Excel
+    - Rapports croisés entre modules : rentabilité client = ventes + projets
+      + support + coûts
+
+
+CE QUI REND Opseron DIFFÉRENT
+----------------------------------
+
+TOUT EST CONNECTÉ SANS CONFIGURATION
+Quand un devis est accepté par un client, une commande est créée automatiquement.
+Quand la commande est livrée, la facture est générée automatiquement. Quand la
+facture est payée, l'écriture comptable est créée automatiquement. Quand un
+employé est recruté, son dossier RH est créé automatiquement. Aucune ressaisie,
+aucune intégration à configurer, aucun risque d'erreur entre les systèmes.
+
+NOTIFICATIONS EN TEMPS RÉEL
+Quand quelque chose se passe dans le système, tous les utilisateurs concernés
+sont notifiés instantanément, sans avoir besoin de rafraîchir leur écran.
+Si deux personnes modifient le même enregistrement en même temps, le système
+détecte le conflit et propose une résolution.
+
+PLUSIEURS ENTREPRISES, UNE SEULE PLATEFORME
+Un groupe avec plusieurs filiales peut gérer toutes ses entités depuis la même
+plateforme, avec des données complètement isolées entre chaque entité.
+Un distributeur peut gérer plusieurs clients sur la même infrastructure.
+
+DÉPLOIEMENT EN MOINS DE 24 HEURES
+Contrairement à SAP qui prend 6 à 18 mois à déployer, ou Salesforce qui nécessite
+des mois de configuration, Opseron est opérationnel en moins d'une journée.
+
+ADAPTÉ AU MARCHÉ MAROCAIN
+Interface disponible en arabe (avec écriture de droite à gauche), en français
+et en anglais. Gestion native du dirham marocain. Fiscalité marocaine intégrée
+(TVA 20%, 14%, 10%, 7%, IS, IR, CNSS, AMO). Conformité avec la loi marocaine
+de protection des données (CNDP). Possibilité d'héberger les données sur une
+infrastructure basée au Maroc.
+
+
+POUR QUI EST Opseron
+-------------------------
+
+SECTEURS PRIORITAIRES AU MAROC
+- Distribution et commerce de gros
+- Industrie manufacturière (textile, agroalimentaire, métallurgie, électronique)
+- BTP et promotion immobilière
+- Services professionnels (cabinets de conseil, agences, ESN)
+- Retail et e-commerce
+- Logistique et transport
+- Secteur pharmaceutique et médical
+- Télécommunications et IT
+
+TAILLE D'ENTREPRISE CIBLE
+- PME en croissance : 20 à 200 employés, qui ont dépassé les limites d'Excel
+  et des logiciels de comptabilité basiques
+- ETI et groupes familiaux : 200 à 1000 employés, multi-sites, qui ont besoin
+  de consolider leurs données et leur gouvernance
+- Startups et scale-ups : entreprises nativement digitales qui veulent un
+  système scalable dès le départ
+
+PROFILS DÉCIDEURS
+- Directeur Général ou PDG qui veut une vision unifiée de son entreprise
+- Directeur Financier qui veut une comptabilité fiable et des rapports en temps réel
+- Directeur Commercial qui veut suivre son pipeline et ses équipes
+- Directeur des Opérations qui veut optimiser les achats, la production et les stocks
+- DRH qui veut automatiser la paie et la gestion des talents
+- DSI qui veut réduire le nombre de systèmes à maintenir
+
+
+COMPARAISON AVEC LES CONCURRENTS
+----------------------------------
+
+SALESFORCE
+- Salesforce est uniquement un CRM. Il ne fait pas la comptabilité, pas la
+  production, pas les RH, pas les achats. Pour avoir ces fonctionnalités, il
+  faut acheter des modules supplémentaires très coûteux ou intégrer d'autres
+  logiciels. Le coût pour une équipe de 50 personnes dépasse 150 000 euros par an.
+  Opseron fait tout ça pour moins de 20 000 euros par an.
+
+SAP S/4HANA
+- SAP est la référence mondiale pour les grandes entreprises, mais il est
+  inaccessible pour les PME. Un déploiement SAP coûte entre 500 000 et
+  5 000 000 euros, prend 6 à 18 mois, et nécessite des consultants spécialisés
+  qui facturent 3 000 à 5 000 euros par jour. Opseron offre les mêmes
+  fonctionnalités pour une fraction du coût, déployable en moins de 24 heures.
+
+ODOO
+- Odoo est le concurrent le plus proche en termes de vision (suite intégrée),
+  mais il montre ses limites au-delà de 200 utilisateurs simultanés. Il n'a pas
+  d'intelligence artificielle native. Il n'a pas de notifications en temps réel.
+  Son support de l'arabe est partiel. Et son modèle de licence devient complexe
+  et coûteux dès qu'on a besoin de personnalisations.
+
+MICROSOFT DYNAMICS
+- Microsoft Dynamics est fortement lié à l'écosystème Microsoft (Azure, Office
+  365). Il est coûteux, complexe à déployer, et peu adapté aux spécificités du
+  marché marocain.
+
+HUBSPOT
+- HubSpot est uniquement un outil marketing et CRM. Il ne fait pas la
+  comptabilité, pas la production, pas les RH. Il est conçu pour le marché
+  américain et n'a aucune adaptation pour le Maroc.
+
+
+DONNÉES DE MARCHÉ VÉRIFIÉES
+-----------------------------
+
+Marché ICT Maroc 2025 : 6,95 milliards USD (Mordor Intelligence, 2025)
+Croissance annuelle du marché ICT 2026-2031 : 6,37% par an (Mordor Intelligence)
+Investissement gouvernemental Maroc Digital 2030 : 11 milliards MAD d'ici 2026
+Internautes au Maroc en janvier 2025 : 35,3 millions (DataReportal 2025)
+Pénétration internet au Maroc : 92,2% (DataReportal 2025)
+Connexions mobiles actives : 54,9 millions (DataReportal 2025)
+Membres de la CGEM (PME marocaines) : plus de 90 000 (CGEM, mars 2026)
+PME marocaines n'exploitant que 20-30% de leur CRM : 70-80% (Claro Digi, 2025)
+Insolvabilités d'entreprises au Maroc en 2024 : plus de 40 000 (Frontier Africa)
+PIB du Maroc en 2024 : 160,6 milliards USD (Banque Mondiale)
+
+Tarifs concurrents vérifiés (sources officielles 2025-2026) :
+- Salesforce Sales Cloud Enterprise : 165 USD par utilisateur par mois
+  (hausse de 6% appliquée en août 2025, source : redresscompliance.com)
+- SAP S/4HANA Cloud Advanced : 150 à 180 USD par utilisateur par mois
+  (source : sap.com, ERP Research 2026)
+- Odoo Standard (tous modules) : 31 USD par utilisateur par mois
+  (source : odoo.com, ERP Research 2026)
+- Microsoft Dynamics 365 Business Central Premium : 110 USD par utilisateur
+  par mois depuis novembre 2025 (source : microsoft.com)
+- HubSpot Sales Hub Professional : 100 USD par utilisateur par mois
+  (source : hubspot.com)
+- Opseron Business (tous modules) : 35 USD par utilisateur par mois
+
+
+CE QUE LA DOCUMENTATION DOIT COUVRIR
+---------------------------------------
+
+La documentation finale doit être un document de référence de niveau
+"billion dollar company" couvrant les sections suivantes :
+
+1. RÉSUMÉ EXÉCUTIF
+   Proposition de valeur, chiffres clés, positionnement marché
+
+2. ANALYSE DU MARCHÉ MAROCAIN
+   Taille du marché, croissance, stratégie Maroc Digital 2030, tissu
+   entrepreneurial, obstacles à la digitalisation, opportunités sectorielles
+
+3. ANALYSE CONCURRENTIELLE DÉTAILLÉE
+   Comparaison fonctionnelle et tarifaire avec Salesforce, SAP, Odoo,
+   Microsoft Dynamics, HubSpot. Coût total de possession sur 3 ans.
+   Positionnement stratégique de Opseron.
+
+4. DESCRIPTION FONCTIONNELLE COMPLÈTE
+   Ce que fait chaque module, quel problème il résout, quelle valeur il apporte,
+   quel concurrent il remplace et à quel coût
+
+5. ANALYSE DES CLIENTS POTENTIELS
+   Profils détaillés des acheteurs cibles au Maroc, secteurs prioritaires,
+   taille d'entreprise, douleurs spécifiques, critères de décision
+
+6. MODÈLE ÉCONOMIQUE ET TARIFICATION
+   Plans tarifaires, coût en MAD et USD, ROI estimé, comparaison TCO,
+   services additionnels
+
+7. AVANTAGES COMPÉTITIFS
+   Ce que Opseron fait que les concurrents ne font pas, ou font moins bien
+
+8. FEUILLE DE ROUTE
+   Ce qui est disponible aujourd'hui, ce qui arrive dans les 12 prochains mois
+
+9. CONFORMITÉ ET SÉCURITÉ
+   Conformité CNDP (loi marocaine), protection des données, audit, sécurité
+
+10. PROGRAMME PARTENAIRES
+    Comment les intégrateurs, consultants et revendeurs peuvent travailler
+    avec Opseron au Maroc
+
+
+FIN DU DOCUMENT DE BRIEFING

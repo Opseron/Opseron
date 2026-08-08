@@ -1,0 +1,20 @@
+{
+  "required": "Pflichtfeld",
+  "optional": "Optional",
+  "selectPlaceholder": "Option auswählen…",
+  "enterValue": "Wert eingeben…",
+  "searchPlaceholder": "Suchen…",
+  "noOptions": "Keine Optionen verfügbar",
+  "invalidEmail": "Ungültige E-Mail-Adresse",
+  "passwordMismatch": "Passwörter stimmen nicht überein",
+  "fieldRequired": "Dieses Feld ist erforderlich",
+  "minLength": "Muss mindestens {{count}} Zeichen lang sein",
+  "maxLength": "Darf höchstens {{count}} Zeichen lang sein",
+  "invalidFormat": "Ungültiges Format",
+  "uploadFile": "Datei hochladen",
+  "dragDrop": "Dateien hier ablegen",
+  "or": "oder",
+  "browseFiles": "Dateien durchsuchen",
+  "maxFileSize": "Max. Dateigröße: {{size}}",
+  "supportedFormats": "Unterstützte Formate: {{formats}}"
+}

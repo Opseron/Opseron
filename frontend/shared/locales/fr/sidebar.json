@@ -1,0 +1,17 @@
+{
+  "favorites": "Favoris",
+  "navigation": "Navigation",
+  "pin": "Épingler aux favoris",
+  "unpin": "Retirer des favoris",
+  "collapse": "Réduire le menu",
+  "expand": "Développer le menu",
+  "failedToLoad": "Échec du chargement de la navigation",
+  "navOutdated": "La navigation peut être obsolète",
+  "noFavorites": "Pas encore de favoris",
+  "primaryNavigation": "Navigation principale",
+  "toggleTheme": "Changer le thème",
+  "themeLight": "Mode clair",
+  "themeDark": "Mode sombre",
+  "help": "Aide",
+  "signOut": "Déconnexion"
+}

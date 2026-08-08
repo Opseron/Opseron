@@ -1,0 +1,278 @@
+---
+import type { SiteContent } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import PageHero from "../PageHero.astro";
+import SectionHead from "../SectionHead.astro";
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+
+const { locale, content } = Astro.props;
+const c = content;
+const ct = c.contact;
+const f = ct.form;
+const mailtoAddress = "hello@opseron.com";
+---
+
+<PageHero
+  locale={locale}
+  kicker={ct.hero.kicker}
+  titleA={ct.hero.titleA}
+  titleEm={ct.hero.titleEm}
+  titleB={ct.hero.titleB}
+  sub={ct.hero.sub}
+/>
+
+{/* ── FORM + INFO ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column contact-grid">
+    <form class="contact-form" id="contact-form" data-reveal novalidate>
+      <label class="cf-field">
+        <span class="cf-label">{f.name}</span>
+        <input type="text" name="name" required />
+      </label>
+      <label class="cf-field">
+        <span class="cf-label">{f.email}</span>
+        <input type="email" name="email" required />
+      </label>
+      <label class="cf-field">
+        <span class="cf-label">{f.company}</span>
+        <input type="text" name="company" />
+      </label>
+      <label class="cf-field">
+        <span class="cf-label">{f.size}</span>
+        <select name="size" required>
+          <option value="" selected disabled></option>
+          {f.sizes.map((s) => <option value={s}>{s}</option>)}
+        </select>
+      </label>
+      <label class="cf-field">
+        <span class="cf-label">{f.country}</span>
+        <input type="text" name="country" />
+      </label>
+      <label class="cf-field cf-field--wide">
+        <span class="cf-label">{f.message}</span>
+        <textarea name="message" rows="6" placeholder={f.messagePlaceholder} required></textarea>
+      </label>
+      <p class="cf-error" id="cf-error" role="alert" hidden>{f.error}</p>
+      <div class="cf-actions">
+        <button class="op-btn op-btn--primary" type="submit">{f.submit}</button>
+      </div>
+    </form>
+
+    <aside class="contact-info">
+      <SectionHead kicker={ct.info.label} title={ct.info.title} lede={ct.info.lede} />
+      <ul class="ci-list">
+        {ct.info.items.map((it) => (
+          <li class="ci-item">
+            <h3 class="ci-item__title">{it.title}</h3>
+            {it.href
+              ? <a class="ci-item__desc" href={it.href}>{it.desc}</a>
+              : <p class="ci-item__desc">{it.desc}</p>}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+{/* ── RESPONSE ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={ct.response.label} title={ct.response.title} />
+    <div class="resp-grid">
+      {ct.response.items.map((r, i) => (
+        <article class="resp-card" data-reveal style={`--op-delay: ${i * 80}ms`}>
+          <span class="resp-card__num op-mono">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="resp-card__title">{r.title}</h3>
+          <p class="resp-card__desc">{r.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ mailtoAddress, submitMailto: f.submitMailto }}>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const error = document.getElementById("cf-error") as HTMLElement | null;
+      const data = new FormData(form);
+      const requiredOk = ["name", "email", "message"].every((k) => String(data.get(k) ?? "").trim());
+      const email = String(data.get("email") ?? "");
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!requiredOk || !emailOk) {
+        if (error) error.hidden = false;
+        return;
+      }
+      if (error) error.hidden = true;
+      const subject = encodeURIComponent(submitMailto + " — " + data.get("name"));
+      const body = encodeURIComponent(
+        [
+          "Name: " + data.get("name"),
+          "Email: " + data.get("email"),
+          "Company: " + (data.get("company") ?? ""),
+          "Size: " + (data.get("size") ?? ""),
+          "Country: " + (data.get("country") ?? ""),
+          "",
+          "Message:",
+          data.get("message") ?? "",
+        ].join("\n")
+      );
+      window.location.href = `mailto:${mailtoAddress}?subject=${subject}&body=${body}`;
+    });
+  }
+</script>
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 2rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+  }
+
+  .cf-field {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .cf-field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .cf-label {
+    font-family: var(--op-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--op-ink-3);
+  }
+
+  .cf-field input,
+  .cf-field select,
+  .cf-field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--op-ink);
+    background: var(--op-bg);
+    border: 1px solid var(--op-hairline-strong);
+    border-radius: var(--op-radius-sm, 6px);
+    padding: 0.75rem 0.875rem;
+  }
+
+  .cf-field input:focus,
+  .cf-field select:focus,
+  .cf-field textarea:focus {
+    outline: 2px solid var(--op-accent);
+    outline-offset: 0;
+    border-color: var(--op-accent);
+  }
+
+  .cf-field textarea {
+    resize: vertical;
+  }
+
+  .cf-error {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--op-accent);
+    font-size: 0.875rem;
+  }
+
+  .cf-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .ci-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .ci-item {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--op-hairline);
+  }
+
+  .ci-item__title {
+    font-size: 1.0625rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .ci-item__desc {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  a.ci-item__desc {
+    color: var(--op-accent);
+    text-decoration: none;
+  }
+
+  a.ci-item__desc:hover {
+    text-decoration: underline;
+  }
+
+  .resp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .resp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+  }
+
+  .resp-card__num {
+    color: var(--op-accent);
+  }
+
+  .resp-card__title {
+    font-size: 1.125rem;
+  }
+
+  .resp-card__desc {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contact-form {
+      grid-template-columns: 1fr;
+      padding: 1.25rem;
+    }
+  }
+</style>

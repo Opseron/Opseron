@@ -1,0 +1,244 @@
+---
+import type { SiteContent } from "../../i18n/types";
+import type { Locale } from "../../i18n/locales";
+import PageHero from "../PageHero.astro";
+import SectionHead from "../SectionHead.astro";
+import ModuleGrid from "../ModuleGrid.astro";
+import CTABand from "../CTABand.astro";
+import { localizedPath } from "../../utils/url";
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+
+const { locale, content } = Astro.props;
+const c = content;
+const p = c.platform;
+const link = (path: string) => localizedPath(locale, path);
+---
+
+<PageHero
+  locale={locale}
+  kicker={p.hero.kicker}
+  titleA={p.hero.titleA}
+  titleEm={p.hero.titleEm}
+  titleB={p.hero.titleB}
+  sub={p.hero.sub}
+  ctas={p.hero.ctas}
+/>
+
+{/* ── PILLARS ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={p.pillars.label} title={p.pillars.title} lede={p.pillars.lede} />
+    <div class="pillars">
+      {p.pillars.items.map((it, i) => (
+        <article class="pillar" data-reveal style={`--op-delay: ${i * 80}ms`}>
+          <span class="pillar__num op-mono">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="pillar__title">{it.title}</h3>
+          <p class="pillar__desc">{it.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* ── ARCHITECTURE ── */}
+<section class="op-section op-section--arch op-row">
+  <div class="op-container op-column">
+    <SectionHead
+      kicker={p.arch.label}
+      titleA={p.arch.titleA}
+      titleEm={p.arch.titleEm}
+      titleB={p.arch.titleB}
+      lede={p.arch.lede}
+    />
+    <ol class="layers">
+      {p.arch.layers.map((l, i) => (
+        <li class="layer" data-reveal style={`--op-delay: ${i * 70}ms`}>
+          <span class="layer__num op-mono">{String(i + 1).padStart(2, "0")}</span>
+          <div class="layer__body">
+            <h3 class="layer__title">{l.title}</h3>
+            <p class="layer__desc">{l.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+{/* ── REAL-TIME ── */}
+<section class="op-section op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={p.realtime.label} title={p.realtime.title} lede={p.realtime.lede} />
+    <ul class="realtime">
+      {p.realtime.bullets.map((b, i) => (
+        <li data-reveal style={`--op-delay: ${i * 60}ms`}>{b}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+{/* ── MODULES ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={p.modules.label} title={p.modules.title} lede={p.modules.lede} />
+    <ModuleGrid modules={c.ui.modules} />
+    <p class="op-section__cta" data-reveal>
+      <a class="op-btn op-btn--primary" href={link(p.modules.cta.href)}>{p.modules.cta.label}</a>
+    </p>
+  </div>
+</section>
+
+{/* ── GLOBAL ── */}
+<section class="op-section op-section--tight op-row">
+  <div class="op-container op-column">
+    <SectionHead kicker={p.global.label} title={p.global.title} lede={p.global.lede} />
+    <div class="global-grid">
+      {p.global.items.map((g, i) => (
+        <article class="global-card" data-reveal style={`--op-delay: ${i * 80}ms`}>
+          <h3 class="global-card__title">{g.title}</h3>
+          <p class="global-card__desc">{g.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CTABand
+  locale={locale}
+  kicker={p.cta.kicker}
+  titleA={p.cta.titleA}
+  titleEm={p.cta.titleEm}
+  titleB={p.cta.titleB}
+  sub={p.cta.sub}
+  primary={p.cta.primary}
+  secondary={p.cta.secondary}
+/>
+
+<style>
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    background: var(--op-surface);
+    border: 1px solid var(--op-hairline);
+    border-radius: var(--op-radius);
+  }
+
+  .pillar__num {
+    color: var(--op-accent);
+  }
+
+  .pillar__title {
+    font-size: 1.25rem;
+  }
+
+  .pillar__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  .layers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--op-hairline);
+  }
+
+  .layer {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--op-hairline);
+  }
+
+  .layer__num {
+    color: var(--op-accent);
+    padding-top: 0.25rem;
+  }
+
+  .layer__title {
+    font-size: 1.25rem;
+  }
+
+  .layer__desc {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+    max-width: 48rem;
+  }
+
+  .realtime {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem 2rem;
+  }
+
+  .realtime li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+    line-height: 1.55;
+  }
+
+  .realtime li::before {
+    content: "+";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--op-accent);
+    font-family: var(--op-font-mono);
+  }
+
+  .op-section__cta {
+    margin-top: 2.5rem;
+  }
+
+  .global-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--op-hairline);
+    border-inline-start: 1px solid var(--op-hairline);
+  }
+
+  .global-card {
+    padding: 1.75rem;
+    border-inline-end: 1px solid var(--op-hairline);
+    border-bottom: 1px solid var(--op-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .global-card__title {
+    font-size: 1.125rem;
+  }
+
+  .global-card__desc {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--op-ink-2);
+  }
+
+  @media (max-width: 767px) {
+    .pillars,
+    .realtime,
+    .global-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

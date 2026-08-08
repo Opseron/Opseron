@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Opseron – All‑in‑One Business Platform</title>
+    <meta name="description" content="Opseron is your all‑in‑one business operations platform, offering CRM, finance, marketing, and more.">
+    <link rel="canonical" href="https://opseron.com/" />
+    <meta property="og:title" content="Opseron – All‑in‑One Business Platform" />
+    <meta property="og:description" content="Opseron is your all‑in‑one business operations platform, offering CRM, finance, marketing, and more." />
+    <meta property="og:image" content="/icon.png" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"Opseron","url":"https://opseron.com","logo":"https://opseron.com/icon.png","contactPoint":[{"@type":"ContactPoint","telephone":"+1-800-555-1234","contactType":"Customer Service"}]}
+    </script>
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#032D60" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Opseron" />
+    <meta property="og:title" content="Opseron" />
+    <meta property="og:description" content="Your all-in-one business operations platform" />
+    <!-- Runtime environment — injected by nginx, never baked into the JS bundle.
+         Must load synchronously before any module so window.__ENV__ is available. -->
+    <script src="/env.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Listen for the SW kill-switch message from the old *.localhost domain
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('message', function(e) {
+          if (e.data && e.data.type === 'SW_KILLED' && e.data.redirect) {
+            window.location.replace(e.data.redirect);
+          }
+        });
+      }
+    </script>
+    <!-- PWA: /sw.js registration disabled (see registerSW.ts + main.tsx). Duplicated register caused double SW attempts. -->
+    <!--
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' })
+            .then(function(reg) {
+              console.log('[Opseron] Service worker registered:', reg.scope);
+            })
+            .catch(function(err) {
+              console.warn('[Opseron] Service worker registration failed:', err);
+            });
+        });
+      }
+    </script>
+    -->
+  </body>
+</html>

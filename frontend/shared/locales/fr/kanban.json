@@ -1,0 +1,14 @@
+{
+  "dropHere": "Drop here",
+  "noTasks": "No tasks yet",
+  "openProject": "Open project",
+  "todo": "To Do",
+  "inProgress": "In Progress",
+  "inReview": "In Review",
+  "done": "Done",
+  "blocked": "Blocked",
+  "board": "Kanban Board",
+  "subtitle": "Drag tasks between columns to update their status",
+  "noActiveProjects": "No active projects",
+  "noActiveProjectsDesc": "Create a project to see tasks here."
+}

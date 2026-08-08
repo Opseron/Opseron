@@ -1,0 +1,124 @@
+{
+  "packId": "professional-services",
+  "version": "1.0.0",
+  "name": "Professional Services Pack",
+  "industry": "professional-services",
+  "definition": {
+    "chartOfAccounts": [
+      { "code": "1000", "name": "Share Capital", "type": "equity", "class": 1 },
+      { "code": "1010", "name": "Retained Earnings", "type": "equity", "class": 1 },
+      { "code": "1500", "name": "Partner Drawings", "type": "equity", "class": 1 },
+      { "code": "2000", "name": "Office Equipment", "type": "asset", "class": 2 },
+      { "code": "2010", "name": "Accumulated Depreciation — Equipment", "type": "asset", "class": 2 },
+      { "code": "2020", "name": "Intangible Assets — Software Licenses", "type": "asset", "class": 2 },
+      { "code": "3000", "name": "Accounts Receivable", "type": "asset", "class": 3 },
+      { "code": "3010", "name": "Unbilled Revenue (WIP)", "type": "asset", "class": 3 },
+      { "code": "3020", "name": "Prepaid Expenses", "type": "asset", "class": 3 },
+      { "code": "3030", "name": "Deferred Revenue", "type": "liability", "class": 3 },
+      { "code": "4000", "name": "Accounts Payable", "type": "liability", "class": 4 },
+      { "code": "4010", "name": "Accrued Salaries", "type": "liability", "class": 4 },
+      { "code": "4020", "name": "VAT Payable", "type": "liability", "class": 4 },
+      { "code": "5000", "name": "Cash", "type": "asset", "class": 5 },
+      { "code": "5010", "name": "Bank Account — Operating", "type": "asset", "class": 5 },
+      { "code": "6000", "name": "Consulting Revenue", "type": "revenue", "class": 6 },
+      { "code": "6010", "name": "Retainer Revenue", "type": "revenue", "class": 6 },
+      { "code": "6020", "name": "Project-Based Revenue", "type": "revenue", "class": 6 },
+      { "code": "6030", "name": "Reimbursable Expenses Revenue", "type": "revenue", "class": 6 },
+      { "code": "7000", "name": "Payroll — Billable Staff", "type": "expense", "class": 7 },
+      { "code": "7010", "name": "Payroll — Non-Billable Staff", "type": "expense", "class": 7 },
+      { "code": "7020", "name": "Subcontractor Costs", "type": "expense", "class": 7 },
+      { "code": "7100", "name": "Travel & Entertainment", "type": "expense", "class": 7 },
+      { "code": "7110", "name": "Office Rent", "type": "expense", "class": 7 },
+      { "code": "7120", "name": "Professional Development & Training", "type": "expense", "class": 7 },
+      { "code": "7200", "name": "Marketing & Business Development", "type": "expense", "class": 7 },
+      { "code": "7300", "name": "General & Administrative Expenses", "type": "expense", "class": 7 }
+    ],
+    "taxRules": [
+      { "name": "VAT 20%", "rate": 0.20, "locale": "EU", "category": "standard" },
+      { "name": "VAT 0% (B2B EU Reverse Charge)", "rate": 0.00, "locale": "EU", "category": "reverse-charge" },
+      { "name": "TVA 20% (MA)", "rate": 0.20, "locale": "MA", "category": "standard" },
+      { "name": "Tax Exempt", "rate": 0.00, "locale": "GLOBAL", "category": "exempt" }
+    ],
+    "workflowRules": [
+      {
+        "name": "Auto-send invoice on project milestone completion",
+        "trigger": "project.milestone_completed",
+        "conditions": [{ "field": "milestone.isBillable", "operator": "eq", "value": true }],
+        "actions": [
+          { "type": "create_invoice", "amount": "milestone.billingAmount", "customer": "project.customer" },
+          { "type": "send_notification", "template": "milestone_invoice_created", "recipient": "project_manager" }
+        ]
+      },
+      {
+        "name": "Timesheet approval reminder",
+        "trigger": "timesheet.pending_approval_48h",
+        "conditions": [],
+        "actions": [
+          { "type": "send_notification", "template": "timesheet_approval_reminder", "recipient": "project_manager" }
+        ]
+      },
+      {
+        "name": "Project budget overrun alert",
+        "trigger": "project.budget_threshold_reached",
+        "conditions": [{ "field": "budgetUsedPercent", "operator": "gte", "value": 80 }],
+        "actions": [
+          { "type": "send_notification", "template": "budget_overrun_warning", "recipient": "project_manager" },
+          { "type": "send_notification", "template": "budget_overrun_warning", "recipient": "finance_manager" }
+        ]
+      },
+      {
+        "name": "Contract renewal reminder",
+        "trigger": "contract.expiring_soon",
+        "conditions": [{ "field": "daysUntilExpiry", "operator": "lte", "value": 30 }],
+        "actions": [
+          { "type": "create_task", "title": "Initiate contract renewal for {{contract.customer}}", "assignTo": "account_manager" },
+          { "type": "send_notification", "template": "contract_renewal_reminder", "recipient": "account_manager" }
+        ]
+      }
+    ],
+    "customFields": [
+      {
+        "entityType": "project",
+        "fields": [
+          { "name": "engagement_type", "label": "Engagement Type", "dataType": "select", "options": ["fixed-price", "time-and-materials", "retainer", "milestone-based"], "required": true },
+          { "name": "billing_rate", "label": "Default Billing Rate (per hour)", "dataType": "number", "required": false },
+          { "name": "sow_reference", "label": "Statement of Work Reference", "dataType": "text", "required": false },
+          { "name": "utilization_target", "label": "Target Utilization %", "dataType": "number", "required": false }
+        ]
+      },
+      {
+        "entityType": "employee",
+        "fields": [
+          { "name": "billable_rate", "label": "Billable Rate (per hour)", "dataType": "number", "required": false },
+          { "name": "cost_rate", "label": "Cost Rate (per hour)", "dataType": "number", "required": false },
+          { "name": "skills", "label": "Skills & Certifications", "dataType": "text", "required": false },
+          { "name": "utilization_target", "label": "Target Utilization %", "dataType": "number", "required": false }
+        ]
+      },
+      {
+        "entityType": "customer",
+        "fields": [
+          { "name": "account_tier", "label": "Account Tier", "dataType": "select", "options": ["strategic", "key", "standard"], "required": false },
+          { "name": "payment_terms", "label": "Payment Terms (days)", "dataType": "number", "required": false }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "name": "Professional Services Dashboard",
+        "widgets": [
+          { "type": "kpi", "metric": "billable_utilization", "title": "Billable Utilization" },
+          { "type": "kpi", "metric": "revenue_per_employee", "title": "Revenue per Employee" },
+          { "type": "kpi", "metric": "outstanding_receivables", "title": "Outstanding Receivables" },
+          { "type": "kpi", "metric": "project_margin", "title": "Average Project Margin" },
+          { "type": "chart", "chartType": "bar", "metric": "revenue_by_project", "title": "Revenue by Project" },
+          { "type": "chart", "chartType": "line", "metric": "utilization_trend", "title": "Utilization Trend" },
+          { "type": "list", "metric": "projects_at_risk", "title": "Projects at Risk" },
+          { "type": "list", "metric": "pending_timesheets", "title": "Pending Timesheet Approvals" }
+        ]
+      }
+    ],
+    "modules": ["projects", "finance", "crm", "hr", "quotations"],
+    "topModulesForIndustry": ["projects", "finance", "crm"]
+  }
+}

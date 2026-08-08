@@ -1,0 +1,20 @@
+{
+  "required": "مطلوب",
+  "optional": "اختياري",
+  "selectPlaceholder": "اختر خياراً…",
+  "enterValue": "أدخل قيمة…",
+  "searchPlaceholder": "بحث…",
+  "noOptions": "لا توجد خيارات",
+  "invalidEmail": "عنوان بريد إلكتروني غير صالح",
+  "passwordMismatch": "كلمات المرور غير متطابقة",
+  "fieldRequired": "هذا الحقل مطلوب",
+  "minLength": "يجب أن يكون {{count}} أحرف على الأقل",
+  "maxLength": "يجب ألا يتجاوز {{count}} حرف",
+  "invalidFormat": "تنسيق غير صالح",
+  "uploadFile": "رفع ملف",
+  "dragDrop": "اسحب وأفلت الملفات هنا",
+  "or": "أو",
+  "browseFiles": "تصفح الملفات",
+  "maxFileSize": "الحد الأقصى لحجم الملف: {{size}}",
+  "supportedFormats": "التنسيقات المدعومة: {{formats}}"
+}

@@ -1,0 +1,10 @@
+apiVersion: v2
+name: opseron
+description: Opseron SaaS Platform — Helm chart for k3s / Kubernetes deployment
+version: 0.2.0
+appVersion: latest
+dependencies:
+  - name: loki-stack
+    version: "2.10.2"
+    repository: "https://grafana.github.io/helm-charts"
+    condition: loki-stack.enabled

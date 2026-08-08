@@ -1,0 +1,36 @@
+{{- range $name, $svc := .Values.services }}
+{{- $hpaMin := dig "hpa" "minReplicas" $.Values.hpa.minReplicas $svc }}
+{{- $hpaMax := dig "hpa" "maxReplicas" $.Values.hpa.maxReplicas $svc }}
+{{- $cpuTarget := dig "hpa" "cpuTargetUtilization" $.Values.hpa.cpuTargetUtilization $svc }}
+{{- $memEnabled := dig "hpa" "memoryEnabled" false $svc }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $name }}-hpa
+  labels:
+    {{- include "opseron.labels" $ | nindent 4 }}
+    app: {{ $name }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $name }}
+  minReplicas: {{ $hpaMin }}
+  maxReplicas: {{ $hpaMax }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ $cpuTarget }}
+    {{- if $memEnabled }}
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+    {{- end }}
+{{- end }}

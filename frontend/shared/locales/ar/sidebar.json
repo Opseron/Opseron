@@ -1,0 +1,17 @@
+{
+  "favorites": "المفضلة",
+  "navigation": "التنقل",
+  "pin": "تثبيت في المفضلة",
+  "unpin": "إزالة من المفضلة",
+  "collapse": "طي الشريط الجانبي",
+  "expand": "توسيع الشريط الجانبي",
+  "failedToLoad": "فشل تحميل التنقل",
+  "navOutdated": "قد يكون التنقل قديماً",
+  "noFavorites": "لا توجد مفضلات بعد",
+  "primaryNavigation": "التنقل الرئيسي",
+  "toggleTheme": "تبديل المظهر",
+  "themeLight": "الوضع الفاتح",
+  "themeDark": "الوضع الداكن",
+  "help": "مساعدة",
+  "signOut": "تسجيل الخروج"
+}

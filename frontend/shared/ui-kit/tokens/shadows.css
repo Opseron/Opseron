@@ -1,0 +1,20 @@
+:root {
+  --op-shadow-xs:    0 1px 2px rgba(15,23,42,0.04);
+  --op-shadow-sm:    0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+  --op-shadow-md:    0 4px 12px rgba(15,23,42,0.08);
+  --op-shadow-lg:    0 12px 32px rgba(15,23,42,0.12);
+  --op-shadow-xl:    0 24px 48px rgba(15,23,42,0.16);
+  --op-shadow-2xl:   0 32px 64px rgba(15,23,42,0.20);
+
+  --op-shadow-card:   var(--op-shadow-sm);
+  --op-shadow-dialog: var(--op-shadow-lg);
+  --op-shadow-dropdown: var(--op-shadow-md);
+  --op-shadow-toast:  var(--op-shadow-lg);
+  --op-shadow-button: 0 1px 2px rgba(15,23,42,0.04);
+
+  --op-shadow-focus:  0 0 0 3px rgba(14,165,164,0.20);
+  --op-shadow-focus-danger: 0 0 0 3px rgba(239,68,68,0.20);
+
+  --op-ring: 0 0 0 1px rgba(15,23,42,0.05);
+  --op-ring-inset: inset 0 0 0 1px rgba(15,23,42,0.05);
+}

@@ -1,0 +1,81 @@
+name: Enterprise Checks
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+concurrency:
+  group: enterprise-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  enterprise-readiness:
+    name: Readiness Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # P2.10-1 — Design-token & legacy-class hygiene (0 var(--c-*) / 0 hex violations)
+      - name: Token usage guard
+        run: node scripts/check-token-usage.mjs
+
+      # P2.10-2 — Shared library must always build (Repository, RecycleBin, ImportEngine, DynamicObjects)
+      - name: Shared library build
+        run: pnpm --filter @Opseron/shared build
+
+      # P2.10-3 — API client codegen drift: spec edits without regeneration fail CI
+      - name: API codegen drift check
+        run: |
+          pnpm --filter @workspace/api-spec run codegen
+          git diff --exit-code lib/api-client-react/src/generated lib/api-zod/src/generated
+
+      # P2.10-4 — Frontend typechecks (shared kit + config app touch the renderer/field-type surface)
+      - name: Frontend typecheck (shared)
+        run: pnpm --filter @Opseron/frontend-shared exec tsc --noEmit -p tsconfig.json
+
+      - name: Frontend typecheck (config)
+        run: pnpm --filter @Opseron/frontend-config exec tsc --noEmit -p tsconfig.json
+
+      # P0 Freeze — Every frontend package typechecks (shell + shared + auth + all modules)
+      - name: Frontend typecheck (all packages)
+        run: node scripts/typecheck-frontend.mjs
+
+      # P2.10-5 — Bootstrap DDL hygiene: index names must be unique across init.sql
+      - name: DDL index-name uniqueness
+        run: |
+          node -e "
+            const fs = require('fs');
+            const sql = fs.readFileSync('docker/postgres/init.sql', 'utf8');
+            const names = [...sql.matchAll(/CREATE (?:UNIQUE )?INDEX (?:IF NOT EXISTS )?([A-Za-z0-9_]+)/g)].map(m => m[1]);
+            const dups = names.filter((n, i) => names.indexOf(n) !== i);
+            if (dups.length) { console.error('Duplicate index names in init.sql:', [...new Set(dups)].join(', ')); process.exit(1); }
+            console.log('init.sql index names OK (' + new Set(names).size + ' unique)');
+          "
+
+      # Shared-platform migration version uniqueness (schema_migrations.version is PK — no two 001_/028_/… files)
+      - name: Migration version uniqueness
+        run: |
+          node -e "
+            const fs = require('fs');
+            const dir = 'docker/postgres/migrations';
+            const versions = fs.readdirSync(dir).filter(f => f.endsWith('.sql')).map(f => f.match(/^(\d{3})_/)?.[1]).filter(Boolean);
+            const dups = [...new Set(versions.filter((v, i) => versions.indexOf(v) !== i))];
+            if (dups.length) { console.error('Duplicate migration versions:', dups.join(', ')); process.exit(1); }
+            console.log('migration versions OK (' + versions.length + ' unique)');
+          "
