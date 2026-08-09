@@ -16,7 +16,14 @@ Opseron is an AI-native enterprise operating system that unifies ERP, CRM, MRP, 
 - Website: https://opseron.com
 - App: https://app.opseron.com
 - Contact: sales@opseron.com / hello@opseron.com
-- Source: https://github.com/init-abdellm/opseron
+- Source: https://github.com/Opseron/Opseron
+
+## Blog
+
+- Why one system beats fourteen (all-in-one ERP, CRM, MRP & HRM): https://opseron.com/blog/why-one-system-beats-fourteen/
+- Go-live in under 24 hours: https://opseron.com/blog/go-live-in-under-24-hours/
+- AI that reads your data, not your files: https://opseron.com/blog/ai-that-reads-your-data-not-your-files/
+- Why we built an immutably auditable ERP: https://opseron.com/blog/why-we-built-an-immutably-auditable-erp/
 
 ## Languages
 

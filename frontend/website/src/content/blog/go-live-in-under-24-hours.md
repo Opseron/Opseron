@@ -3,8 +3,9 @@ title: "Go-live in under 24 hours"
 description: "ERP projects used to take a year and a consultancy. Opseron standard deployments go live in under 24 hours. Here is what makes that possible."
 pubDate: 2026-03-26
 lang: "en"
+slugKey: "go-live"
 category: "Deployment"
-tags: ["implementation", "migration"]
+tags: ["implementation", "migration", "deployment", "ERP rollout"]
 readTime: "5 min"
 ---
 

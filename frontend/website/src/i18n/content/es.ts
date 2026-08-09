@@ -1341,7 +1341,7 @@ const content: PageContent = {
         { title: "Ventas", desc: "sales@opseron.com", href: "mailto:sales@opseron.com" },
         { title: "General", desc: "hello@opseron.com", href: "mailto:hello@opseron.com" },
         { title: "Plataforma", desc: "Explorar la plataforma", href: "/platform" },
-        { title: "Docs", desc: "Documentación de desarrollo y admin", href: "https://github.com/init-abdellm/opseron" },
+        { title: "Docs", desc: "Documentación de desarrollo y admin", href: "https://github.com/Opseron/Opseron" },
       ],
     },
     response: {

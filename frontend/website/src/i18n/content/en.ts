@@ -2,7 +2,7 @@ import type { PageContent } from "../types";
 
 const content: PageContent = {
   home: {
-    title: "Opseron — ERP, CRM, MRP & HRM in one platform",
+    title: "Opseron — All-in-one ERP, CRM, MRP & HRM platform",
     description:
       "Opseron unifies ERP, CRM, MRP, HRM, SCM and BI on a single platform. Quotes become orders, orders become invoices — automatically. Live in under 24 hours, at mid-market prices.",
     ogTitle: "Every operation. One system.",
@@ -1341,7 +1341,7 @@ const content: PageContent = {
         { title: "Sales", desc: "sales@opseron.com", href: "mailto:sales@opseron.com" },
         { title: "General", desc: "hello@opseron.com", href: "mailto:hello@opseron.com" },
         { title: "Platform", desc: "Explore the platform", href: "/platform" },
-        { title: "Docs", desc: "Developer & admin documentation", href: "https://github.com/init-abdellm/opseron" },
+        { title: "Docs", desc: "Developer & admin documentation", href: "https://github.com/Opseron/Opseron" },
       ],
     },
     response: {

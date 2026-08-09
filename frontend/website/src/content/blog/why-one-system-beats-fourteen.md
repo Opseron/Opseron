@@ -3,8 +3,9 @@ title: "Why one system beats fourteen"
 description: "Most mid-market companies run fourteen disconnected tools for the same number of people. Here is what that really costs — and what happens when the stack becomes one system."
 pubDate: 2026-03-12
 lang: "en"
+slugKey: "one-system"
 category: "Strategy"
-tags: ["ERP", "CRM", "integration"]
+tags: ["ERP", "CRM", "integration", "tool sprawl", "all-in-one ERP"]
 readTime: "6 min"
 ---
 

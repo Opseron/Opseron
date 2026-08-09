@@ -3,8 +3,9 @@ title: "Pourquoi un système unique bat quatorze outils"
 description: "La plupart des ETI font tourner quatorze outils déconnectés pour une équipe de quatorze personnes. Voici ce que cela coûte vraiment."
 pubDate: 2026-03-12
 lang: "fr"
+slugKey: "one-system"
 category: "Stratégie"
-tags: ["ERP", "CRM", "intégration"]
+tags: ["ERP", "CRM", "intégration", "sprawl d'outils", "ERP tout-en-un"]
 readTime: "6 min"
 ---
 

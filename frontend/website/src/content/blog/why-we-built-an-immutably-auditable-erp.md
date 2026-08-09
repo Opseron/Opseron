@@ -3,8 +3,9 @@ title: "Why we built an immutably auditable ERP"
 description: "Picture archiving every change with cryptographic proof. That is what Merkle-rooted audit makes possible — and why it matters more than a pretty config screen."
 pubDate: 2026-04-22
 lang: "en"
+slugKey: "immutable-audit"
 category: "Security"
-tags: ["audit", "security", "compliance"]
+tags: ["audit", "security", "compliance", "audit trail", "data integrity"]
 readTime: "6 min"
 ---
 

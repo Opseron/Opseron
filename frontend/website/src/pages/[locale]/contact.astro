@@ -16,7 +16,7 @@ const { locale } = Astro.props as { locale: Locale };
 const c = contentFor(locale);
 ---
 
-<PageShell locale={locale} path="/contact" seo={c.contact}>
+<PageShell locale={locale} path="/contact" seo={c.contact} schemaType="ContactPage">
   <ContactBody
     locale={locale}
     content={c}

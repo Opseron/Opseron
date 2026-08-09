@@ -3,8 +3,9 @@ title: "AI that reads your data, not your files"
 description: "Assistant buttons and chat widgets were the first act. The useful act is AI that works on live data inside your system — here is how Opseron does it."
 pubDate: 2026-04-09
 lang: "en"
+slugKey: "ai-data"
 category: "AI"
-tags: ["AI", "automation"]
+tags: ["AI", "automation", "AI ERP", "business intelligence"]
 readTime: "7 min"
 ---
 

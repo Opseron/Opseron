@@ -32,6 +32,13 @@ const backHref = localizedPath(locale, "/blog");
         <span aria-hidden="true">·</span>
         <span>{post.data.readTime}</span>
       </div>
+      {post.data.tags.length > 0 && (
+        <div class="post__tags">
+          {post.data.tags.map((t) => (
+            <span class="post__tag">#{t}</span>
+          ))}
+        </div>
+      )}
     </header>
     <div class="post__body">
       <slot />
@@ -80,6 +87,22 @@ const backHref = localizedPath(locale, "/blog");
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--op-ink-3);
+  }
+
+  .post__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .post__tag {
+    font-family: var(--op-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--op-accent);
+    border: 1px solid var(--op-hairline);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
   }
 
   .post__body {

@@ -3,8 +3,9 @@ title: "L'IA qui lit vos données, pas vos fichiers"
 description: "Les boutons assistant et les widgets de chat étaient le premier acte. L'acte utile, c'est une IA qui travaille sur les données vivantes du système."
 pubDate: 2026-04-09
 lang: "fr"
+slugKey: "ai-data"
 category: "IA"
-tags: ["IA", "automatisation"]
+tags: ["IA", "automatisation", "ERP IA", "intelligence d'affaires"]
 readTime: "7 min"
 ---
 

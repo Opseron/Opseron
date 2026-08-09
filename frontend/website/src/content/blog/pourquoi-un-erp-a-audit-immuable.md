@@ -3,8 +3,9 @@ title: "Pourquoi un ERP à audit immuable"
 description: "Archiver chaque modification avec une preuve cryptographique, c'est ce que rend possible l'audit ancré sur une chaîne de Merkle."
 pubDate: 2026-04-22
 lang: "fr"
+slugKey: "immutable-audit"
 category: "Sécurité"
-tags: ["audit", "sécurité", "conformité"]
+tags: ["audit", "sécurité", "conformité", "piste d'audit", "intégrité des données"]
 readTime: "6 min"
 ---
 

@@ -37,12 +37,13 @@ const formatDate = (d: Date) =>
       <div class="blog-grid">
         {posts.map((p) => (
           <BlogCard
-            href={localizedPath(locale, `/blog/${p.id}`)}
+            href={localizedPath(p.data.lang, `/blog/${p.id}`)}
             title={p.data.title}
             description={p.data.description}
             date={formatDate(p.data.pubDate)}
             category={p.data.category}
             readTime={p.data.readTime}
+            tags={p.data.tags}
             lang={p.data.lang}
           />
         ))}

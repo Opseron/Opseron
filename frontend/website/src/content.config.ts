@@ -8,6 +8,8 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.date(),
     lang: z.enum(["en", "fr", "de", "es", "zh", "ar"]),
+    /** Translation twin key: posts sharing a key are the same article in different languages */
+    slugKey: z.string(),
     category: z.string(),
     tags: z.array(z.string()).default([]),
     readTime: z.string(),

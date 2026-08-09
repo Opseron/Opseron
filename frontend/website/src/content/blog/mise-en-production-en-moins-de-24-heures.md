@@ -3,8 +3,9 @@ title: "Mise en production en moins de 24 heures"
 description: "Les projets d'ERP duraient un an et une mission de conseil. Opseron passe en production en moins de 24 heures. Voici ce qui rend cela possible."
 pubDate: 2026-03-26
 lang: "fr"
+slugKey: "go-live"
 category: "Déploiement"
-tags: ["implémentation", "migration"]
+tags: ["implémentation", "migration", "déploiement", "ERP"]
 readTime: "5 min"
 ---
 

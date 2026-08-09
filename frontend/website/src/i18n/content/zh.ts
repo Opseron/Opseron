@@ -1341,7 +1341,7 @@ const content: PageContent = {
         { title: "销售", desc: "sales@opseron.com", href: "mailto:sales@opseron.com" },
         { title: "一般咨询", desc: "hello@opseron.com", href: "mailto:hello@opseron.com" },
         { title: "平台", desc: "探索平台", href: "/platform" },
-        { title: "文档", desc: "开发者与管理员文档", href: "https://github.com/init-abdellm/opseron" },
+        { title: "文档", desc: "开发者与管理员文档", href: "https://github.com/Opseron/Opseron" },
       ],
     },
     response: {
