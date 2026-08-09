@@ -158,7 +158,7 @@ const content: PageContent = {
       table: {
         head: ["平台", "价格 / 用户 / 月", "完整套件", "上线周期"],
         rows: [
-          { name: "Opseron", price: "Undefined", suite: "是", deploy: "< 24h", highlight: true },
+          { name: "Opseron", price: "Free", suite: "是", deploy: "< 24h", highlight: true },
           { name: "Odoo Standard", price: "$31", suite: "部分", deploy: "1–4 周" },
           { name: "HubSpot Sales Pro", price: "$100", suite: "仅 CRM", deploy: "数天" },
           { name: "Microsoft Dynamics", price: "$110", suite: "是", deploy: "2–6 个月" },
@@ -528,7 +528,7 @@ const content: PageContent = {
     tiers: [
       {
         name: "Essentials",
-        price: "Undefined",
+        price: "Free",
         unit: "每用户 / 月",
         tagline: "适合需要在一个地方搞定财务、库存与 HR 的团队。",
         features: [
@@ -542,7 +542,7 @@ const content: PageContent = {
       },
       {
         name: "Growth",
-        price: "Undefined",
+        price: "Free",
         unit: "每用户 / 月",
         tagline: "完整套件。所有模块、一套系统。默认选择。",
         features: [
@@ -579,7 +579,7 @@ const content: PageContent = {
       lede: "同类中型企业版本的公开牌价，每用户每月。",
       head: ["平台", "价格 / 用户 / 月", "完整套件", "上线周期", "AI 原生"],
       rows: [
-        ["Opseron", "Undefined", "是", "< 24h", "是"],
+        ["Opseron", "Free", "是", "< 24h", "是"],
         ["Odoo Standard", "$31", "部分", "1–4 周", "否"],
         ["HubSpot Sales Pro", "$100", "仅 CRM", "数天", "部分"],
         ["Microsoft Dynamics", "$110", "是", "2–6 个月", "部分"],

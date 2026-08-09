@@ -158,7 +158,7 @@ const content: PageContent = {
       table: {
         head: ["PLATTFORM", "PREIS / BENUTZER / MONAT", "KOMPLETTE SUITE", "GO-LIVE"],
         rows: [
-          { name: "Opseron", price: "Undefined", suite: "Ja", deploy: "< 24 h", highlight: true },
+          { name: "Opseron", price: "Free", suite: "Ja", deploy: "< 24 h", highlight: true },
           { name: "Odoo Standard", price: "31 $", suite: "Teilweise", deploy: "1–4 Wochen" },
           { name: "HubSpot Sales Pro", price: "100 $", suite: "Nur CRM", deploy: "Tage" },
           { name: "Microsoft Dynamics", price: "110 $", suite: "Ja", deploy: "2–6 Monate" },
@@ -528,7 +528,7 @@ const content: PageContent = {
     tiers: [
       {
         name: "Essentials",
-        price: "Undefined",
+        price: "Free",
         unit: "pro Benutzer / Monat",
         tagline: "Für Teams, die Finanzen, Lager und HR an einem Ort brauchen.",
         features: [
@@ -542,7 +542,7 @@ const content: PageContent = {
       },
       {
         name: "Growth",
-        price: "Undefined",
+        price: "Free",
         unit: "pro Benutzer / Monat",
         tagline: "Die komplette Suite. Alle Module, ein System. Die Standardwahl.",
         features: [
@@ -579,7 +579,7 @@ const content: PageContent = {
       lede: "Veröffentlichte Listenpreise für vergleichbare Mittelstands-Editionen, pro Benutzer und Monat.",
       head: ["PLATTFORM", "PREIS / BENUTZER / MONAT", "KOMPLETTE SUITE", "GO-LIVE", "KI-NATIV"],
       rows: [
-        ["Opseron", "Undefined", "Ja", "< 24 h", "Ja"],
+        ["Opseron", "Free", "Ja", "< 24 h", "Ja"],
         ["Odoo Standard", "31 $", "Teilweise", "1–4 Wochen", "Nein"],
         ["HubSpot Sales Pro", "100 $", "Nur CRM", "Tage", "Teilweise"],
         ["Microsoft Dynamics", "110 $", "Ja", "2–6 Monate", "Teilweise"],
