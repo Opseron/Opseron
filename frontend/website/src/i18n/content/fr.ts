@@ -158,7 +158,7 @@ const content: PageContent = {
       table: {
         head: ["PLATEFORME", "PRIX / UTILISATEUR / MOIS", "SUITE COMPLÈTE", "MISE EN PRODUCTION"],
         rows: [
-          { name: "Opseron", price: "Undefined", suite: "Oui", deploy: "< 24 h", highlight: true },
+          { name: "Opseron", price: "Free", suite: "Oui", deploy: "< 24 h", highlight: true },
           { name: "Odoo Standard", price: "31 $", suite: "Partielle", deploy: "1 à 4 semaines" },
           { name: "HubSpot Sales Pro", price: "100 $", suite: "CRM uniquement", deploy: "Quelques jours" },
           { name: "Microsoft Dynamics", price: "110 $", suite: "Oui", deploy: "2 à 6 mois" },
@@ -528,7 +528,7 @@ const content: PageContent = {
     tiers: [
       {
         name: "Essentials",
-        price: "Undefined",
+        price: "Free",
         unit: "par utilisateur / mois",
         tagline: "Pour les équipes qui veulent finance, stocks et RH au même endroit.",
         features: [
@@ -542,7 +542,7 @@ const content: PageContent = {
       },
       {
         name: "Growth",
-        price: "Undefined",
+        price: "Free",
         unit: "par utilisateur / mois",
         tagline: "La suite complète. Tous les modules, un seul système. Le choix par défaut.",
         features: [
@@ -579,7 +579,7 @@ const content: PageContent = {
       lede: "Prix publics publiés pour des éditions mid-market comparables, par utilisateur et par mois.",
       head: ["PLATEFORME", "PRIX / UTILISATEUR / MOIS", "SUITE COMPLÈTE", "MISE EN PRODUCTION", "IA NATIVE"],
       rows: [
-        ["Opseron", "Undefined", "Oui", "< 24 h", "Oui"],
+        ["Opseron", "Free", "Oui", "< 24 h", "Oui"],
         ["Odoo Standard", "31 $", "Partielle", "1 à 4 semaines", "Non"],
         ["HubSpot Sales Pro", "100 $", "CRM uniquement", "Quelques jours", "Partielle"],
         ["Microsoft Dynamics", "110 $", "Oui", "2 à 6 mois", "Partielle"],
@@ -1341,7 +1341,7 @@ const content: PageContent = {
         { title: "Ventes", desc: "sales@opseron.com", href: "mailto:sales@opseron.com" },
         { title: "Général", desc: "hello@opseron.com", href: "mailto:hello@opseron.com" },
         { title: "Plateforme", desc: "Découvrir la plateforme", href: "/platform" },
-        { title: "Docs", desc: "Documentation développeur & admin", href: "https://github.com/init-abdellm/opseron" },
+        { title: "Docs", desc: "Documentation développeur & admin", href: "https://github.com/Opseron/Opseron" },
       ],
     },
     response: {
@@ -1365,6 +1365,10 @@ const content: PageContent = {
       titleEm: "d'une entreprise",
       titleB: "avec soin.",
       sub: "Des textes pratiques sur les opérations, les logiciels et les maths de l'éparpillement. Pas de communiqués.",
+      intro: [
+        "Ce journal est l'endroit où l'équipe Opseron écrit sur ce que représente la gestion d'une entreprise sur un seul système : les décisions ERP, CRM, MRP, RH et supply chain, les maths de l'éparpillement d'outils, la protection des données, et les rituels opérationnels qui séparent les organisations qui grandissent de celles qui plafonnent.",
+        "Nous ne publions pas de communiqués. Chaque article part d'un problème rencontré en production — un devis mort dans un tableur, une piste d'audit qui a mis trois semaines à reconstituer, une mise en production qui aurait dû prendre un jour et en a pris un trimestre. Quand nous écrivons sur les prix, les modules ou l'architecture, les chiffres sont ceux que paient nos clients et sur lesquels tourne notre plateforme.",
+      ],
     },
     readTime: "min de lecture",
     noPosts: "Aucun article dans cette langue pour le moment. L'édition anglaise en compte davantage.",

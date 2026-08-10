@@ -158,7 +158,7 @@ const content: PageContent = {
       table: {
         head: ["المنصة", "السعر / مستخدم / شهر", "الحزمة الكاملة", "الانطلاق"],
         rows: [
-          { name: "Opseron", price: "Undefined", suite: "نعم", deploy: "< 24h", highlight: true },
+          { name: "Opseron", price: "Free", suite: "نعم", deploy: "< 24h", highlight: true },
           { name: "Odoo Standard", price: "$31", suite: "جزئية", deploy: "1–4 أسابيع" },
           { name: "HubSpot Sales Pro", price: "$100", suite: "CRM فقط", deploy: "أيام" },
           { name: "Microsoft Dynamics", price: "$110", suite: "نعم", deploy: "2–6 أشهر" },
@@ -528,7 +528,7 @@ const content: PageContent = {
     tiers: [
       {
         name: "Essentials",
-        price: "Undefined",
+        price: "Free",
         unit: "لكل مستخدم / شهر",
         tagline: "للفرق التي تحتاج المالية والمخزون والموارد البشرية في مكان واحد.",
         features: [
@@ -542,7 +542,7 @@ const content: PageContent = {
       },
       {
         name: "Growth",
-        price: "Undefined",
+        price: "Free",
         unit: "لكل مستخدم / شهر",
         tagline: "الحزمة الكاملة. كل الوحدات، نظام واحد. الخيار الافتراضي.",
         features: [
@@ -579,7 +579,7 @@ const content: PageContent = {
       lede: "أسعار معلنة لمثيلات الشركات المتوسطة المشابهة، لكل مستخدم شهريًا.",
       head: ["المنصة", "السعر / مستخدم / شهر", "الحزمة الكاملة", "الانطلاق", "ذكاء اصطناعي أصلي"],
       rows: [
-        ["Opseron", "Undefined", "نعم", "< 24h", "نعم"],
+        ["Opseron", "Free", "نعم", "< 24h", "نعم"],
         ["Odoo Standard", "$31", "جزئية", "1–4 أسابيع", "لا"],
         ["HubSpot Sales Pro", "$100", "CRM فقط", "أيام", "جزئي"],
         ["Microsoft Dynamics", "$110", "نعم", "2–6 أشهر", "جزئي"],
@@ -1341,7 +1341,7 @@ const content: PageContent = {
         { title: "المبيعات", desc: "sales@opseron.com", href: "mailto:sales@opseron.com" },
         { title: "عام", desc: "hello@opseron.com", href: "mailto:hello@opseron.com" },
         { title: "المنصة", desc: "استكشف المنصة", href: "/platform" },
-        { title: "الوثائق", desc: "وثائق المطورين والإدارة", href: "https://github.com/init-abdellm/opseron" },
+        { title: "الوثائق", desc: "وثائق المطورين والإدارة", href: "https://github.com/Opseron/Opseron" },
       ],
     },
     response: {

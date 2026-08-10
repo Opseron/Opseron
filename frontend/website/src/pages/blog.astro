@@ -12,7 +12,7 @@ const posts = (await getCollection("blog", ({ data }) => data.lang === locale)).
 );
 ---
 
-<PageShell locale={locale} path="/blog" seo={c.blogIndex}>
+<PageShell locale={locale} path="/blog" seo={c.blogIndex} schemaType="Blog">
   <BlogIndexBody
     locale={locale}
     content={c}

@@ -33,7 +33,7 @@ const href = (c: CTA) => localizedPath(locale, c.href);
         ) : (
           <h1 class="page-hero__title">{title}</h1>
         )}
-        {sub && <p class="page-hero__sub op-lead">{sub}</p>}
+        {sub && <h2 class="page-hero__sub op-lead">{sub}</h2>}
         {ctas.length > 0 && (
           <div class="page-hero__actions">
             {ctas.map((c) => (
@@ -104,6 +104,8 @@ const href = (c: CTA) => localizedPath(locale, c.href);
 
   .page-hero__sub {
     max-width: 44rem;
+    margin: 0;
+    font-weight: 400;
   }
 
   .page-hero__actions {

@@ -6,10 +6,11 @@ interface Props {
   date: string;
   category: string;
   readTime: string;
+  tags?: string[];
   lang?: string;
 }
 
-const { href, title, description, date, category, readTime, lang } = Astro.props;
+const { href, title, description, date, category, readTime, tags = [], lang } = Astro.props;
 ---
 
 <article class="post-card" data-reveal>
@@ -20,6 +21,13 @@ const { href, title, description, date, category, readTime, lang } = Astro.props
     </div>
     <h3 class="post-card__title">{title}</h3>
     <p class="post-card__desc">{description}</p>
+    {tags.length > 0 && (
+      <div class="post-card__tags">
+        {tags.map((t) => (
+          <span class="post-card__tag">#{t}</span>
+        ))}
+      </div>
+    )}
     <div class="post-card__foot">
       <span class="post-card__time">{readTime}</span>
       <span class="post-card__arrow" aria-hidden="true">→</span>
@@ -84,6 +92,23 @@ const { href, title, description, date, category, readTime, lang } = Astro.props
     line-height: 1.55;
     color: var(--op-ink-2);
     flex: 1;
+  }
+
+  .post-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .post-card__tag {
+    font-family: var(--op-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--op-ink-3);
+  }
+
+  .post-card:hover .post-card__tag {
+    color: var(--op-accent);
   }
 
   .post-card__foot {

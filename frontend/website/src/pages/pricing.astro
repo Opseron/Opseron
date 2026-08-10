@@ -1,6 +1,6 @@
 ---
 import { contentFor } from "../i18n/content";
-import { DEFAULT_LOCALE } from "../i18n/locales";
+import { DEFAULT_LOCALE, SITE } from "../i18n/locales";
 import PageShell from "../components/pages/PageShell.astro";
 import PricingBody from "../components/pages/PricingBody.astro";
 
@@ -8,7 +8,36 @@ const locale = DEFAULT_LOCALE;
 const c = contentFor(locale);
 ---
 
-<PageShell locale={locale} path="/pricing" seo={c.pricing}>
+<PageShell
+  locale={locale}
+  path="/pricing"
+  seo={c.pricing}
+  schemaType="Product"
+  schemaExtra={{
+    brand: { "@type": "Brand", name: SITE.name },
+    image: `${SITE.url}/og/en/logo.png`,
+    license: "https://www.gnu.org/licenses/agpl-3.0.html",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: `${SITE.url}/pricing`,
+    },
+  }}
+  structuredData={[
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: c.pricing.questions.items.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ]}
+>
   <PricingBody
     locale={locale}
     content={c}

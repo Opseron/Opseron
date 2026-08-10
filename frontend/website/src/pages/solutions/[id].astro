@@ -1,6 +1,6 @@
 ---
 import { contentFor } from "../../i18n/content";
-import { DEFAULT_LOCALE } from "../../i18n/locales";
+import { DEFAULT_LOCALE, SITE } from "../../i18n/locales";
 import PageShell from "../../components/pages/PageShell.astro";
 import SolutionBody from "../../components/pages/SolutionBody.astro";
 
@@ -15,7 +15,18 @@ const c = contentFor(locale);
 const seo = c.solutions[id];
 ---
 
-<PageShell locale={locale} path={`/solutions/${id}`} seo={seo}>
+<PageShell
+  locale={locale}
+  path={`/solutions/${id}`}
+  seo={seo}
+  schemaType="Service"
+  schemaExtra={{
+    serviceType: seo.title.split("|")[0].trim(),
+    provider: { "@id": `${SITE.url}#organization` },
+    areaServed: "Worldwide",
+    isRelatedTo: { "@id": `${SITE.url}#softwareapplication` },
+  }}
+>
   <SolutionBody
     locale={locale}
     content={c}
