@@ -1365,6 +1365,10 @@ const content: PageContent = {
       titleEm: "d'une entreprise",
       titleB: "avec soin.",
       sub: "Des textes pratiques sur les opérations, les logiciels et les maths de l'éparpillement. Pas de communiqués.",
+      intro: [
+        "Ce journal est l'endroit où l'équipe Opseron écrit sur ce que représente la gestion d'une entreprise sur un seul système : les décisions ERP, CRM, MRP, RH et supply chain, les maths de l'éparpillement d'outils, la protection des données, et les rituels opérationnels qui séparent les organisations qui grandissent de celles qui plafonnent.",
+        "Nous ne publions pas de communiqués. Chaque article part d'un problème rencontré en production — un devis mort dans un tableur, une piste d'audit qui a mis trois semaines à reconstituer, une mise en production qui aurait dû prendre un jour et en a pris un trimestre. Quand nous écrivons sur les prix, les modules ou l'architecture, les chiffres sont ceux que paient nos clients et sur lesquels tourne notre plateforme.",
+      ],
     },
     readTime: "min de lecture",
     noPosts: "Aucun article dans cette langue pour le moment. L'édition anglaise en compte davantage.",

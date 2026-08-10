@@ -33,6 +33,7 @@ const formatDate = (d: Date) =>
 
 <section class="op-section op-section--tight op-row">
   <div class="op-container op-column">
+    {b.intro && b.intro.map((par) => <p class="blog-intro op-lead">{par}</p>)}
     {posts.length > 0 ? (
       <div class="blog-grid">
         {posts.map((p) => (
@@ -59,6 +60,15 @@ const formatDate = (d: Date) =>
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
+  }
+
+  .blog-intro {
+    color: var(--op-ink-2);
+    max-width: 65ch;
+  }
+
+  .blog-intro + .blog-intro {
+    margin-top: 0.75rem;
   }
 
   .blog-empty {

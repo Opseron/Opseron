@@ -26,6 +26,17 @@ const c = contentFor(locale);
       url: `${SITE.url}/pricing`,
     },
   }}
+  structuredData={[
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: c.pricing.questions.items.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ]}
 >
   <PricingBody
     locale={locale}

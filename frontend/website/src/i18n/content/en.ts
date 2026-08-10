@@ -4,7 +4,7 @@ const content: PageContent = {
   home: {
     title: "Opseron — All-in-one ERP, CRM, MRP & HRM platform",
     description:
-      "Opseron unifies ERP, CRM, MRP, HRM, SCM and BI on a single platform. Quotes become orders, orders become invoices — automatically. Live in under 24 hours, at mid-market prices.",
+      "All-in-one ERP, CRM, MRP, HRM, SCM and BI on a single platform — quotes become orders and invoices automatically, live in under 24 hours at mid-market prices.",
     ogTitle: "Every operation. One system.",
     ogDesc:
       "CRM, ERP, MRP, HRM and BI on a single data model. Zero re-entry. Live in under 24 hours.",
@@ -510,7 +510,7 @@ const content: PageContent = {
   pricing: {
     title: "Pricing — full suite, one platform | Opseron",
     description:
-      "Enterprise-grade ERP, CRM, MRP and HRM. No per-module upselling. Live in under 24 hours.",
+      "Free open-source (AGPL-3.0) self-hosting, plus a fair per-user price for the full platform. No per-module upselling — live in under 24 hours.",
     ogTitle: "Enterprise grade. One platform.",
     ogDesc: "Full suite. No per-module upselling.",
     hero: {
@@ -1365,6 +1365,10 @@ const content: PageContent = {
       titleEm: "a company",
       titleB: "well.",
       sub: "Practical writing on operations, software and the math of tool sprawl. No press releases.",
+    intro: [
+      "This journal is where the Opseron team writes about what it takes to run a company on one system: ERP, CRM, MRP, HRM and supply chain decisions, the math of tool sprawl, data protection, and the operational rituals that separate organisations that scale from ones that stall.",
+      "We do not publish press releases. Every article starts from a problem we saw in a live deployment — a quote that died in a spreadsheet, an audit trail that took three weeks to reconstruct, a go-live that should have taken a day and took a quarter. When we write about pricing, modules or architecture, the numbers are the ones our own customers pay and our own platform runs on.",
+    ],
     },
     readTime: "min read",
     noPosts: "No articles in this language yet. The English edition has more.",
