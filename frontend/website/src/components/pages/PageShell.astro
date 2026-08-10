@@ -8,9 +8,14 @@ interface Props {
   locale: Locale;
   path: string;
   seo: SeoMeta;
+  structuredData?: Record<string, unknown>[];
+  schemaType?: string;
+  schemaExtra?: Record<string, unknown>;
+  alternateLinks?: { code: Locale; href: string }[];
+  xDefaultHref?: string;
 }
 
-const { locale, path, seo } = Astro.props;
+const { locale, path, seo, structuredData, schemaType, schemaExtra, alternateLinks, xDefaultHref } = Astro.props;
 const c = contentFor(locale);
 ---
 
@@ -22,6 +27,11 @@ const c = contentFor(locale);
   description={seo.description}
   ogTitle={seo.ogTitle}
   ogDesc={seo.ogDesc}
+  alternateLinks={alternateLinks}
+  xDefaultHref={xDefaultHref}
+  structuredData={structuredData}
+  schemaType={schemaType}
+  schemaExtra={schemaExtra}
 >
   <slot />
 </Base>

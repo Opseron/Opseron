@@ -4,7 +4,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import type { Locale } from "../i18n/locales";
-import { LOCALES, SITE, localeInfo } from "../i18n/locales";
+import { DEFAULT_LOCALE, LOCALES, SITE, localeInfo } from "../i18n/locales";
 import type { SiteContent } from "../i18n/types";
 import { canonicalUrl, localizedPath } from "../utils/url";
 
@@ -20,7 +20,15 @@ export interface Props {
   ogImage?: string;
   /** Extra JSON-LD blocks appended to the default Organization/WebSite */
   structuredData?: Record<string, unknown>[];
+  /** schema.org WebPage subtype for this page (AboutPage, ContactPage, Blog, …); adds a page-level block */
+  schemaType?: string;
+  /** extra properties merged into the page-level schema block */
+  schemaExtra?: Record<string, unknown>;
   bodyClass?: string;
+  /** hreflang alternates; defaults to every locale at `path` (only pass when some locales have no page) */
+  alternateLinks?: { code: Locale; href: string }[];
+  /** x-default URL; defaults to the EN canonical at `path` */
+  xDefaultHref?: string;
 }
 
 const {
@@ -33,7 +41,11 @@ const {
   ogDesc,
   ogImage,
   structuredData = [],
+  schemaType,
+  schemaExtra,
   bodyClass = "",
+  alternateLinks,
+  xDefaultHref,
 } = Astro.props;
 
 const info = localeInfo(locale);
@@ -43,18 +55,28 @@ const finalDesc = description ?? content.home.description;
 const og = ogImage ?? `/og/${locale}/home.png`;
 const page = localizedPath(locale, path);
 
+const altLinks: { code: Locale; bcp47: string; href: string }[] =
+  (alternateLinks ?? LOCALES.map((l) => ({ code: l.code, href: canonicalUrl(l.code, path) }))).map(
+    (a) => ({ code: a.code, bcp47: localeInfo(a.code).bcp47, href: a.href })
+  );
+const xDefault = xDefaultHref ?? canonicalUrl(DEFAULT_LOCALE, path);
+
+const strip = (t: string) => t.split("|")[0].trim();
+
 const orgLd = {
   "@context": "https://schema.org",
+  "@id": `${SITE.url}#organization`,
   "@type": "Organization",
   name: SITE.legalName,
   url: SITE.url,
   email: SITE.email,
   logo: `${SITE.url}/og/en/logo.png`,
-  sameAs: [SITE.repoUrl],
+  sameAs: [SITE.repoUrl, "https://www.linkedin.com/company/opseron", "https://x.com/opseron"],
 };
 
 const webLd = {
   "@context": "https://schema.org",
+  "@id": `${SITE.url}#website`,
   "@type": "WebSite",
   name: SITE.name,
   url: SITE.url,
@@ -64,18 +86,68 @@ const webLd = {
 
 const softwareLd = {
   "@context": "https://schema.org",
+  "@id": `${SITE.url}#softwareapplication`,
   "@type": "SoftwareApplication",
   name: "Opseron",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
+  operatingSystem: "Web, Docker, Linux",
+  url: SITE.url,
+  image: `${SITE.url}/og/en/logo.png`,
+  license: "https://www.gnu.org/licenses/agpl-3.0.html",
+  isAccessibleForFree: true,
   offers: {
     "@type": "Offer",
-    price: "25",
+    price: "0",
     priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
+    url: `${SITE.url}/pricing`,
   },
-  description: "Opseron unifies ERP, CRM, MRP, HRM, SCM and BI on a single platform.",
-  url: SITE.url,
+  description: "Opseron unifies ERP, CRM, MRP, HRM, SCM and BI on a single open-source platform.",
+  publisher: { "@id": `${SITE.url}#organization` },
 };
+
+const segs = path.split("/").filter(Boolean);
+const segLabel = (seg: string, i: number): string => {
+  const menu = content.ui.solutionsMenu.find((m) => m.href === `/solutions/${seg}`);
+  if (menu) return menu.label;
+  const nav = content.ui.nav as unknown as Record<string, string | undefined>;
+  const navLabel = nav[seg];
+  if (navLabel) return navLabel;
+  if (i === segs.length - 1) return strip(finalTitle);
+  return seg.charAt(0).toUpperCase() + seg.slice(1);
+};
+
+const breadcrumbLd =
+  segs.length === 0
+    ? null
+    : {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: content.ui.common.home, item: SITE.url },
+          ...segs.map((seg, i) => ({
+            "@type": "ListItem",
+            position: i + 2,
+            name: segLabel(seg, i),
+            item: `${SITE.url}${localizedPath(locale, `/${segs.slice(0, i + 1).join("/")}`)}`,
+          })),
+        ],
+      };
+
+const pageLd = schemaType
+  ? {
+      "@context": "https://schema.org",
+      "@type": schemaType,
+      "@id": `${url}#${schemaType.toLowerCase()}`,
+      name: strip(finalTitle),
+      description: finalDesc,
+      url,
+      inLanguage: info.bcp47,
+      isPartOf: { "@id": `${SITE.url}#website` },
+      publisher: { "@id": `${SITE.url}#organization` },
+      ...schemaExtra,
+    }
+  : null;
 
 const alternates = LOCALES.map((l) => ({
   rel: "alternate",
@@ -93,8 +165,8 @@ const alternates = LOCALES.map((l) => ({
     <meta name="description" content={finalDesc} />
     <link rel="canonical" href={url} />
 
-    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={canonicalUrl("en", path)} />
+    {altLinks.map((a) => <link rel="alternate" hreflang={a.bcp47} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -103,7 +175,7 @@ const alternates = LOCALES.map((l) => ({
     <meta property="og:url" content={url} />
     <meta property="og:image" content={`${SITE.url}${og}`} />
     <meta property="og:locale" content={info.bcp47} />
-    {alternates.map((a) => <meta property="og:locale:alternate" content={localeInfo(a.hreflang as Locale).bcp47} />)}
+    {altLinks.filter((a) => a.code !== locale).map((a) => <meta property="og:locale:alternate" content={a.bcp47} />)}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle ?? finalTitle} />
@@ -113,10 +185,11 @@ const alternates = LOCALES.map((l) => ({
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0b1220" />
 
-    <link rel="icon" type="image/png" href="/Logo-256.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="/Logo-256.png" />
+    <link rel="apple-touch-icon" href="/Logo-256.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — ${content.blogIndex.title.split("|")[0].trim()}`} href="/rss.xml" />
 
-    <script type="application/ld+json" set:html={JSON.stringify([orgLd, webLd, softwareLd, ...structuredData])} />
+    <script type="application/ld+json" set:html={JSON.stringify([breadcrumbLd, pageLd, orgLd, webLd, softwareLd, ...structuredData].filter(Boolean))} />
   </head>
   <body class:list={[bodyClass]}>
     <a class="skip-link" href="#main">{content.ui.common.skipToContent}</a>

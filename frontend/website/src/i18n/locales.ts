@@ -96,7 +96,7 @@ export const SITE = {
   email: "hello@opseron.com",
   salesEmail: "sales@opseron.com",
   appUrl: "https://app.opseron.com",
-  repoUrl: "https://github.com/init-abdellm/opseron",
+  repoUrl: "https://github.com/Opseron/Opseron",
   founded: 2024,
   locale: DEFAULT_LOCALE,
 } as const;

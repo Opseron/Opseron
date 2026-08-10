@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
 import { contentFor } from "../../i18n/content";
-import { DEFAULT_LOCALE } from "../../i18n/locales";
+import { DEFAULT_LOCALE, SITE } from "../../i18n/locales";
+import { blogAlternates } from "../../utils/blog";
+import { canonicalUrl } from "../../utils/url";
 import PageShell from "../../components/pages/PageShell.astro";
 import BlogPostBody from "../../components/pages/BlogPostBody.astro";
 
@@ -17,9 +19,32 @@ const { post } = Astro.props as { post: import("astro:content").CollectionEntry<
 const locale = DEFAULT_LOCALE;
 const c = contentFor(locale);
 const { Content } = await render(post);
+const alternateLinks = await blogAlternates(post.id);
+const xDefaultHref = alternateLinks.find((l) => l.code === DEFAULT_LOCALE)?.href ?? canonicalUrl(locale, `/blog/${post.id}`);
+const postUrl = canonicalUrl(locale, `/blog/${post.id}`);
+const blogPostingLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  inLanguage: locale,
+  datePublished: post.data.pubDate.toISOString(),
+  author: { "@type": "Organization", name: SITE.legalName, url: SITE.url },
+  publisher: { "@type": "Organization", name: SITE.legalName, url: SITE.url },
+  url: postUrl,
+  mainEntityOfPage: postUrl,
+  keywords: post.data.tags.join(", "),
+};
 ---
 
-<PageShell locale={locale} path={`/blog/${post.id}`} seo={{ title: post.data.title, description: post.data.description, ogTitle: post.data.title, ogDesc: post.data.description }}>
+<PageShell
+    locale={locale}
+    path={`/blog/${post.id}`}
+    seo={{ title: post.data.title, description: post.data.description, ogTitle: post.data.title, ogDesc: post.data.description }}
+    alternateLinks={alternateLinks}
+    xDefaultHref={xDefaultHref}
+    structuredData={[blogPostingLd]}
+  >
   <BlogPostBody
     locale={locale}
     post={post}
